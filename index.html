@@ -400,7 +400,7 @@
   .tkdsec{font-size:14px;font-weight:800;margin:18px 0 2px;}
   .tkwho button:disabled{cursor:default;}
   .tksrc{flex:none;margin-top:1px;padding:0 6px;border-radius:5px;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--grid);white-space:nowrap;}
-  .bio{padding:8px 24px 36px;max-width:980px;font-size:14px;line-height:1.5;}
+  .bio{padding:8px 24px 36px;font-size:14px;line-height:1.5;}
   .bio h1{font-size:22px;font-weight:800;margin:18px 0 4px;}
   .bio .biointro{margin:0 0 4px;color:var(--muted);}
   .bio .bionow{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--c-dev-a);background:var(--panel);border-radius:8px;}
@@ -408,7 +408,9 @@
   .bio h2.mis{border-color:var(--c-art-a);}
   .bio .biogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
   .bio .biocard{padding:12px 14px;border:1px solid var(--grid);border-radius:12px;background:var(--panel);}
-  .bio .biocard b{display:block;font-size:14px;margin-bottom:4px;}
+  .bio .biocard b{display:flex;align-items:baseline;gap:8px;font-size:14px;margin-bottom:4px;}
+  .bio .bionum{flex:none;min-width:24px;padding:1px 7px;border-radius:7px;background:var(--c-dev-a);color:#fff;font-size:12.5px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;}
+  .bio .mis + .biogrid .bionum{background:var(--c-art-a);}
   .bio .biocard p{margin:0;font-size:13px;color:var(--text);}
   .bio .biotag{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--grid);color:var(--muted);}
   .bio .biotag.said{background:var(--c-dev-a);color:#fff;}
@@ -1716,8 +1718,6 @@ const BIOMES={
    ['prop','Devolver animales','Return the animals','Llevar animales rescatados y soltarlos en el punto justo, sin que se escapen antes.','Carry rescued animals and release them at the right spot, without them escaping first.'],
    ['prop','Expedición científica','Scientific expedition','Llevar a un equipo de científicos con equipo frágil y aterrizar en una pista de tierra muy corta.','Fly a team of scientists with fragile gear and land on a very short dirt strip.']]},
  desierto:{icon:'🏜️', es:'Desierto', en:'Desert',
-  now_es:'Valen lo mostró como uno de los biomas nuevos. De jugabilidad, Lu propuso una tormenta de arena; el resto es propuesta.',
-  now_en:'Valen showed it as one of the new biomes. For gameplay, Lu suggested a sandstorm; the rest is a proposal.',
   play:[
    ['said','Tormenta de arena','Sandstorm','La arena tapa el parabrisas y se mete por las ventanas. Limpiaparabrisas, cerrar ventanillas y guiar al piloto casi sin ver.','Sand covers the windshield and gets in through the windows. Wipers, shut the window shades and guide the pilot almost blind.'],
    ['prop','Arena en los motores','Sand in the engines','Los motores tosen y pierden fuerza. Hay que salir a limpiar los filtros antes de que se apaguen.','The engines cough and lose power. Someone goes out to clean the filters before they shut down.'],
@@ -1753,7 +1753,7 @@ function renderBiome(k){
   const b=$('#bioBody-'+k); if(!b) return;
   const es=lang==='es', L=es?1:2, D=es?3:4;
   const tag=(t)=>`<span class="biotag ${t==='said'?'said':''}">${t==='said'?(es?'Se habló':'Discussed'):(es?'Propuesta':'Proposal')}</span>`;
-  const cards=(list,notag)=>`<div class="biogrid">${list.map(x=>`<div class="biocard">${notag?'':tag(x[0])}<b>${x[L]}</b><p>${x[D]}</p></div>`).join('')}</div>`;
+  const cards=(list,notag)=>`<div class="biogrid">${list.map((x,i)=>`<div class="biocard">${notag?'':tag(x[0])}<b><span class="bionum">${i+1}</span>${x[L]}</b><p>${x[D]}</p></div>`).join('')}</div>`;
   if(k==='ingredientes'){ const r=ROUTE_INGREDIENTS;
     b.innerHTML=`<h1>🎯 ${es?'Rutas: ingredientes y misiones':'Routes: ingredients and missions'}</h1><p class="biointro">${es?r.intro_es:r.intro_en}</p>
       <h2>${es?'Ingredientes para cualquier ruta':'Ingredients for any route'}</h2>${cards(r.items,true)}
