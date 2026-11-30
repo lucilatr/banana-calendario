@@ -575,8 +575,7 @@ const GROUPS=[
    {d:'2026-11-12', time:'16:00', icon:'👥', side:'l', es:'Playtest 1 · comunidad', en:'Playtest 1 · community', sub_es:'jue 12 Nov · 16:00', sub_en:'Thu Nov 12 · 4 pm'},
    {d:'2026-11-16', icon:'💡', es:'Regroup + brainstorm', en:'Regroup + brainstorm', sub_es:'lun 16 Nov', sub_en:'Mon Nov 16', tip_es:'Carlini, Jorge, Fer y Ger', tip_en:'Carlini, Jorge, Fer and Ger'},
    {d:'2026-11-20', side:'r', es:'Submit trailer', en:'Submit trailer', sub_es:'20 Nov', sub_en:'Nov 20'},
-   {d:'2026-11-30', icon:'👥', side:'l', es:'Playtest 2 · comunidad', en:'Playtest 2 · community', sub_es:'lun 30 Nov', sub_en:'Mon Nov 30'},
-   {d:'2026-12-02', icon:'💡', side:'r', es:'Regroup + brainstorm', en:'Regroup + brainstorm', sub_es:'mié 2 Dic', sub_en:'Wed Dec 2', tip_es:'Carlini, Jorge, Fer y Ger', tip_en:'Carlini, Jorge, Fer and Ger'},
+   {d:'2026-12-01', time:'16:30', icon:'💡', side:'r', es:'Regroup + brainstorm', en:'Regroup + brainstorm', sub_es:'mar 1 Dic · después de la partida larga', sub_en:'Tue Dec 1 · after the long match', tip_es:'Carlini, Jorge, Fer y Ger', tip_en:'Carlini, Jorge, Fer and Ger'},
    {d:'2026-12-18', side:'l', es:'4 modos a 2 h 50 (variaciones)', en:'4 modes at 2 h 50 (variations)'},
    {d:'2026-12-22', side:'r', es:'Decisión plan Ene–Mar', en:'Decide Jan–Mar plan'},
    {d:'2027-03-31', oneline:true, es:'LANZAMIENTO · 31 Mar', en:'LAUNCH · Mar 31', sub_es:'Steam', sub_en:'Steam', launch:true},
@@ -627,8 +626,8 @@ const GROUPS=[
 ];
 
 const NOTES=[
- {cls:'urgent', es:['CICLO DE TESTEO (el proceso)','Layout: bases jugables de los 4 modos en paralelo (lun 2 → vie 13 Nov).','👥 Playtest 1 con comunidad: 1 día (jue 12 Nov) para recopilar feedback.','💡 Regroup + brainstorm (lun 16 Nov): qué mecánicas desarrollar según el feedback.','Implementación: 2 semanas de mecánicas (16–29 Nov) → 👥 Playtest 2 (lun 30 Nov).','Variantes: 💡 2º regroup + brainstorm (mié 2 Dic) → ajustes del 2º playtest + variaciones hasta 2 h 50 por modo. Premisa: testear → incluir lo que funciona → re-testear → mantener vivo.'],
-  en:['TESTING CYCLE (the process)','Layout: the 4 modes\' playable bases in parallel (Mon Nov 2 → Fri Nov 13).','👥 Playtest 1 with community: 1 day (Thu Nov 12) to gather feedback.','💡 Regroup + brainstorm (Mon Nov 16): which mechanics to build based on feedback.','Implementation: 2 weeks of mechanics (Nov 16–29) → 👥 Playtest 2 (Mon Nov 30).','Variants: 💡 2nd regroup + brainstorm (Wed Dec 2) → 2nd-playtest fixes + variations up to 2 h 50 per mode. Premise: test → include what works → re-test → keep it alive.']},
+ {cls:'urgent', es:['CICLO DE TESTEO (el proceso)','Layout: bases jugables de los 4 modos en paralelo (lun 2 → vie 13 Nov).','👥 Playtest 1 con comunidad: 1 día (jue 12 Nov) para recopilar feedback.','💡 Regroup + brainstorm (lun 16 Nov): qué mecánicas desarrollar según el feedback.','Implementación: 2 semanas de mecánicas (16–29 Nov). El Playtest 2 con comunidad del 30 Nov se canceló porque cambió el plan.','Variantes: 💡 2º regroup + brainstorm (mar 1 Dic, después de la partida larga) → variaciones hasta 2 h 50 por modo. Premisa: testear → incluir lo que funciona → re-testear → mantener vivo.'],
+  en:['TESTING CYCLE (the process)','Layout: the 4 modes\' playable bases in parallel (Mon Nov 2 → Fri Nov 13).','👥 Playtest 1 with community: 1 day (Thu Nov 12) to gather feedback.','💡 Regroup + brainstorm (Mon Nov 16): which mechanics to build based on feedback.','Implementation: 2 weeks of mechanics (Nov 16–29). The Nov 30 community Playtest 2 was cancelled because the plan changed.','Variants: 💡 2nd regroup + brainstorm (Tue Dec 1, after the long match) → variations up to 2 h 50 per mode. Premise: test → include what works → re-test → keep it alive.']},
  {cls:'', es:['MECÁNICAS CLAVE (de la reunión)','Cada nivel con principio–desarrollo–fin (ej. la nave despega/aterriza; a los pasajeros se los sirve recién tras despegar).','Nave: antigravedad, rebotes y giro + esquivar asteroides/escombros que rompen motores y vidrio.','Submarino: llenado de agua, escotilla, bajar nadando, fondo marino, tubo/escuba y salvavidas.','Reusar catástrofes existentes (incendio, motor roto) antes de crear nuevas.'],
   en:['KEY MECHANICS (from the meeting)','Every level with beginning–development–end (e.g. the ship takes off/lands; passengers are served only after takeoff).','Ship: anti-gravity, bouncing and spin + dodge asteroids/debris that break engines and glass.','Submarine: water filling, hatch, swim down, sea floor, breathing tube/scuba and lifejackets.','Reuse existing catastrophes (fire, broken engine) before building new ones.']},
  {cls:'risk', es:['META DE JUEGO + DECISIÓN DE DICIEMBRE','El demo hoy promedia ~50 min; meta: elevar a 2 h 50 por modo (con 2-3 modos más, 7-8 h totales).','Todo esto antes de fin de año. En diciembre se define el plan de ene-feb-mar: pulir estos 4 modos o sumar niveles del segundo chunk.','El segundo chunk (Warfighter, War Rescue, Baby Delivery, Noah\'s Ark) queda en espera, sin tiempos asignados.'],
@@ -688,22 +687,15 @@ const NAVE_VALEN_REF='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXh
 const TASKS={
   // prioridad absoluta de los devs ahora (13 Nov): nave de Valen. Va arriba de todo en Tareas.
   prio:[
-    // sync 24 Nov: prioridad Avión (world map)
-    {es:"Avión: world map y progresión (sync 24 Nov)", en:"Plane: world map and progression (24 Nov sync)", items:[
-      ["Priorizar el world map: hacer una versión simple.", "Prioritize the world map: build a simple version.", "24 Nov"],
-      ["A partir del world map, definir los 2 o 3 vuelos distintos.", "From the world map, define the 2 or 3 different flights.", "24 Nov"],
-      ["Enfocarse en la progresión de los niveles del avión, que van a ser lo más estructural del juego.", "Focus on the plane level progression, which will be the most structural part of the game.", "24 Nov"],
-      ["Sin definir: Space y submarino como variaciones o bonus tracks en vez de niveles con dificultades distintas (charlarlo en la llamada).", "Undecided: Space and submarine as variations or bonus tracks instead of levels with different difficulties (discuss on the call).", "24 Nov"]]},
-    // sync 20 Nov (recap de Santi)
-    {es:"Space: prioridades (sync 20 Nov)", en:"Space: priorities (20 Nov sync)", items:[
-      ["Vuelo con inercia total: si acelerás va cada vez más rápido; para frenar hay que compensar (y hasta podés ir para atrás).", "Full-inertia flight: accelerating keeps speeding up; to stop you must counter-thrust (you can even go backwards).", "20 Nov", "VALEN"],
-      ["Giros (A/D y W/S) también con inercia: si mantenés gira cada vez más y hay que compensar con la tecla opuesta.", "Turning (A/D and W/S) also with inertia: holding keeps spinning faster and you must counter with the opposite key.", "20 Nov", "VALEN"],
-      ["Probar el vuelo con cielo estrellado para que se sienta el movimiento.", "Test flight against a starry sky so the movement is felt.", "20 Nov", "VALEN"],
-      ["Comida: implementar la animación de atajar que envíen de la tool (la mecánica ya anda).", "Food: implement the catch animation coming from the tool (the mechanic already works).", "20 Nov", "VALEN"],
-      ["Asteroides triggereables que haya que atravesar; al chocar, shake de la nave (y que puedan traer problemas después, tipo fuego).", "Triggerable asteroids you have to fly through; on impact the ship shakes (and they can cause trouble later, like fire).", "20 Nov", "VALEN"],
-      ["Disparar a los asteroides mirando la pantalla grande, no la pantallita de abajo (esa solo complementa la info).", "Shoot asteroids while looking at the big screen, not the small screen below (that one only adds info).", "20 Nov", "VALEN"],
-      ["Sacar las armas de arriba (cúpula): aíslan al jugador y ensucian la vista.", "Remove the top weapons (dome): they isolate the player and clutter the view.", "20 Nov", "VALEN"],
-      ["Que un impacto en el espacio no te tire al piso.", "An impact in space should not knock you down.", "20 Nov", "VALEN"]]},
+    // sync 30 Nov: preparar la partida larga del 1 Dic 16:30
+    {es:"Partida larga del 1 Dic (sync 30 Nov)", en:"Long match on Dec 1 (Nov 30 sync)", items:[
+      ["Armar una partida larga con progresión: terminar un nivel y pasar a otro layout de avión, otra ruta y otro bioma.", "Build a long match with progression: finish a level and move on to another plane layout, route and biome.", "30 Nov"],
+      ["Probar en el juego dos layouts: el actual (3-5-3) y uno grande tipo jumbo.", "Test two layouts in the game: the current one (3-5-3) and a big jumbo-style one.", "30 Nov"],
+      ["First class con una cortinita, manteniendo la vibra low cost.", "First class with a little curtain, keeping the low-cost vibe.", "30 Nov"],
+      ["Avión de carga: sumarlo con algo de jugabilidad (cajas y agujeros en el avión).", "Cargo plane: add it with some gameplay (boxes and holes in the plane).", "30 Nov"],
+      ["Embarque: sumarlo a la partida y que se pueda saltear.", "Boarding: add it to the match and make it skippable.", "30 Nov"],
+      ["Avión que te persigue: sumarlo como peligro en la zona de guerra.", "Chasing plane: add it as a danger in the war zone.", "30 Nov"],
+      ["Meter el submarino en alguna de las rutas.", "Put the submarine on one of the routes.", "30 Nov", "VALEN"]]},
     {es:'Nave espacial: propuesta de Valen', en:'Spaceship: Valen\'s proposal', img:NAVE_VALEN_REF, items:[
       ['Iluminación: un poco más de GI.','Lighting: a bit more GI.','12 Nov'],
       ['Lugares para poder pisar y volver a saltar.','Places to land on and jump again.','12 Nov','VALEN'],
@@ -719,6 +711,16 @@ const TASKS={
       ['Sin definir: menos ventanas (una sola sección) y pasajeros en dos filas con espacio para moverse.','Undecided: fewer windows (a single section) and passengers in two rows with room to move.','13 Nov']]},
   ],
   dev:[
+    // sync 20 Nov (recap de Santi); salió de Prioridad el 30 Nov porque cambió el plan
+    {es:"Space (sync 20 Nov)", en:"Space (20 Nov sync)", items:[
+      ["Vuelo con inercia total: si acelerás va cada vez más rápido; para frenar hay que compensar (y hasta podés ir para atrás).", "Full-inertia flight: accelerating keeps speeding up; to stop you must counter-thrust (you can even go backwards).", "20 Nov", "VALEN"],
+      ["Giros (A/D y W/S) también con inercia: si mantenés gira cada vez más y hay que compensar con la tecla opuesta.", "Turning (A/D and W/S) also with inertia: holding keeps spinning faster and you must counter with the opposite key.", "20 Nov", "VALEN"],
+      ["Probar el vuelo con cielo estrellado para que se sienta el movimiento.", "Test flight against a starry sky so the movement is felt.", "20 Nov", "VALEN"],
+      ["Comida: implementar la animación de atajar que envíen de la tool (la mecánica ya anda).", "Food: implement the catch animation coming from the tool (the mechanic already works).", "20 Nov", "VALEN"],
+      ["Asteroides triggereables que haya que atravesar; al chocar, shake de la nave (y que puedan traer problemas después, tipo fuego).", "Triggerable asteroids you have to fly through; on impact the ship shakes (and they can cause trouble later, like fire).", "20 Nov", "VALEN"],
+      ["Disparar a los asteroides mirando la pantalla grande, no la pantallita de abajo (esa solo complementa la info).", "Shoot asteroids while looking at the big screen, not the small screen below (that one only adds info).", "20 Nov", "VALEN"],
+      ["Sacar las armas de arriba (cúpula): aíslan al jugador y ensucian la vista.", "Remove the top weapons (dome): they isolate the player and clutter the view.", "20 Nov", "VALEN"],
+      ["Que un impacto en el espacio no te tire al piso.", "An impact in space should not knock you down.", "20 Nov", "VALEN"]]},
     {es:'Todos los modos', en:'All modes', items:[
       ['Que cada modo sea jugable: inicio con despegue, eventos en el medio y final con aterrizaje.','Make every mode playable: start with takeoff, events in the middle and end with landing.','10 Nov'],
       ['Pasajeros gordos: sumarlos al juego con las mismas mecánicas que un pasajero normal (se levantan y se tiran igual).','Fat passengers: add them to the game with the same mechanics as a regular passenger (picked up and thrown the same way).','10 Nov'],
@@ -1014,6 +1016,39 @@ const MEETINGS=[
  ]},
  {date:'2026-11-20', dlabel_es:'Viernes 20 de noviembre', dlabel_en:'Friday, November 20', items:[
    {time:'11:00', es:'Sync', en:'Sync', req:[], opt:[], agenda_es:[], agenda_en:[]},
+ ]},
+ {date:'2026-11-30', dlabel_es:'Lunes 30 de noviembre', dlabel_en:'Monday, November 30', items:[
+   {time:'12:00', es:'Sync: variaciones de aviones, biomas y rutas', en:'Sync: plane variations, biomes and routes',
+    req:['Jorge Tereso','Valentín Frare','Federico Carlini','Germán Heller','Fernando Maldonado'], opt:[],
+    goal_es:["Dejar de pensar en modos separados: misiones, vehículos y biomas sobre el mapa con rutas.","Probar todo adentro del juego. Mañana 16:30, partida larga con progresión."],
+    goal_en:["Stop thinking in separate modes: missions, vehicles and biomes on the map with routes.","Test everything inside the game. Tomorrow 4:30 pm, a long match with progression."],
+    agenda_es:[{t:"Esquemas de variaciones de aviones: con cuál avanzar."},{t:"Avión de carga con roturas procedurales."},{t:"Warmup: llevar al juego el look de la versión web, sin la ruleta."},{t:"Biomas: volcán, nieve, Amazonas, desierto; cuál toca depende de la ruta en el mapa."},{t:"Embarque de pasajeros (por ahora en el avión grande)."},{t:"Agarrar cosas entre dos (empezado la semana pasada)."},{t:"Avión que te persigue y te ataca, y te podés defender."}],
+    agenda_en:[{t:"Plane variation layouts: which one to move forward with."},{t:"Cargo plane with procedural damage."},{t:"Warmup: bring the web version's look into the game, without the roulette."},{t:"Biomes: volcano, snow, Amazon, desert; which one you get depends on the route on the map."},{t:"Passenger boarding (for now on the big plane)."},{t:"Two-player carrying (started last week)."},{t:"A plane that chases and attacks you, and you can defend yourself."}],
+    decided_es:[
+     {t:"Estructura del juego", sub:["Dejar de pensar en modos de juego separados (Easy, Medium, Expert): es un mismo juego donde cambian la misión, el vehículo, el layout del avión y el bioma, según la ruta del mapa.","Todo lo más adentro del juego posible: probar layouts y biomas en gameplay, no en esquemas.","Armar una especie de vertical slice: varias rutas con aviones y biomas distintos, para que cada partida se sienta diferente y sean progresivas.","Traer todo lo que ya tenemos para que no queden cosas perdidas. Valen puede meter el submarino en alguna ruta; la nave espacial no tiene mucho sentido ahí."]},
+     {t:"Aviones y layouts", sub:["No elegir todavía entre los esquemas de Carlini: partir del avión actual, ensancharlo, cambiar la cabina y sumar asientos.","Probar en el juego dos layouts, por ejemplo el actual (3 a la izquierda, 5 en el medio, 3 a la derecha) y uno grande tipo jumbo.","Sumar first class con una cortinita, manteniendo la vibra low cost.","Avión de carga (Valen): el mismo avión con otro interior y roturas de chapa procedurales. Va al próximo playtest, con algo de jugabilidad: cajas y agujeros en el avión.","Sin definir: cuántos pasajeros como máximo, aviones de dos pisos y qué hacer con el equipaje."]},
+     {t:"Biomas y rutas", sub:["Nieve y volcán ya están en el juego: cambian terreno, cielo, nubes, niebla e iluminación interior.","El generador hace que cada partida pase por la misma cantidad de biomas distintos, en distinto orden.","Valen sumó un modo para elegir origen y destino en el mapa: es para probar, no para el playtest.","Sin definir: reforzar cada bioma con pedidos y problemas. Frío: mantas, hielo en las alas, mandos congelados. Volcán: motores que se sobrecalientan, pasajeros que piden refrescarse, máscaras por la ceniza."]},
+     {t:"Avión que te persigue", sub:["Está en la branch de Agus. Te rompe el motor y te deja agujeros; lo podés derribar.","Va como peligro al pasar por la zona de guerra.","Sin definir: qué pasa si le disparás a los pasajeros. Ideas: que no mueran pero queden heridos y necesiten gasa, o que te echen de la partida.","Sin definir: en la zona militar, dos bandos peleando entre sí mientras pasás por el medio."]},
+     {t:"Embarque", sub:["Los pasajeros entran por las puertas; los podés agarrar y sentar en un asiento libre, y suma un punto hacerlo rápido. Después el carrito lleva el avión a la pista.","Tiene que poder saltearse.","Sumarlo al playtest de mañana para ver si da un descanso o aburre."]},
+     {t:"Próximo paso", sub:["Mañana martes 1 Dic a las 16:30, 2 horas: jugar una partida larga con progresión, que cambie de avión, de bioma y de ruta, y después charlarla.","Pueden entrar elementos que no estén al 100%: después se decide qué refinar, qué sacar y qué agregar."]}],
+    decided_en:[
+     {t:"Game structure", sub:["Stop thinking in separate game modes (Easy, Medium, Expert): it is one game where the mission, the vehicle, the plane layout and the biome change depending on the route on the map.","Everything as far inside the game as possible: test layouts and biomes in gameplay, not in diagrams.","Build a kind of vertical slice: several routes with different planes and biomes, so every match feels different and they build up progressively.","Bring in everything we already have so nothing gets lost. Valen can put the submarine on a route; the spaceship doesn't make much sense there."]},
+     {t:"Planes and layouts", sub:["Don't choose between Carlini's layouts yet: start from the current plane, widen it, change the cabin and add seats.","Test two layouts in the game, for example the current one (3 left, 5 middle, 3 right) and a big jumbo-style one.","Add a first class with a little curtain, keeping the low-cost vibe.","Cargo plane (Valen): the same plane with a different interior and procedural hull damage. It goes into the next playtest with some gameplay: boxes and holes in the plane.","Undecided: maximum number of passengers, two-story planes and what to do with luggage."]},
+     {t:"Biomes and routes", sub:["Snow and volcano are already in the game: they change terrain, sky, clouds, fog and interior lighting.","The generator makes every match go through the same number of different biomes, in a different order.","Valen added a mode to pick origin and destination on the map: it is for testing, not for the playtest.","Undecided: reinforce each biome with requests and problems. Cold: blankets, ice on the wings, frozen controls. Volcano: overheating engines, passengers asking to cool off, masks for the ash."]},
+     {t:"Chasing plane", sub:["It is on Agus's branch. It breaks your engine and leaves holes; you can shoot it down.","It works as a danger when flying through the war zone.","Undecided: what happens if you shoot passengers. Ideas: they don't die but get hurt and need gauze, or you get kicked from the match.","Undecided: in the military zone, two sides fighting each other while you fly through the middle."]},
+     {t:"Boarding", sub:["Passengers come in through the doors; you can grab them and seat them in a free seat, and doing it fast gives a point. Then the cart takes the plane to the runway.","It has to be skippable.","Add it to tomorrow's playtest to see whether it gives a break or gets boring."]},
+     {t:"Next step", sub:["Tomorrow, Tuesday Dec 1 at 4:30 pm, 2 hours: play a long match with progression that changes plane, biome and route, then talk it over.","Elements that aren't 100% done can go in: afterwards we decide what to refine, cut or add."]}]},
+ ]},
+ {date:'2026-12-01', dlabel_es:'Martes 1 de diciembre', dlabel_en:'Tuesday, December 1', items:[
+   {time:'16:30', es:'Partida larga + brainstorm: progresión de rutas, biomas y elementos (2 h)', en:'Long match + brainstorm: progression of routes, biomes and elements (2 h)', req:[], opt:[],
+    goal_es:["Jugar una partida larga con progresión: cambia de avión, de bioma y de ruta.","Después del test, brainstorm: jugabilidad en cada bioma e ingredientes, como misiones dentro de cada ruta."],
+    goal_en:["Play a long match with progression: plane, biome and route change.","After the test, brainstorm: gameplay in each biome and ingredients, like missions within each route."],
+    note_es:"Esta reunión reemplaza al regroup + brainstorm del miércoles 2 Dic: el brainstorm va después del test.",
+    note_en:"This meeting replaces the regroup + brainstorm on Wednesday Dec 2: the brainstorm comes after the test.",
+    agenda_es:[{t:"Test: revisar la progresión de las rutas, los biomas y los elementos.", fold:true, sub:["Terminar un nivel y pasar a otro layout de avión y a otra ruta.","Avión de carga, embarque y avión que te persigue, aunque no estén al 100%.","Ver si el submarino entra en alguna ruta."]},
+     {t:"Brainstorm, después del test: cosas a decidir.", fold:true, sub:["Pensar la jugabilidad en cada bioma.","Ingredientes: por ejemplo, que dentro de cada ruta haya misiones.","Qué refinar, qué sacar y qué agregar."]}],
+    agenda_en:[{t:"Test: review the progression of routes, biomes and elements.", fold:true, sub:["Finish a level and move on to another plane layout and another route.","Cargo plane, boarding and chasing plane, even if they aren't 100% done.","See whether the submarine fits on a route."]},
+     {t:"Brainstorm, after the test: things to decide.", fold:true, sub:["Think about the gameplay in each biome.","Ingredients: for example, missions within each route.","What to refine, cut and add."]}]},
  ]},
 ];
 
@@ -1422,10 +1457,11 @@ function renderSummary(){
   const es=lang==='es', now=new Date(), todayIso=iso(now), todayOff=dOff(todayIso);
   const fmtDay=(i)=>{ const d=new Date(i+'T00:00:00'); return es?`${DOW.es[(d.getDay()+6)%7]} ${d.getDate()} ${MO3.es[d.getMonth()]}`:`${DOW.en[(d.getDay()+6)%7]} ${MO3.en[d.getMonth()]} ${d.getDate()}`; };
   const relDay=(i)=>{ const n=dOff(i)-todayOff; return n===0?(es?'Hoy':'Today'):(n===1?(es?'Mañana':'Tomorrow'):fmtDay(i)); };
-  // próximos: reuniones (salen una hora después de empezar, como en Reuniones) e hitos del calendario
+  // próximos: reuniones (las de hoy quedan todo el día, con lo que se decidió; las demás salen una hora después de empezar) e hitos del calendario
   const up=[];
-  MEETINGS.forEach(d=>d.items.forEach(m=>{ if(m.auto&&d.date!==todayIso) return; if(new Date(d.date+'T'+m.time+':00').getTime()+3600000>=now.getTime()) up.push({date:d.date,time:m.time,title:es?m.es:m.en,goal:es?m.goal_es:m.goal_en,note:(es?m.note_es:m.note_en)&&'📌 '+(es?m.note_es:m.note_en),meeting:true}); }));
-  GROUPS.filter(g=>g.kind==='mile').forEach(g=>g.tasks.forEach(t=>{ if(t.d>=todayIso) up.push({date:t.d,time:t.time||'',mile:t.d,title:es?t.es:t.en,goal:es?t.goal_es:t.goal_en,note:es?t.note_es:t.note_en}); }));
+  MEETINGS.forEach(d=>d.items.forEach(m=>{ if(m.auto&&d.date!==todayIso) return; if(d.date===todayIso||new Date(d.date+'T'+m.time+':00').getTime()+3600000>=now.getTime()) up.push({date:d.date,time:m.time,title:es?m.es:m.en,goal:es?m.goal_es:m.goal_en,note:(es?m.note_es:m.note_en)&&'📌 '+(es?m.note_es:m.note_en),meeting:true}); }));
+  // un hito con día y hora de una reunión ya está en la tarjeta de la reunión
+  GROUPS.filter(g=>g.kind==='mile').forEach(g=>g.tasks.forEach(t=>{ if(t.d>=todayIso&&!(t.time&&up.some(u=>u.meeting&&u.date===t.d&&u.time===t.time))) up.push({date:t.d,time:t.time||'',mile:t.d,title:es?t.es:t.en,goal:es?t.goal_es:t.goal_en,note:es?t.note_es:t.note_en}); }));
   SUM_TASKS.forEach(t=>{ if(t.d>=todayIso) up.push({date:t.d,time:'',title:es?t.es:t.en,subtitle:es?t.subtitle_es:t.subtitle_en,goal:es?t.goal_es:t.goal_en,note:es?t.note_es:t.note_en}); });
   up.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   // esta semana (hasta el domingo) va en la fila de arriba; "lo que viene" es la semana siguiente, o lo próximo si está vacía
