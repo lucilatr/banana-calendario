@@ -400,7 +400,21 @@
   .tkdsec{font-size:14px;font-weight:800;margin:18px 0 2px;}
   .tkwho button:disabled{cursor:default;}
   .tksrc{flex:none;margin-top:1px;padding:0 6px;border-radius:5px;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--grid);white-space:nowrap;}
+  .bio{padding:8px 24px 36px;max-width:980px;font-size:14px;line-height:1.5;}
+  .bio h1{font-size:22px;font-weight:800;margin:18px 0 4px;}
+  .bio .biointro{margin:0 0 4px;color:var(--muted);}
+  .bio .bionow{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--c-dev-a);background:var(--panel);border-radius:8px;}
+  .bio h2{font-size:16px;font-weight:800;margin:26px 0 10px;padding-bottom:8px;border-bottom:3px solid var(--c-dev-a);}
+  .bio h2.mis{border-color:var(--c-art-a);}
+  .bio .biogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+  .bio .biocard{padding:12px 14px;border:1px solid var(--grid);border-radius:12px;background:var(--panel);}
+  .bio .biocard b{display:block;font-size:14px;margin-bottom:4px;}
+  .bio .biocard p{margin:0;font-size:13px;color:var(--text);}
+  .bio .biotag{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--grid);color:var(--muted);}
+  .bio .biotag.said{background:var(--c-dev-a);color:#fff;}
   .pt{padding:8px 24px 36px;max-width:820px;font-size:14px;line-height:1.5;}
+  .pt .ptarch{margin:10px 0 14px;padding:8px 12px;border-left:4px solid var(--gridStrong);border-radius:8px;background:var(--panel);font-size:13px;color:var(--muted);}
+  .pt .ptarch b{color:var(--text);}
   .pt .ptwhen{display:inline-block;font-weight:800;font-size:13px;color:#fff;background:var(--c-sys-a);padding:4px 10px;border-radius:7px;}
   .pt .ptintro{margin:12px 0 0;}
   .pt h2{font-size:16px;font-weight:800;margin:26px 0 8px;padding-bottom:8px;border-bottom:3px solid var(--c-dev-a);}
@@ -474,14 +488,21 @@
     <div class="sbbrand"><span class="sblogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span class="sbtitle">Banana Airways<small data-es="· Producción" data-en="· Production">· Producción</small></span><button class="sbToggle" id="sbToggle" title="Colapsar/expandir" aria-label="Colapsar o expandir el menú">‹</button></div>
     <nav class="sbnav">
       <div class="sbsec" data-es="Plan" data-en="Plan">Plan</div>
-      <button class="sbitem" data-view="summary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 13 2 2 4-4"/></svg><span class="lb" data-es="Resumen" data-en="Summary">Resumen</span></button>
+      <button class="sbitem active" data-view="summary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 13 2 2 4-4"/></svg><span class="lb" data-es="Resumen" data-en="Summary">Resumen</span></button>
       <button class="sbitem" data-view="trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg><span class="lb">Trailer</span></button>
-      <button class="sbitem active" data-view="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg><span class="lb">Calendar</span></button>
+      <button class="sbitem" data-view="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg><span class="lb">Calendar</span></button>
       <div class="sbsec" data-es="Equipo" data-en="Team">Equipo</div>
-      <button class="sbitem" data-view="playtest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span class="lb">Space playtest</span></button>
       <button class="sbitem" data-view="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lb" data-es="Tareas" data-en="Tasks">Tareas</span></button>
       <button class="sbitem" data-view="meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lb" data-es="Reuniones" data-en="Meetings">Reuniones</span></button>
       <button class="sbitem" data-view="workflows"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lb">Workflows</span></button>
+      <div class="sbsec" data-es="Biomas" data-en="Biomes">Biomas</div>
+      <button class="sbitem" data-view="bio-volcan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20L15 9h-6z"/><path d="M10 9c-1-2 0-4 2-4s3-2 2-4M12 9v3"/></svg><span class="lb" data-es="Volcán" data-en="Volcano">Volcán</span></button>
+      <button class="sbitem" data-view="bio-nieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3"/></svg><span class="lb" data-es="Nieve" data-en="Snow">Nieve</span></button>
+      <button class="sbitem" data-view="bio-amazonas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V10"/><path d="M12 10C9 5 5 5 3 7c3 0 6 1 9 3zM12 10c3-5 7-5 9-3-3 0-6 1-9 3zM12 10c-1-4 1-7 3-8-1 3-1 5-3 8z"/></svg><span class="lb" data-es="Amazonas" data-en="Amazon">Amazonas</span></button>
+      <button class="sbitem" data-view="bio-desierto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="6" r="3"/><path d="M2 18c4-5 8-5 12 0M10 18c3-3 7-4 12 0M2 21h20"/></svg><span class="lb" data-es="Desierto" data-en="Desert">Desierto</span></button>
+      <button class="sbitem" data-view="bio-ingredientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="lb" data-es="Rutas: ingredientes" data-en="Routes: ingredients">Rutas: ingredientes</span></button>
+      <div class="sbsec" data-es="Playtests" data-en="Playtests">Playtests</div>
+      <button class="sbitem" data-view="playtest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span class="lb" data-es="Space playtest · 12 Nov" data-en="Space playtest · Nov 12">Space playtest · 12 Nov</span></button>
       <div class="sbsec" data-es="Datos" data-en="Data">Datos</div>
       <a class="sbitem" href="https://3d.ar/banana-stats/#/resumen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg><span class="lb">Stats</span><svg class="sbext" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>
     </nav>
@@ -494,7 +515,7 @@
   </aside>
   <main class="main">
 
-    <section class="view" id="view-summary">
+    <section class="view active" id="view-summary">
       <div class="vhead"><h1 data-es="📋 Resumen" data-en="📋 Summary">📋 Resumen</h1></div>
       <div class="sum" id="sumBody"></div>
     </section>
@@ -511,7 +532,7 @@
       </div>
     </section>
 
-    <section class="view active" id="view-calendar">
+    <section class="view" id="view-calendar">
       <div class="wrap">
   <header class="top">
     <div class="title">
@@ -543,6 +564,21 @@
       <div class="mbody" id="meetBody"></div>
     </section>
 
+    <section class="view" id="view-bio-volcan">
+      <div class="bio" id="bioBody-volcan"></div>
+    </section>
+    <section class="view" id="view-bio-nieve">
+      <div class="bio" id="bioBody-nieve"></div>
+    </section>
+    <section class="view" id="view-bio-amazonas">
+      <div class="bio" id="bioBody-amazonas"></div>
+    </section>
+    <section class="view" id="view-bio-desierto">
+      <div class="bio" id="bioBody-desierto"></div>
+    </section>
+    <section class="view" id="view-bio-ingredientes">
+      <div class="bio" id="bioBody-ingredientes"></div>
+    </section>
     <section class="view" id="view-playtest">
       <div class="vhead"><h1>🚀 Space playtest</h1></div>
       <div class="pt" id="ptBody"></div>
@@ -1634,13 +1670,109 @@ const PLAYTEST={
     surv:['Which proposal did you like most?','What would you remove?','What would you add?','What did you like most?','What did you like least?'],
     survGoal:'The idea is to gather everyone\'s feedback in one place to see what works best and which changes to prioritize.'}
 };
+
+// ===== Biomas: propuestas de jugabilidad por bioma y misiones para sus rutas (30 Nov 2026) =====
+// tag 'said' = se habló en la reunión del 30 Nov o lo pidió Lu; 'prop' = propuesta nueva para charlar
+// cada ítem: [tag, título es, título en, qué pasa y qué hacés es, en]
+const BIOMES={
+ volcan:{icon:'🌋', es:'Volcán', en:'Volcano',
+  now_es:'Ya está en el juego: cielo naranja, partículas de fuego, nubes con menos opacidad (se sienten como humo), manchas de lava e iluminación interior más naranja.',
+  now_en:'Already in the game: orange sky, fire particles, lower-opacity clouds (they feel like smoke), lava patches and a more orange interior light.',
+  play:[
+   ['said','Erupción: el fuego llega al avión','Eruption: fire reaches the plane','Una explosión del volcán tira bolas de fuego que prenden partes del avión. Hay que agarrar baldes de agua y tirarlos antes de que se prenda fuego más el avión. Queda por evaluar de dónde se sacan los baldes.','A volcano blast throws fireballs that set parts of the plane on fire. Players grab buckets of water and throw them before more of the plane catches fire. Where the buckets come from is still to be decided.'],
+   ['said','Motores recalentados','Overheating engines','La temperatura de los motores sube con el calor. Alguien tiene que enfriarlos con un matafuego. Si no, el motor se apaga.','Engine temperature rises with the heat. Someone has to cool them with an extinguisher. If not, the engine shuts down.'],
+   ['said','Nube de ceniza','Ash cloud','La ceniza tapa el parabrisas y entra por la ventilación. Limpiaparabrisas para ver, y máscaras para los pasajeros. Los que quedan sin máscara tosen y se enojan.','Ash covers the windshield and comes in through the vents. Wipers to see, and masks for the passengers. Those left without a mask cough and get angry.'],
+   ['said','Pasajeros acalorados','Overheated passengers','Los pasajeros piden agua, helado o un abanico para refrescarse. Si no los atendés, se desmayan en el pasillo.','Passengers ask for water, ice cream or a fan to cool off. If you don\'t serve them, they faint in the aisle.'],
+   ['prop','Columnas de aire caliente','Hot air columns','Las térmicas sacuden el avión hacia arriba de golpe. El piloto las esquiva; lo que no está atado (pasajeros, carritos, valijas) sale volando por la cabina.','Thermals jolt the plane upward. The pilot dodges them; anything not strapped down (passengers, carts, luggage) flies around the cabin.'],
+   ['prop','Piedras volcánicas','Volcanic rocks','Piedras que golpean el fuselaje y dejan agujeros. Hay que taparlos con lo que haya a mano (valijas, bandejas, pasajeros) antes de que se despresurice.','Rocks hit the fuselage and leave holes. Plug them with whatever is at hand (luggage, trays, passengers) before the cabin depressurizes.'],
+   ['prop','Bodega en llamas','Cargo hold on fire','Una valija se prende fuego en la bodega y el fuego se va pasando a las demás. Hay que bajar, sacar las que se queman y tirarlas por la compuerta.','A suitcase catches fire in the hold and it spreads to the others. Someone goes down, pulls out the burning ones and throws them out the hatch.']],
+  missions:[
+   ['said','Apagar el volcán','Put out the volcano','Tirar agua desde el avión sobre el cráter para apagar la erupción. Puntaje por cuánta agua cae adentro.','Drop water from the plane onto the crater to stop the eruption. Score by how much water lands inside.'],
+   ['prop','Evacuar la isla','Evacuate the island','Aterrizar en una isla volcánica, embarcar a los turistas a las apuradas antes de la erupción y despegar con lava en la pista.','Land on a volcanic island, board the tourists in a rush before the eruption, and take off with lava on the runway.'],
+   ['prop','Muestras de lava','Lava samples','Llevar contenedores de lava para un científico: no se pueden caer ni calentar de más, o explotan.','Carry lava containers for a scientist: they can\'t fall or overheat, or they explode.']]},
+ nieve:{icon:'❄️', es:'Nieve', en:'Snow',
+  now_es:'Ya está en el juego: cambios de terreno, niebla, árboles, cielo y nubes, e iluminación interior un poco azul para que se sienta el frío.',
+  now_en:'Already in the game: terrain, fog, trees, sky and clouds change, and a slightly blue interior light so you feel the cold.',
+  play:[
+   ['said','Alerones congelados','Frozen ailerons','Los alerones se congelan y el avión no puede doblar. Alguien sale con un lanzallamas a descongelarlos.','The ailerons freeze and the plane can\'t turn. Someone goes out with a flamethrower to thaw them.'],
+   ['said','Mandos congelados','Frozen controls','Los controles de la cabina se congelan y no responden. Hay que calentarlos (secador, café caliente) mientras el avión sigue derecho.','The cockpit controls freeze and stop responding. They need warming up (hair dryer, hot coffee) while the plane keeps flying straight.'],
+   ['said','Pasajeros con frío','Cold passengers','Los pasajeros tiritan y piden mantas. Si no les llegan, quedan congelados como un bloque de hielo… que se puede deslizar por el pasillo.','Passengers shiver and ask for blankets. If they don\'t get one, they freeze into an ice block… that can slide down the aisle.'],
+   ['said','Hielo en las alas','Ice on the wings','El avión se va pintando de hielo. Con mucho hielo pesa más y baja: hay que salir a romperlo con una pala o un martillo.','The plane gradually gets covered in ice. Too much ice makes it heavier and it drops: someone goes out to break it with a shovel or a hammer.'],
+   ['prop','Ventisca','Blizzard','Visibilidad casi cero y parabrisas congelado. Limpiaparabrisas, un raspador y alguien que guíe al piloto por radio.','Near-zero visibility and a frozen windshield. Wipers, a scraper and someone guiding the pilot over the radio.'],
+   ['prop','Pasillo resbaloso','Slippery aisle','El piso se congela y todos patinan: servir comida o llevar pasajeros se vuelve un caos.','The floor freezes and everyone slides: serving food or carrying passengers turns into chaos.']],
+  missions:[
+   ['prop','Rescate en la montaña','Mountain rescue','Recoger alpinistas congelados y calentarlos con mantas y café antes de que lleguen a destino.','Pick up frozen climbers and warm them up with blankets and coffee before reaching the destination.'],
+   ['prop','Regalos en paracaídas','Gifts by parachute','Tirar cajas con regalos en una aldea nevada, apuntando a las chimeneas.','Drop gift boxes on a snowy village, aiming at the chimneys.'],
+   ['prop','Pasajero polar','Polar passenger','Llevar un oso polar o un pingüino que necesita frío, mientras el resto del avión pide calefacción.','Carry a polar bear or a penguin that needs the cold, while the rest of the plane asks for heating.']]},
+ amazonas:{icon:'🌴', es:'Amazonas', en:'Amazon',
+  play:[
+   ['prop','Lluvia tropical','Tropical rain','El techo tiene goteras: hay que poner baldes y achicar agua. Los pasajeros mojados se enojan y el piso se vuelve resbaloso.','The roof leaks: place buckets and bail water out. Wet passengers get angry and the floor becomes slippery.'],
+   ['prop','Bichos a bordo','Bugs on board','Entran mosquitos e insectos. Matamoscas y repelente; los pasajeros picados se hinchan y ocupan dos asientos.','Mosquitoes and insects get in. Fly swatter and repellent; bitten passengers swell up and take two seats.'],
+   ['prop','Monos polizones','Stowaway monkeys','Monos que roban comida y valijas y corren por el avión. Hay que atraparlos y meterlos en jaulas.','Monkeys steal food and luggage and run around the plane. Catch them and put them in cages.'],
+   ['prop','Serpiente en el compartimiento','Snake in the overhead bin','Aparece una serpiente en el portaequipajes y los pasajeros entran en pánico. Agarrarla sin que muerda a nadie.','A snake shows up in the overhead bin and passengers panic. Grab it before it bites anyone.'],
+   ['prop','Ventanas empañadas','Fogged windows','La humedad empaña todo y el piloto vuela casi a ciegas; alguien tiene que ir limpiando.','Humidity fogs everything up and the pilot flies almost blind; someone has to keep wiping.']],
+  missions:[
+   ['said','Abastecer un pueblo aislado','Supply an isolated village','Soltar cajas con paracaídas en un claro de la selva (sale de la idea de entregar cargas desde el avión).','Drop boxes by parachute into a jungle clearing (from the idea of delivering cargo from the plane).'],
+   ['prop','Devolver animales','Return the animals','Llevar animales rescatados y soltarlos en el punto justo, sin que se escapen antes.','Carry rescued animals and release them at the right spot, without them escaping first.'],
+   ['prop','Expedición científica','Scientific expedition','Llevar a un equipo de científicos con equipo frágil y aterrizar en una pista de tierra muy corta.','Fly a team of scientists with fragile gear and land on a very short dirt strip.']]},
+ desierto:{icon:'🏜️', es:'Desierto', en:'Desert',
+  now_es:'Valen lo mostró como uno de los biomas nuevos. De jugabilidad, Lu propuso una tormenta de arena; el resto es propuesta.',
+  now_en:'Valen showed it as one of the new biomes. For gameplay, Lu suggested a sandstorm; the rest is a proposal.',
+  play:[
+   ['said','Tormenta de arena','Sandstorm','La arena tapa el parabrisas y se mete por las ventanas. Limpiaparabrisas, cerrar ventanillas y guiar al piloto casi sin ver.','Sand covers the windshield and gets in through the windows. Wipers, shut the window shades and guide the pilot almost blind.'],
+   ['prop','Arena en los motores','Sand in the engines','Los motores tosen y pierden fuerza. Hay que salir a limpiar los filtros antes de que se apaguen.','The engines cough and lose power. Someone goes out to clean the filters before they shut down.'],
+   ['prop','Calor y agua escasa','Heat and scarce water','Hay poca agua a bordo: racionarla entre los pasajeros deshidratados, que si no se desmayan.','There is little water on board: ration it among dehydrated passengers, who faint otherwise.'],
+   ['prop','Remolinos','Dust devils','Remolinos de arena que hacen girar el avión. Todo lo suelto se va para un costado.','Sand whirlwinds spin the plane. Everything loose slides to one side.'],
+   ['prop','Espejismos','Mirages','El piloto ve pistas y oasis que no existen; la torre de control tampoco ayuda. Alguien tiene que confirmar cuál es la pista real.','The pilot sees runways and oases that don\'t exist; the control tower doesn\'t help either. Someone has to confirm which runway is real.'],
+   ['prop','Aterrizaje en la arena','Sand landing','La ruta termina en una pista de arena: al frenar, el avión se entierra y hay que empujar o desenterrarlo.','The route ends on a sand strip: when braking, the plane sinks and has to be pushed or dug out.']],
+  missions:[
+   ['prop','Agua para el oasis','Water for the oasis','Tirar bidones de agua con paracaídas en un oasis que se está secando.','Drop water jugs by parachute on an oasis that is drying up.'],
+   ['prop','Caravana a bordo','Caravan on board','Llevar camellos (animales) que se enojan con el calor y escupen a los pasajeros.','Carry camels (animals) that get grumpy in the heat and spit at passengers.'],
+   ['prop','Equipo de rally','Rally team','Llevar un auto de rally en la bodega y largarlo en la línea de partida sin que se dañe.','Carry a rally car in the hold and drop it at the starting line undamaged.']]},
+};
+// ingredientes que se combinan en cualquier ruta: avión + bioma + misión + uno o dos eventos
+const ROUTE_INGREDIENTS={
+ intro_es:'Cada ruta del mapa se arma combinando ingredientes: el avión (layout), el bioma, una misión y uno o dos eventos o elementos. Así cada vuelo se siente distinto, aunque sea el mismo juego.',
+ intro_en:'Each route on the map is built by combining ingredients: the plane (layout), the biome, a mission and one or two events or elements. That way every flight feels different, even though it is the same game.',
+ items:[
+  ['said','Carga','Cargo','Cajas que hay que llevar completas; el avión se rompe y hay que empujarlas para que no se caigan.','Boxes that must arrive complete; the plane breaks and you have to push them so they don\'t fall out.'],
+  ['said','Animales','Animals','Se enojan, se escapan y hay que meterlos en jaulas. Unos castores que agujerean las paredes.','They get angry, escape and need to be put in cages. Beavers that drill holes in the walls.'],
+  ['said','Entregas con paracaídas','Parachute deliveries','Soltar cajas o agua en un punto del mapa, como una misión con narrativa.','Drop boxes or water at a spot on the map, as a mission with a story.'],
+  ['said','Embarque','Boarding','Sentar a los pasajeros antes de despegar; tiene que poder saltearse.','Seat the passengers before takeoff; it must be skippable.'],
+  ['said','Avión que te persigue','Chasing plane','En la zona de guerra: te dispara, te rompe el motor y te deja agujeros; lo podés derribar.','In the war zone: it shoots you, breaks your engine and leaves holes; you can shoot it down.'],
+  ['said','Zona de guerra','War zone','Dos bandos peleando entre sí mientras pasás por el medio.','Two sides fighting each other while you fly through the middle.'],
+  ['said','First class con cortinita','First class with a curtain','Pasajeros VIP más exigentes, separados del resto, manteniendo la vibra low cost.','More demanding VIP passengers, kept apart from the rest, keeping the low-cost vibe.'],
+  ['said','Pedidos chiquitos por bioma','Small requests per biome','Mantas en el frío, agua en el calor: pequeñas combinaciones de pedidos que ya cambian la partida.','Blankets in the cold, water in the heat: small combinations of requests that already change the match.'],
+  ['prop','Equipaje','Luggage','Valijas que se abren, se caen del portaequipajes o hay que tirar para alivianar el avión.','Suitcases that pop open, fall from the bins or must be thrown out to lighten the plane.'],
+  ['prop','Pasajero especial','Special passenger','Un famoso, unos novios en luna de miel o una embarazada que rompe bolsa en pleno vuelo (conecta con Baby Delivery).','A celebrity, a honeymoon couple or a pregnant woman whose water breaks mid-flight (ties into Baby Delivery).'],
+  ['prop','Carga turbia','Shady cargo','Contrabando que no se tiene que ver si aparece una inspección.','Contraband that must stay hidden if an inspection shows up.'],
+  ['prop','Pasajero preso','Prisoner on board','Un preso escoltado que intenta escaparse durante el vuelo.','An escorted prisoner who tries to escape during the flight.']],
+ missions_es:'Cada página de bioma tiene sus misiones propuestas. Una ruta podría tener una misión principal (llegar con la carga, apagar el volcán, evacuar) y el puntaje sale de cómo la cumpliste.',
+ missions_en:'Each biome page has its proposed missions. A route could have one main mission (arrive with the cargo, put out the volcano, evacuate) and the score comes from how well you did it.'};
+function renderBiome(k){
+  const b=$('#bioBody-'+k); if(!b) return;
+  const es=lang==='es', L=es?1:2, D=es?3:4;
+  const tag=(t)=>`<span class="biotag ${t==='said'?'said':''}">${t==='said'?(es?'Se habló':'Discussed'):(es?'Propuesta':'Proposal')}</span>`;
+  const cards=(list,notag)=>`<div class="biogrid">${list.map(x=>`<div class="biocard">${notag?'':tag(x[0])}<b>${x[L]}</b><p>${x[D]}</p></div>`).join('')}</div>`;
+  if(k==='ingredientes'){ const r=ROUTE_INGREDIENTS;
+    b.innerHTML=`<h1>🎯 ${es?'Rutas: ingredientes y misiones':'Routes: ingredients and missions'}</h1><p class="biointro">${es?r.intro_es:r.intro_en}</p>
+      <h2>${es?'Ingredientes para cualquier ruta':'Ingredients for any route'}</h2>${cards(r.items,true)}
+      <h2 class="mis">${es?'Misiones':'Missions'}</h2><p>${es?r.missions_es:r.missions_en}</p>`; return; }
+  const x=BIOMES[k];
+  b.innerHTML=`<h1>${x.icon} ${es?x.es:x.en}</h1><p class="biointro">${es?'Propuestas de jugabilidad para este bioma y misiones para sus rutas.':'Gameplay proposals for this biome and missions for its routes.'}</p>
+    ${x.now_es?`<div class="bionow">${es?x.now_es:x.now_en}</div>`:''}
+    <h2>${es?'Jugabilidad: qué puede pasar':'Gameplay: what can happen'}</h2>${cards(x.play,true)}
+    <h2 class="mis">${es?'Misiones para las rutas de este bioma':'Missions for this biome\'s routes'}</h2>${cards(x.missions,true)}`;
+}
+const renderBiomes=()=>['volcan','nieve','amazonas','desierto','ingredientes'].forEach(renderBiome);
 function renderPlaytest(){
   const t=PLAYTEST[lang], li=a=>a.map(x=>`<li>${x}</li>`).join('');
   const rows=[['16:00 – 16:05',t.prep,'—',1],
     ['16:05 – 16:30',`${t.round} 1 (${t.games})`,'15',0],['16:30 – 16:40',t.brk,'—',1],
     ['16:40 – 17:05',`${t.round} 2 (${t.games})`,'15',0],['17:05 – 17:15',t.brk,'—',1],
     ['17:15 – 17:40',`${t.round} 3 (${t.games})`,'15',0],['17:40 – 18:00',t.close,'—',1]];
-  $('#ptBody').innerHTML=`<span class="ptwhen">${t.when}</span><p class="ptintro">${t.intro}</p>
+  // archivado: quedó como se hizo el 12 Nov; los próximos playtests se suman en el grupo Playtests del menú
+  $('#ptBody').innerHTML=`<div class="ptarch">${lang==='es'?'📦 <b>Archivado.</b> Así quedó el playtest del jueves 12 Nov.':'📦 <b>Archived.</b> This is how the Thursday Nov 12 playtest went.'}</div><span class="ptwhen">${t.when}</span><p class="ptintro">${t.intro}</p>
   <h2>${t.hDyn}</h2><ul>${li(t.dyn)}</ul><div class="ptkey">🎙️ ${t.key}</div>
   <h2>${t.hSch}</h2><table><tr>${t.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr${r[3]?' class="brk"':''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
   <div class="pttotal">${t.total}</div>
@@ -1656,11 +1788,13 @@ function showView(v){
   else if(v==='workflows') renderWorkflows();
   else if(v==='tasks') renderTasks();
   else if(v==='playtest') renderPlaytest();
+  else if(v.startsWith('bio-')) renderBiome(v.slice(4));
   else if(v==='calendar') applyExpanded();
 }
 document.querySelectorAll('.sbitem[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 // link directo a una sección: …/#playtest, #tasks, #meetings…
-function viewFromHash(){ const v=location.hash.slice(1); if(v && document.getElementById('view-'+v)) showView(v); }
+// sin link a una sección, la página abre en Resumen
+function viewFromHash(){ const v=location.hash.slice(1); showView(v && document.getElementById('view-'+v) ? v : 'summary'); }
 window.addEventListener('hashchange',viewFromHash); viewFromHash();
 $('#sbToggle').onclick=()=>{ $('#sidebar').classList.toggle('collapsed'); };
 $('#shotsCollapse').onclick=()=>{ $('#shotsCollapse').classList.toggle('closed'); $('#shotsBody').classList.toggle('hiddenc'); };
@@ -1697,7 +1831,7 @@ document.addEventListener('keydown',(e)=>{
   if(e.shiftKey){ if(redoStack.length){ undoStack.push(JSON.stringify(barOverrides)); barOverrides=JSON.parse(redoStack.pop()); saveOverrides(); render(); } }
   else { if(undoStack.length){ redoStack.push(JSON.stringify(barOverrides)); barOverrides=JSON.parse(undoStack.pop()); saveOverrides(); render(); } }
 });
-$('#langBtn').onclick=()=>{ lang = lang==='es'?'en':'es'; render(); renderMeetings(); renderWorkflows(); renderTrailer(); renderSummary(); renderTasks(); renderPlaytest(); };
+$('#langBtn').onclick=()=>{ lang = lang==='es'?'en':'es'; render(); renderMeetings(); renderWorkflows(); renderTrailer(); renderSummary(); renderTasks(); renderPlaytest(); renderBiomes(); };
 $('#themeBtn').onclick=()=>{
   document.body.classList.toggle('dark');
   const d=document.body.classList.contains('dark');
@@ -1718,7 +1852,7 @@ GROUPS.forEach(g=>{
 });
 // grupos colapsados por defecto (se abren con un clic)
 GROUPS.forEach((g,gi)=>{ if(g.collapsed) collapsedGrp.add(gi); });
-loadState().then(()=>{ render(); renderTasks(); if(EDITABLE && lastPublished) showPubStatus('Última publicación: '+fmtTs(lastPublished)); });
+loadState().then(()=>{ render(); renderTasks(); renderSummary(); if(EDITABLE && lastPublished) showPubStatus('Última publicación: '+fmtTs(lastPublished)); });
 </script>
 </body>
 </html>
