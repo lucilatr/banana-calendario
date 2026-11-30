@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-24T19:08:17.088Z",
+  "updated": "2026-11-30T16:52:13.615Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -266,7 +266,8 @@
       "done": true
     },
     "t1n8eimx": {
-      "who": "AGEZMA"
+      "who": "AGEZMA",
+      "done": true
     },
     "taw7hi3": {
       "done": true
@@ -327,6 +328,24 @@
     },
     "tr8rk4r": {
       "done": true
+    },
+    "t1swkev4": {
+      "who": "AGEZMA"
+    },
+    "tmww1xo": {
+      "who": "VALEN"
+    },
+    "t9z1z39": {
+      "who": "VALEN"
+    },
+    "t1c5sjnw": {
+      "who": "VALEN"
+    },
+    "t69a32": {
+      "who": "VALEN"
+    },
+    "t9ihp7j": {
+      "who": "VALEN"
     }
   }
 }
