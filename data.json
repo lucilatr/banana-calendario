@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:58:02.729Z",
+  "updated": "2026-12-02T16:58:06.661Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -374,7 +374,8 @@
       "f3:all|idea": [],
       "f4:all|jug": [
         "pilotar",
-        "servir"
+        "servir",
+        "calmarbebe"
       ],
       "f4:all|ev": [
         "agujeros",
@@ -835,7 +836,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:57:59.792Z",
+    "ts": "2026-12-02T16:58:03.692Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
