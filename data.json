@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:20:25.817Z",
+  "updated": "2026-12-02T22:20:48.741Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -723,7 +723,6 @@
         "cmx6d1n7n",
         "baldes"
       ],
-      "v_jumbo:all|jug": [],
       "v_jumbo:first|pide": [
         "hueco"
       ],
@@ -735,7 +734,9 @@
       "v_jumbo:economy|pide": [],
       "v_jumbo:economy|hace": [],
       "v_jumbo:business|hace": [],
-      "v_jumbo:economy|ev": [],
+      "v_jumbo:economy|ev": [
+        "hueco"
+      ],
       "v_jumbo:first|ev": [],
       "v_jumbo:business|ev": [],
       "v_lujo:pista|pide": [
@@ -859,9 +860,6 @@
       "v_basbus:all|ev": [
         "hueco"
       ],
-      "v_jumbo:all|ev": [
-        "hueco"
-      ],
       "v_filas32:all|pide": [
         "hueco"
       ],
@@ -959,7 +957,8 @@
       ],
       "ztormenta|jug@tornado": [
         "cmx6o197p"
-      ]
+      ],
+      "v_jumbo:economy|jug": []
     },
     "zones": {
       "f1": [],
@@ -1145,7 +1144,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:20:22.713Z",
+    "ts": "2026-12-02T22:20:45.815Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1212,7 +1211,8 @@
       "nave"
     ],
     "noAll": {
-      "v_lujo": true
+      "v_lujo": true,
+      "v_jumbo": true
     }
   }
 }
