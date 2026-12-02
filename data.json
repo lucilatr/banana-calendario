@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:49:14.354Z",
+  "updated": "2026-12-02T16:50:52.758Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -804,6 +804,13 @@
         "Preparar tubos energia",
         "Preparar tubos energia",
         "jug"
+      ],
+      [
+        "cmx6d42yf",
+        "💣",
+        "Zona Minada",
+        "Zona Minada",
+        "zona"
       ]
     ],
     "labels": {
@@ -814,7 +821,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:49:11.319Z",
+    "ts": "2026-12-02T16:50:49.719Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
