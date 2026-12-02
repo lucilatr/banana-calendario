@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:19:27.603Z",
+  "updated": "2026-12-02T17:20:46.424Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -848,7 +848,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:19:24.687Z",
+    "ts": "2026-12-02T17:20:43.438Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -857,7 +857,8 @@
       "cmx6ci0nd",
       "cmx6d42yf",
       "algo",
-      "aspirar"
+      "aspirar",
+      "hbong"
     ],
     "moved": {
       "canibal": 1,
