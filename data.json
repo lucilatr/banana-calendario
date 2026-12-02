@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:57:40.870Z",
+  "updated": "2026-12-02T16:57:46.215Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -372,9 +372,7 @@
         "bebellora"
       ],
       "f3:all|idea": [],
-      "f4:all|jug": [
-        "calmarbebe"
-      ],
+      "f4:all|jug": [],
       "f4:all|ev": [
         "agujeros",
         "aguaentra",
@@ -834,7 +832,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:57:37.875Z",
+    "ts": "2026-12-02T16:57:43.141Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
