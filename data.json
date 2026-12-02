@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:37:37.765Z",
+  "updated": "2026-12-02T16:38:38.678Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -793,6 +793,13 @@
         "Mutan",
         "Mutan",
         "jug"
+      ],
+      [
+        "cmx6cockd",
+        "✨",
+        "Disparar bengalas",
+        "Disparar bengalas",
+        "jug"
       ]
     ],
     "labels": {
@@ -803,7 +810,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:37:34.824Z",
+    "ts": "2026-12-02T16:38:35.677Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
