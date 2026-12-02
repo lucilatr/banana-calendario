@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:42:04.492Z",
+  "updated": "2026-12-02T22:42:11.878Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1180,7 +1180,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:42:01.425Z",
+    "ts": "2026-12-02T22:42:11.641Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1281,7 +1281,10 @@
       "zminada|ev#agujeros": "val",
       "zminada|jug@agujeros#reparar": "val",
       "zminada|cons@agujeros#aguaentra": "val",
-      "zminada|ev#aguaentra": "val"
+      "zminada|ev#aguaentra": "val",
+      "ztormenta|ev#motorroto": "juego",
+      "ztormenta|jug@motorroto#cmx6pcbfp": "juego",
+      "ztormenta|cons@motorroto#cmx6plkjn": "juego"
     }
   }
 }
