@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:40:20.362Z",
+  "updated": "2026-12-02T16:41:05.600Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -379,11 +379,6 @@
         "agujeros",
         "aguaentra"
       ],
-      "f4:asientos|pide": [
-        "banana",
-        "cafe",
-        "soda"
-      ],
       "f4:timon|jug": [
         "pescar"
       ],
@@ -701,6 +696,11 @@
       ],
       "zrestr|jug": [
         "cmx6cockd"
+      ],
+      "f4:all|pide": [
+        "banana",
+        "cafe",
+        "soda"
       ]
     },
     "zones": {
@@ -708,7 +708,6 @@
       "f2": [],
       "f3": [],
       "f4": [
-        "asientos",
         "timon",
         "energia"
       ],
@@ -806,7 +805,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:40:17.376Z",
+    "ts": "2026-12-02T16:41:02.677Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
