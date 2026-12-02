@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:28:38.664Z",
+  "updated": "2026-12-02T22:30:11.700Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -681,7 +681,6 @@
         "aguaentra"
       ],
       "zminada|jug": [
-        "reparar",
         "baldes"
       ],
       "oceano|ev": [
@@ -961,6 +960,9 @@
       ],
       "ztormenta|jug@bebefuego": [
         "apagarbebe"
+      ],
+      "zminada|jug@agujeros": [
+        "reparar"
       ]
     },
     "zones": {
@@ -1147,7 +1149,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:28:32.410Z",
+    "ts": "2026-12-02T22:30:08.748Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
