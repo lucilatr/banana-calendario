@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:41:15.479Z",
+  "updated": "2026-12-02T16:41:33.763Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -372,9 +372,7 @@
         "bebellora"
       ],
       "f3:all|idea": [],
-      "f4:all|jug": [
-        "reparar"
-      ],
+      "f4:all|jug": [],
       "f4:all|ev": [
         "agujeros",
         "aguaentra"
@@ -805,7 +803,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:41:11.970Z",
+    "ts": "2026-12-02T16:41:30.777Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
