@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:04:48.148Z",
+  "updated": "2026-12-02T21:05:09.736Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -808,8 +808,7 @@
       ],
       "v_lujo:pista|jat": [
         "dj",
-        "animar",
-        "hueco"
+        "animar"
       ],
       "v_lujo:jacuzzi|jat": [
         "temp",
@@ -996,7 +995,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:04:45.211Z",
+    "ts": "2026-12-02T21:05:06.660Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
