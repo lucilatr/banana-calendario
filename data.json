@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:36:36.109Z",
+  "updated": "2026-12-02T16:36:50.833Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -700,7 +700,8 @@
         "fuego"
       ],
       "ztormenta|jug": [
-        "apagar"
+        "apagar",
+        "reparar"
       ]
     },
     "zones": {
@@ -799,7 +800,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:36:33.157Z",
+    "ts": "2026-12-02T16:36:47.776Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
