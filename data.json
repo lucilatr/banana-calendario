@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:05:09.736Z",
+  "updated": "2026-12-02T21:05:17.238Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -734,7 +734,6 @@
         "tragos"
       ],
       "v_lujo:pista|hace": [
-        "aburren",
         "pelean"
       ],
       "v_lujo:pista|jug": [],
@@ -853,6 +852,9 @@
       ],
       "v_lujo:pista|hace@tragos": [
         "hueco"
+      ],
+      "v_lujo:pista|cons@parlante": [
+        "aburren"
       ]
     },
     "zones": {
@@ -995,7 +997,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:05:06.660Z",
+    "ts": "2026-12-02T21:05:14.145Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
