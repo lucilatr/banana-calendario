@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:50:57.223Z",
+  "updated": "2026-12-02T21:51:07.268Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1112,7 +1112,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T21:50:54.204Z",
+    "ts": "2026-12-02T21:51:03.253Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1125,7 +1125,8 @@
       "hbong",
       "hcowbell",
       "cmx6n1mp7",
-      "temp"
+      "temp",
+      "cmx6ntzb0"
     ],
     "moved": {
       "canibal": 1,
