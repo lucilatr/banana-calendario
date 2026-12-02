@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:50:32.115Z",
+  "updated": "2026-12-02T21:50:57.223Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1080,6 +1080,13 @@
         "Termostato jacuzzi",
         "Termostato jacuzzi",
         "ev"
+      ],
+      [
+        "cmx6ntzb0",
+        "💡",
+        "Mueren",
+        "Mueren",
+        "jug"
       ]
     ],
     "labels": {
@@ -1105,7 +1112,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T21:50:29.151Z",
+    "ts": "2026-12-02T21:50:54.204Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
