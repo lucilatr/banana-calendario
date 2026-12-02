@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:03:16.884Z",
+  "updated": "2026-12-02T21:03:21.353Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -845,6 +845,9 @@
       ],
       "v_lujo:pista|jat@whisky": [
         "hueco"
+      ],
+      "v_lujo:pista|hace@whisky": [
+        "hueco"
       ]
     },
     "zones": {
@@ -987,7 +990,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:03:09.764Z",
+    "ts": "2026-12-02T21:03:18.292Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
