@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:13:08.461Z",
+  "updated": "2026-12-02T17:13:43.837Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -351,7 +351,9 @@
   "script": {
     "v": 3,
     "cells": {
-      "f2|mis": [],
+      "f2|mis": [
+        "entregas"
+      ],
       "f2:all|jug": [
         "pilotar",
         "cargar"
@@ -838,7 +840,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:13:05.349Z",
+    "ts": "2026-12-02T17:13:40.832Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
