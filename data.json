@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:08:23.808Z",
+  "updated": "2026-12-02T17:08:41.885Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -845,7 +845,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:08:20.876Z",
+    "ts": "2026-12-02T17:08:38.844Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -853,7 +853,8 @@
       "pjeringas",
       "cmx6ci0nd",
       "cmx6d42yf",
-      "algo"
+      "algo",
+      "aspirar"
     ],
     "moved": {
       "canibal": 1,
