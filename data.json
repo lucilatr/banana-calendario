@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:53:30.089Z",
+  "updated": "2026-12-02T16:53:48.074Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -377,7 +377,8 @@
       ],
       "f4:all|ev": [
         "agujeros",
-        "aguaentra"
+        "aguaentra",
+        "bebellora"
       ],
       "f4:timon|jug": [
         "pescar"
@@ -826,7 +827,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:53:26.948Z",
+    "ts": "2026-12-02T16:53:45.131Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
