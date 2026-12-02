@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:30:44.365Z",
+  "updated": "2026-12-02T22:30:57.990Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1156,7 +1156,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:30:41.429Z",
+    "ts": "2026-12-02T22:30:55.045Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1211,7 +1211,9 @@
       "lanzallamas": "juego",
       "aburren": "val",
       "dj": "val",
-      "animar": "val"
+      "animar": "val",
+      "baldes": "val",
+      "cmx6nuusr": "val"
     },
     "vehicles": [
       "basico",
