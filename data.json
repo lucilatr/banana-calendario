@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:59:57.577Z",
+  "updated": "2026-12-02T16:00:19.469Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -522,7 +522,6 @@
         "everest"
       ],
       "f2:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbong",
@@ -716,7 +715,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:59:54.595Z",
+    "ts": "2026-12-02T16:00:16.495Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
