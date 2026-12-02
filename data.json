@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:07:23.765Z",
+  "updated": "2026-12-02T17:07:30.306Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -684,7 +684,8 @@
       ],
       "ztormenta|jug": [
         "apagar",
-        "reparar"
+        "reparar",
+        "apagarbebe"
       ],
       "zrestr|ev": [
         "misiles"
@@ -845,7 +846,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:07:20.808Z",
+    "ts": "2026-12-02T17:07:27.325Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
