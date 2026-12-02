@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:02:06.040Z",
+  "updated": "2026-12-02T16:02:10.054Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -612,7 +612,8 @@
       ],
       "f1:all|hace": [
         "cmx69boeh",
-        "canibal"
+        "canibal",
+        "explotan"
       ],
       "f2:all|hace": [],
       "f2:all|pide": [],
@@ -702,7 +703,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:02:03.099Z",
+    "ts": "2026-12-02T16:02:07.114Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
