@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:15:42.020Z",
+  "updated": "2026-12-02T21:15:46.397Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1027,7 +1027,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:15:39.034Z",
+    "ts": "2026-12-02T21:15:43.400Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1071,7 +1071,8 @@
       "hmatafuegos": "juego",
       "hlanzallamas": "juego",
       "hbengalas": "juego",
-      "hmascara": "juego"
+      "hmascara": "juego",
+      "pelean": "val"
     },
     "vehicles": [
       "basico",
