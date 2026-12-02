@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:16:31.510Z",
+  "updated": "2026-12-02T21:16:57.182Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -817,7 +817,6 @@
       ],
       "v_lujo:pista|jat": [],
       "v_lujo:jacuzzi|jat": [
-        "temp",
         "hueco"
       ],
       "base|jat": [
@@ -885,6 +884,9 @@
       ],
       "v_lujo:jacuzzi|hace@whisky": [
         "hueco"
+      ],
+      "v_lujo:jacuzzi|idea": [
+        "temp"
       ]
     },
     "zones": {
@@ -1027,7 +1029,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:16:28.590Z",
+    "ts": "2026-12-02T21:16:54.051Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
