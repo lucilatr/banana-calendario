@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:30:59.747Z",
+  "updated": "2026-12-02T22:33:17.989Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1131,6 +1131,13 @@
         "Esquivar",
         "Esquivar",
         "ev"
+      ],
+      [
+        "cmx6pcbfp",
+        "💡",
+        "minijuego juntar cables",
+        "minijuego juntar cables",
+        "jug"
       ]
     ],
     "labels": {
@@ -1156,7 +1163,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:30:55.045Z",
+    "ts": "2026-12-02T22:33:09.349Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
