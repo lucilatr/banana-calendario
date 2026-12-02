@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:08:41.885Z",
+  "updated": "2026-12-02T17:12:08.175Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -748,9 +748,7 @@
         "jacuzzi",
         "abajo"
       ],
-      "f8": [
-        "antigrav"
-      ]
+      "f8": []
     },
     "planes": {
       "f1": "connie_bus",
@@ -845,7 +843,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:08:38.844Z",
+    "ts": "2026-12-02T17:12:05.019Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
