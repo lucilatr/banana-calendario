@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:55:57.417Z",
+  "updated": "2026-12-02T16:56:03.744Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -389,7 +389,8 @@
         "servir"
       ],
       "f5:first|pide": [
-        "banana"
+        "banana",
+        "cafe"
       ],
       "f5:first|hace": [
         "exigen"
@@ -830,7 +831,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:55:50.758Z",
+    "ts": "2026-12-02T16:56:00.806Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
