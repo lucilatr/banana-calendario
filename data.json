@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T19:57:51.765Z",
+  "updated": "2026-12-02T20:08:27.431Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -812,7 +812,15 @@
       ],
       "base|ev": [
         "bebellora"
-      ]
+      ],
+      "v_basico|mis": [],
+      "v_carguero|mis": [
+        "entregas"
+      ],
+      "v_submarino|mis": [],
+      "v_jumbo|mis": [],
+      "v_lujo|mis": [],
+      "v_nave|mis": []
     },
     "zones": {
       "f1": [],
@@ -838,11 +846,7 @@
         "abajo"
       ],
       "f8": [],
-      "v_basico": [
-        "asientos",
-        "cabina",
-        "bodega"
-      ],
+      "v_basico": [],
       "v_carguero": [
         "bodega",
         "rampa",
@@ -971,7 +975,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T19:57:48.755Z",
+    "ts": "2026-12-02T20:08:24.506Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -988,7 +992,8 @@
       "canibal": 1,
       "pbebe": 1,
       "riskInit": 1,
-      "veh": 1
+      "veh": 1,
+      "vmis": 1
     },
     "status": {
       "cajarota": "val",
