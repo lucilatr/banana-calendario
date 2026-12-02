@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T16:52:13.615Z",
+  "updated": "2026-12-02T15:10:13.406Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -347,5 +347,389 @@
     "t9ihp7j": {
       "who": "VALEN"
     }
+  },
+  "script": {
+    "v": 3,
+    "cells": {
+      "f2|mis": [],
+      "f2:all|jug": [
+        "disparar",
+        "cargar"
+      ],
+      "f2:all|ev": [
+        "avionetas",
+        "cajarota"
+      ],
+      "f2:all|idea": [
+        "dinamita",
+        "sorpresa"
+      ],
+      "f3|mis": [],
+      "f3:all|jug": [
+        "disparar",
+        "reparar"
+      ],
+      "f3:all|ev": [
+        "avionetas",
+        "agujeros"
+      ],
+      "f3:all|idea": [
+        "globos"
+      ],
+      "f3:asientos|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "f3:asientos|hace": [
+        "heridos"
+      ],
+      "f3:asientos|jug": [
+        "vendar"
+      ],
+      "f4:all|jug": [
+        "reparar"
+      ],
+      "f4:all|ev": [
+        "agujeros",
+        "aguaentra"
+      ],
+      "f4:asientos|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "f4:timon|jug": [
+        "pescar"
+      ],
+      "f5|mis": [],
+      "f5:all|jug": [
+        "servir"
+      ],
+      "f5:first|pide": [
+        "masaje"
+      ],
+      "f5:first|hace": [
+        "exigen"
+      ],
+      "f5:first|idea": [
+        "masluj"
+      ],
+      "f5:business|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "f5:economy|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "f5:economy|hace": [
+        "pelean"
+      ],
+      "f6:all|idea": [
+        "charango"
+      ],
+      "f6:pista|pide": [
+        "whisky",
+        "tragos",
+        "finger"
+      ],
+      "f6:pista|hace": [
+        "aburren",
+        "pelean"
+      ],
+      "f6:pista|jug": [
+        "dj",
+        "animar",
+        "preparar"
+      ],
+      "f6:pista|ev": [
+        "parlante"
+      ],
+      "f6:pista|idea": [
+        "trencito"
+      ],
+      "f6:jacuzzi|pide": [
+        "juguetes",
+        "masaje"
+      ],
+      "f6:jacuzzi|hace": [
+        "cocinan"
+      ],
+      "f6:jacuzzi|jug": [
+        "temp"
+      ],
+      "f6:abajo|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "f6:abajo|jug": [
+        "servir"
+      ],
+      "f7|mis": [],
+      "f7:all|jug": [
+        "disparar",
+        "tirarbebes"
+      ],
+      "f7:all|ev": [
+        "avionetas"
+      ],
+      "f7:all|idea": [
+        "jetpack"
+      ],
+      "f7:pista|pide": [
+        "whisky",
+        "tragos"
+      ],
+      "f7:abajo|pide": [
+        "banana",
+        "cafe"
+      ],
+      "f7:abajo|hace": [
+        "heridos"
+      ],
+      "nieve|pide": [
+        "mantas"
+      ],
+      "nieve|hace": [
+        "tiritan"
+      ],
+      "nieve|jug": [
+        "descongelar"
+      ],
+      "nieve|ev": [
+        "hielo"
+      ],
+      "volcan|pide": [
+        "agua",
+        "helado",
+        "abanico",
+        "mascara"
+      ],
+      "volcan|hace": [
+        "tosen",
+        "desmayan"
+      ],
+      "volcan|jug": [
+        "baldes",
+        "enfriar",
+        "limpiar"
+      ],
+      "volcan|ev": [
+        "erupcion",
+        "motores",
+        "ceniza"
+      ],
+      "desierto|jug": [
+        "limpiar"
+      ],
+      "desierto|ev": [
+        "arena"
+      ],
+      "montanas|ev": [
+        "everest"
+      ],
+      "f2:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara"
+      ],
+      "f3:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara"
+      ],
+      "f4:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara",
+        "hsnorkel"
+      ],
+      "f5:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara"
+      ],
+      "f6:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara"
+      ],
+      "f7:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara"
+      ],
+      "f8:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara",
+        "hjetpack"
+      ],
+      "f1:all|jug": [
+        "reparar",
+        "apagar",
+        "servir"
+      ],
+      "f1:all|ev": [
+        "tormenta",
+        "fuego",
+        "canibal"
+      ],
+      "f1:all|idea": [
+        "llave",
+        "nafta"
+      ],
+      "f1:all|hel": [
+        "hcowbell",
+        "hcafetera",
+        "hmartillo",
+        "hbong",
+        "hbandeja",
+        "hmatafuegos",
+        "hlanzallamas",
+        "hbengalas",
+        "hmascara"
+      ],
+      "f1:all|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "f1:all|hace": [
+        "pbebe",
+        "cmx69boeh"
+      ],
+      "f2:all|hace": []
+    },
+    "zones": {
+      "f1": [],
+      "f2": [],
+      "f3": [
+        "asientos",
+        "cabina",
+        "bodega"
+      ],
+      "f4": [
+        "asientos",
+        "timon",
+        "energia"
+      ],
+      "f5": [
+        "first",
+        "business",
+        "economy",
+        "bodega"
+      ],
+      "f6": [
+        "pista",
+        "jacuzzi",
+        "abajo"
+      ],
+      "f7": [
+        "pista",
+        "jacuzzi",
+        "abajo"
+      ],
+      "f8": [
+        "nave",
+        "antigrav"
+      ]
+    },
+    "planes": {
+      "f1": "connie_bus",
+      "f2": "carguero",
+      "f3": "connie_bus",
+      "f4": "submarino",
+      "f5": "family",
+      "f6": "jumbito",
+      "f7": "jumbito",
+      "f8": "nave"
+    },
+    "flights": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8"
+    ],
+    "zdefs": {},
+    "custom": [
+      [
+        "cmx69ar8r",
+        "💡",
+        "Piden",
+        "Piden",
+        "pas"
+      ],
+      [
+        "cmx69boeh",
+        "✋🏻",
+        "Piden comida",
+        "Piden comida",
+        "pas"
+      ]
+    ],
+    "labels": {
+      "juguetes": {
+        "es": "Juguetes para el agua"
+      },
+      "cocinan": {
+        "es": "Se cocinan (jacuzzi)"
+      }
+    },
+    "ts": "2026-12-02T15:05:40.359Z",
+    "helInit": 2,
+    "hidden": [
+      "cmx69ar8r"
+    ]
   }
 }
