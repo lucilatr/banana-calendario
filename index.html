@@ -424,6 +424,14 @@
   .gs .tray .add{width:100%;margin-top:8px;padding:6px;border:1.5px dashed var(--gridStrong);border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;}
   .gs .trayfoot{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--grid);}
   @media (max-width:900px){.gs .gswrap{grid-template-columns:1fr;} .gs .tray{position:static;max-height:none;}}
+  .gs .gsearch{display:flex;align-items:center;gap:6px;border:1px solid var(--gridStrong);border-radius:8px;padding:4px 8px;margin-bottom:8px;background:var(--bg);}
+  .gs .gsearch:focus-within{outline:2px solid var(--c-sys-a);outline-offset:1px;}
+  .gs .gsearch input{flex:1;min-width:0;border:none;outline:none;background:transparent;font:inherit;font-size:13px;color:var(--text);}
+  .gs .sres{display:flex;flex-direction:column;gap:2px;cursor:pointer;}
+  .gs .scat{font-size:10px;font-weight:700;color:var(--muted);padding-left:6px;}
+  .gs .tok.flash{animation:gsflash 1.8s ease-out 1;}
+  @keyframes gsflash{0%,40%{box-shadow:0 0 0 3px var(--c-sys-a);}100%{box-shadow:0 0 0 0 transparent;}}
+  @media (prefers-reduced-motion:reduce){.gs .tok.flash{animation:none;outline:2px solid var(--c-sys-a);}}
   .gs .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;align-items:center;}
   .gs .tabs button{border:1px solid var(--grid);background:var(--panel);color:var(--text);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
   .gs .tabs button.on{background:var(--text);color:var(--bg);border-color:var(--text);}
@@ -1432,7 +1440,7 @@ async function publish(auto,msg){
   }catch(err){ saving=false; if(btn) btn.textContent=old; setSaveUi('err','⚠️ No se guardó: '+err.message); if(!auto) alert('Error al publicar: '+err.message); }
 }
 // novedades de otros: cada 10 s mientras la pestaña está a la vista
-async function poll(){ if(document.hidden||saving||ptrDown||document.querySelector('[contenteditable="true"]')) return;
+async function poll(){ if(document.hidden||saving||ptrDown||document.querySelector('[contenteditable="true"]')||(document.activeElement&&document.activeElement.id==='gsQ')) return;
   let x; try{ x=await fetchRemote(true); }catch(e){ return; } if(!x||x.sha===remote.sha) { if(x) remote.etag=x.etag; return; }
   const mine=curState(), merged=dirty&&remote.base?merge3(remote.base,mine,x.data):x.data;
   useRemote(x); applyState(merged,false); rerenderAll(); if(dirty) markDirty(); else setSaveUi('ok','↻ Actualizado '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})); }
@@ -1965,7 +1973,7 @@ const GS_TOKENS=[
  ...Object.entries(GS_PLANES).map(([k,p])=>[k,GS_PLANE_EMOJI[k],p[1],p[2],'avion']),
  ['vip','⭐','Llevar una celebrity de un punto a otro','Fly a celebrity from A to B','mis'],['cargasana','🥚','Mantener sana la carga frágil: se mueve con cada giro','Keep the fragile cargo intact: it shifts with every turn','mis'],['entregas','🪂','Entregar cosas tirándolas del avión en ciertos lugares','Deliver things by dropping them from the plane at set spots','mis'],['baby','👶','Baby delivery: tirar bebés en las zonas de entrega','Baby delivery: drop babies in the delivery zones','mis'],['rescate','🎖️','Rescate militar: buscar soldados y curarlos','Military rescue: pick up soldiers and heal them','mis'],['arca','🛶','Arca de Noé','Noah\'s Ark','mis'],['warf','🛩️','War fighter','War fighter','mis'],
  ['banana','🍌','Banana','Banana','pide'],['cafe','☕','Café','Coffee','pide'],['soda','🥤','Soda','Soda','pide'],['whisky','🥃','Whisky','Whisky','pide'],['tragos','🍹','Tragos','Drinks','pide'],['finger','🍤','Finger food','Finger food','pide'],['juguetes','🦆','Juguetes','Toys','pide'],['masaje','💆‍♂️','Masaje','Massage','pide'],['mantas','🧣','Mantas','Blankets','pide'],['agua','💧','Agua','Water','pide'],['helado','🍦','Helado','Ice cream','pide'],['abanico','🪭','Abanico','Fan','pide'],['mascara','😷','Máscara','Mask','pide'],['sushi','🍣','Sushi','Sushi','pide'],
- ['animales','🐄','Animales','Animals','pas'],['heridos','🩸','Heridos','Wounded','pas'],['exigen','😤','Exigen','Demanding','pas'],['pelean','🥊','Se pelean','Fight','pas'],['aburren','😑','Se aburren','Get bored','pas'],['cocinan','🍗','Se cocinan','Get cooked','pas'],['tiritan','🥶','Tiritan','Shiver','pas'],['tosen','😮‍💨','Tosen','Cough','pas'],['desmayan','😵','Se desmayan','Faint','pas'],['panico','😱','Pánico','Panic','pas'],['loco','🤪','Se vuelve loco','Freaks out','pas'],['gloton','🐷','Glotón','Glutton','pas'],['vegetariano','🥬','Vegetariano','Vegetarian','pas'],['alergico','🤧','Alérgico','Allergic','pas'],['terrorista','😈','Terrorista','Terrorist','pas'],['disfraz','🦎','Disfrazado','In disguise','pas'],['mutantes','🧬','Otras mutaciones','Other mutations','pas'],['nolegusta','🙅','No le gusta','Dislikes it','pas'],['picante','🌶️','Picante','Spicy','pas'],['podrida','🤢','Comida podrida','Rotten food','pas'],['algo','❔','«Algo para comer»','"Something to eat"','pas'],['canibal','🍖','Canibalismo','Cannibalism','pas'],['explotan','🤯','Explotan por hambre','Explode from hunger','pas'],
+ ['animales','🐄','Animales','Animals','pas'],['heridos','🩸','Heridos','Wounded','pas'],['exigen','😤','Exigen','Demanding','pas'],['pelean','🥊','Se pelean','Fight','pas'],['aburren','😑','Se aburren','Get bored','pas'],['cocinan','🍗','Se cocinan','Get cooked','pas'],['tiritan','🥶','Tiritan','Shiver','pas'],['tosen','😮‍💨','Tosen','Cough','pas'],['desmayan','😵','Se desmayan','Faint','pas'],['panico','😱','Pánico','Panic','pas'],['loco','🤪','Se vuelve loco','Freaks out','pas'],['gloton','🐷','Glotón','Glutton','pas'],['vegetariano','🥬','Vegetariano','Vegetarian','pas'],['alergico','🤧','Alérgico','Allergic','pas'],['terrorista','😈','Terrorista','Terrorist','pas'],['disfraz','🦎','Disfrazado','In disguise','pas'],['mutantes','🧬','Otras mutaciones','Other mutations','pas'],['nolegusta','🙅','No le gusta','Dislikes it','pas'],['picante','🌶️','Picante','Spicy','pas'],['podrida','🤢','Comida podrida','Rotten food','pas'],['algo','❔','«Algo para comer»','"Something to eat"','pas'],['canibal','🍖','Canibalismo','Cannibalism','pas'],['explotan','🤯','Explotan por hambre','Explode from hunger','pas'],['pjeringas','💉','Jeringas','Syringes','pas'],
  ['servir','🍽️','Servir','Serve','jug'],['reparar','🔨','Reparar / tapar','Repair / patch','jug'],['apagar','🧯','Apagar fuego','Put out fire','jug'],['cargar','📦','Cargar y atar','Load and strap','jug'],['disparar','🔫','Disparar','Shoot','jug'],['vendar','🩹','Vendar','Bandage','jug'],['pescar','🐍','Pescar anguilas','Catch eels','jug'],['dj','🎛️','Música DJ','DJ music','jug'],['animar','🎤','Animar','Hype up','jug'],['temp','🌡️','Regular el agua','Water temp','jug'],['preparar','🍹','Preparar tragos','Mix drinks','jug'],['descongelar','🔥','Descongelar','Thaw','jug'],['tirarbebes','👶','Tirar bebés','Throw babies','jug'],['baldes','🪣','Baldes de agua','Water buckets','jug'],['enfriar','🧯','Enfriar motores','Cool engines','jug'],['limpiar','🧽','Limpiaparabrisas','Wipers','jug'],['jradiacion','☢️','Jeringa radiación','Radiation syringe','jug'],['jpanico','💉','Jeringa pánico','Panic syringe','jug'],['sodaboca','🥤','Soda en la boca','Soda in the mouth','jug'],['panal','🧷','Pañal','Diaper','jug'],['tiraralmalo','🚪','Tirar al malo','Throw out the bad one','jug'],['aspirar','🌀','Aspirar al loco','Vacuum the crazy one','jug'],['calmarbebe','🍼','Calmar bebé','Calm the baby','jug'],['apagarbebe','🧯','Apagar bebé','Put out the baby','jug'],['pilotar','🧑‍✈️','Pilotar','Fly the plane','jug'],
  ['tornado','🌪️','Tornado','Tornado','ev'],['tormenta','⛈️','Tormenta','Storm','ev'],['rayos','⚡','Rayo','Lightning','ev'],['turbulencia','🎢','Turbulencia fuerte','Severe turbulence','ev'],['nuclear','☢️','Zona nuclear','Nuclear zone','ev'],['hielo','🧊','Alas congeladas','Frozen wings','ev'],['erupcion','🌋','Volcán','Volcano','ev'],['pajaros','🐦','Bandada de pájaros','Flock of birds','ev'],['avionetas','✈️','Avionetas enemigas','Enemy planes','ev'],['misiles','🚀','Misiles','Missiles','ev'],['ovni','🛸','OVNI','UFO','ev'],['meteoritos','☄️','Lluvia de meteoritos (sólo en el espacio)','Meteor shower (space only)','ev'],['fuego','🔥','Incendio','Fire','ev'],['motorroto','⚙️','Motor roto','Broken engine','ev'],['agujeros','🕳️','Agujero en el casco','Hole in the hull','ev'],['abejas','🐝','Abejas','Bees','ev'],['apagon','🔌','Apagón','Blackout','ev'],['mutante','🧟','Pasajero mutante','Mutant passenger','ev'],['bebellora','😭','Bebé que llora','Crying baby','ev'],['bebemaneja','🕹️','Bebé que maneja el avión','Baby flies the plane','ev'],['bebefuego','👶🔥','Bebé prendido fuego','Baby on fire','ev'],['aguaentra','💦','Inundación (sólo en el submarino)','Flooding (submarine only)','ev'],['minas','💣','Minas (sólo en el submarino)','Mines (submarine only)','ev'],['cajarota','💥','Caja rota','Broken box','ev','r'],['parlante','🔊','Parlante roto','Broken speaker','ev','r'],['motores','🌡️','Motores recalentados','Overheating engines','ev','r'],['ceniza','🌫️','Ceniza','Ash','ev','r'],['arena','🏜️','Tormenta de arena','Sandstorm','ev','r'],['everest','🏔️','Esquivar el Everest','Dodge Everest','ev','r'],['equipaje','🧳','Equipaje descontrolado','Luggage out of control','ev','r'],
  ['martillo','🔨','Martillo','Hammer','her'],['lanzallamas','🔥','Lanzallamas','Flamethrower','her'],['matafuegos','🧯','Matafuegos','Extinguisher','her'],['arma','🔫','Arma','Gun','her'],['garra','🦾','Garra','Claw','her'],['jeringas','💉','Jeringas','Syringes','her'],['paracaidas','🪂','Paracaídas','Parachute','her'],['jetpack','🎒','Jetpack','Jetpack','her'],['lazo','🪢','Lazo','Lasso','her'],['telequinesis','🧠','Telequinesis','Telekinesis','her'],
@@ -2028,9 +2036,15 @@ function gsSetPlane(f,id){
 }
 function saveScript(){ scriptState.ts=new Date().toISOString(); try{ localStorage.setItem('banana_script',JSON.stringify(scriptState)); }catch(e){} markDirty(); }
 // al abrir: solo vuelos, con todas las zonas desplegadas
-let gsHelOpen=false, gsFocus=null, gsMore=new Set(), gsTab='mis', gsUndo=[], gsOpen=new Set(GS_FLIGHTS_DEFAULT), gsShow={f:true,b:false};
+let gsHelOpen=false, gsQuery='', gsDragged=false, gsFocus=null, gsMore=new Set(), gsTab='mis', gsUndo=[], gsOpen=new Set(GS_FLIGHTS_DEFAULT), gsShow={f:true,b:false};
 const gsFlights=()=>(scriptState.flights||GS_FLIGHTS_DEFAULT).map(k=>({k}));
 const gsLabel=(id,t)=>{ const o=scriptState&&scriptState.labels&&scriptState.labels[id]; return (o&&o[lang])||t[lang==='es'?2:3]||t[2]; };
+// ir a una ficha: abre su categoría y la marca en la lista y en las celdas donde está puesta
+function gsGo(id){ const t=gsTok(id); if(!t) return; gsTab=t[4]; gsQuery=''; renderScript(); const b=document.getElementById('gsBody');
+  const inTray=b.querySelector(`.traytoks .tok[data-id="${id}"]`), inCells=[...b.querySelectorAll(`td.cell .tok[data-id="${id}"]`)];
+  [inTray,...inCells].forEach(el=>{ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+  if(inTray) inTray.scrollIntoView({block:'center',behavior:'smooth'});
+  if(inCells[0]) inCells[0].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); }
 function gsTok(id){ const t=GS_TOKENS.find(x=>x[0]===id)||((scriptState&&scriptState.custom)||[]).find(x=>x[0]===id); return t; }
 const gsZone=z=>(scriptState.zdefs&&scriptState.zdefs[z])||GS_Z[z]||['✈️',z,z];
 function renderScript(){
@@ -2049,10 +2063,13 @@ function renderScript(){
   const ZC=['#0ea5c6','#8b5cf6','#e08900','#10b981','#d23b5a','#2563c9'];
   const zcol=(f,z)=>ZC[Math.max(0,(S.zones[f]||[]).indexOf(z))%ZC.length];
   const tabs=Object.entries(GS_CATS).map(([k,c])=>`<button data-tab="${k}" class="${gsTab===k?'on':''}">${es?c[0]:c[1]}</button>`).join('');
-  const trayList=[...GS_TOKENS,...(S.custom||[])].filter(x=>x[4]===gsTab&&!(S.hidden||[]).includes(x[0])).map(x=>x[0]);
+  // con la lupa: fichas de todas las categorías cuyo nombre coincide (sin importar tildes ni mayúsculas)
+  const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), qn=norm(gsQuery.trim());
+  const trayList=[...GS_TOKENS,...(S.custom||[])].filter(x=>!(S.hidden||[]).includes(x[0])&&(qn?norm(gsLabel(x[0],x)).includes(qn):x[4]===gsTab)).map(x=>x[0]);
+  const catName=id=>{ const c=GS_CATS[(gsTok(id)||[])[4]]; return c?(es?c[0]:c[1]):''; };
   const addLbl={mis:['Agregar misión','Add mission']}[gsTab]||['Agregar','Add'];
-  const tray=`<aside class="tray"><div class="tabs">${tabs}</div>
-    ${trayList.some(id=>(gsTok(id)||[])[5]==='r')?`<div class="rleg"><span class="r1">1/12</span> ${es?'Idea de la reunión del 1/12, todavía no está en el juego':'Idea from the Dec 1 meeting, not in the game yet'}</div>`:''}<div class="traytoks">${trayList.map(id=>tok(id)).join('')||`<span class="fsub">${es?'Todavía no hay fichas acá.':'No tokens here yet.'}</span>`}</div>
+  const tray=`<aside class="tray"><label class="gsearch"><span aria-hidden="true">🔍</span><input type="search" id="gsQ" placeholder="${es?'Buscar ficha…':'Search tokens…'}" value="${gsQuery.replace(/"/g,'&quot;')}" autocomplete="off"></label>${qn?'':`<div class="tabs">${tabs}</div>`}
+    ${trayList.some(id=>(gsTok(id)||[])[5]==='r')?`<div class="rleg"><span class="r1">1/12</span> ${es?'Idea de la reunión del 1/12, todavía no está en el juego':'Idea from the Dec 1 meeting, not in the game yet'}</div>`:''}<div class="traytoks">${qn?(trayList.map(id=>`<div class="sres" data-go="${id}" title="${es?'Ir a la ficha':'Go to token'}">${tok(id)}<span class="scat">${catName(id)}</span></div>`).join('')||`<span class="fsub">${es?'No hay fichas con ese nombre.':'No tokens match.'}</span>`):(trayList.map(id=>tok(id)).join('')||`<span class="fsub">${es?'Todavía no hay fichas acá.':'No tokens here yet.'}</span>`)}</div>
     ${ed?`<button class="add" data-act="new">＋ ${addLbl[es?0:1]}</button><div class="trayfoot"><button class="act" data-act="undo"${gsUndo.length?'':' disabled'}>↶ ${es?'Deshacer':'Undo'}</button></div>`:''}</aside>`;
   // columnas: vuelo plegado = 1 columna; desplegado = «todo el avión» + una por zona
   const zs=f=>['all',...(S.zones[f]||[])];
@@ -2141,6 +2158,7 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
   let drag=null;
   const snap=()=>{ gsUndo.push(JSON.stringify(scriptState)); if(gsUndo.length>50) gsUndo.shift(); };
   body.addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]'); if(g&&!e.target.closest('.tx')){ if(gsDragged) return; gsGo(g.dataset.go); return; }
     const t=e.target.closest('[data-tab]'); if(t){ gsTab=t.dataset.tab; renderScript(); return; }
     const a=e.target.closest('[data-act]');
     // ver solo vuelos o solo biomas: nunca se ocultan los dos
@@ -2183,6 +2201,11 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
     if(!document.getElementById('view-guion').classList.contains('active')) return;
     const t=e.target; if(t.closest&&t.closest('input,textarea,select,[contenteditable="true"]')) return;
     e.preventDefault(); if(gsUndo.length){ scriptState=JSON.parse(gsUndo.pop()); saveScript(); renderScript(); } });
+  // lupa: escribir filtra; Enter va a la primera; Esc borra
+  body.addEventListener('input',e=>{ if(e.target.id!=='gsQ') return; gsQuery=e.target.value; renderScript(); const q=document.getElementById('gsQ'); if(q){ q.focus(); q.setSelectionRange(q.value.length,q.value.length); } });
+  body.addEventListener('keydown',e=>{ if(e.target.id!=='gsQ') return;
+    if(e.key==='Enter'){ const f=body.querySelector('.sres'); if(f) gsGo(f.dataset.go); }
+    if(e.key==='Escape'){ gsQuery=''; renderScript(); } });
   body.addEventListener('dblclick',e=>{
     if(!EDITABLE) return; const t=e.target.closest('.traytoks .tok'); if(!t) return;
     const lb=t.querySelector('.lb'), old=lb.textContent; let done=false;
@@ -2210,14 +2233,14 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
     if(tgt!==drag.over){ drag.over&&drag.over.classList.remove('over'); drag.over=tgt; tgt&&tgt.classList.add('over'); }
   });
   const end=e=>{
-    if(!drag) return; const d=drag; drag=null;
+    if(!drag) return; const d=drag; drag=null; if(d.ghost){ gsDragged=true; setTimeout(()=>{ gsDragged=false; },0); }
     if(!d.ghost) return; d.ghost.remove(); d.el.classList.remove('dragging'); d.over&&d.over.classList.remove('over');
     const tgt=d.over; if(!tgt) return;
     const C=scriptState.cells;
     if((gsTok(d.id)||[])[4]==='avion'){ const f=tgt.dataset.flight; if(!f||scriptState.planes[f]===d.id) return; snap(); gsSetPlane(f,d.id); saveScript(); renderScript(); return; }
     { const key=tgt.dataset.cell; if(key===d.from) return; snap();
       if(d.from) C[d.from]=(C[d.from]||[]).filter(x=>x!==d.id);
-      C[key]=C[key]||[]; if(!C[key].includes(d.id)) C[key].push(d.id); }
+      C[key]=C[key]||[]; if(!C[key].includes(d.id)) C[key].push(d.id); gsMore.add(key); }
     saveScript(); renderScript();
   };
   body.addEventListener('pointerup',end); body.addEventListener('pointercancel',e=>{ if(drag&&drag.ghost){ drag.ghost.remove(); drag.el.classList.remove('dragging'); drag.over&&drag.over.classList.remove('over'); } drag=null; });
