@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:56:57.903Z",
+  "updated": "2026-12-02T15:57:23.037Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -621,7 +621,8 @@
       "f1:all|ev": [
         "tormenta",
         "fuego",
-        "bebellora"
+        "bebellora",
+        "tornado"
       ],
       "f1:all|idea": [
         "llave",
@@ -729,7 +730,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:56:54.773Z",
+    "ts": "2026-12-02T15:57:20.114Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
