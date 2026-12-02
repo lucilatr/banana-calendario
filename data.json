@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T18:35:57.319Z",
+  "updated": "2026-12-02T19:57:51.765Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -508,7 +508,6 @@
         "hbengalas"
       ],
       "f3:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbandeja",
@@ -518,7 +517,6 @@
         "hmascara"
       ],
       "f4:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbandeja",
@@ -529,7 +527,6 @@
         "hsnorkel"
       ],
       "f5:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbandeja",
@@ -539,7 +536,6 @@
         "hmascara"
       ],
       "f6:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbandeja",
@@ -549,7 +545,6 @@
         "hmascara"
       ],
       "f7:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbandeja",
@@ -559,7 +554,6 @@
         "hmascara"
       ],
       "f8:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbandeja",
@@ -579,7 +573,6 @@
       ],
       "f1:all|idea": [],
       "f1:all|hel": [
-        "hcowbell",
         "hcafetera",
         "hmartillo",
         "hbandeja",
@@ -722,7 +715,104 @@
         "baldes"
       ],
       "oceano|ev": [],
-      "f1|mis": []
+      "f1|mis": [],
+      "v_basico:all|jug": [],
+      "v_basico:all|ev": [],
+      "v_basico:all|idea": [],
+      "v_basico:all|pide": [],
+      "v_basico:all|hace": [],
+      "v_carguero:all|jug": [
+        "cargar"
+      ],
+      "v_carguero:all|ev": [
+        "cajarota"
+      ],
+      "v_carguero:all|idea": [],
+      "v_carguero:all|hace": [],
+      "v_carguero:all|pide": [],
+      "v_submarino:all|jug": [],
+      "v_submarino:all|ev": [
+        "agujeros",
+        "aguaentra",
+        "hueco"
+      ],
+      "v_submarino:timon|jug": [
+        "pescar"
+      ],
+      "v_submarino:all|pide": [],
+      "v_submarino:all|hace": [],
+      "v_submarino:energia|jug": [
+        "cmx6d1n7n",
+        "baldes"
+      ],
+      "v_jumbo:all|jug": [],
+      "v_jumbo:first|pide": [
+        "hueco"
+      ],
+      "v_jumbo:first|hace": [],
+      "v_jumbo:first|idea": [],
+      "v_jumbo:business|pide": [
+        "hueco"
+      ],
+      "v_jumbo:economy|pide": [],
+      "v_jumbo:economy|hace": [],
+      "v_jumbo:business|hace": [],
+      "v_jumbo:economy|ev": [],
+      "v_jumbo:first|ev": [],
+      "v_jumbo:business|ev": [],
+      "v_lujo:all|idea": [],
+      "v_lujo:pista|pide": [
+        "whisky",
+        "tragos"
+      ],
+      "v_lujo:pista|hace": [
+        "aburren",
+        "pelean"
+      ],
+      "v_lujo:pista|jug": [
+        "dj",
+        "animar",
+        "preparar",
+        "hueco"
+      ],
+      "v_lujo:pista|ev": [
+        "parlante"
+      ],
+      "v_lujo:pista|idea": [],
+      "v_lujo:jacuzzi|pide": [
+        "juguetes",
+        "finger"
+      ],
+      "v_lujo:jacuzzi|hace": [
+        "cocinan"
+      ],
+      "v_lujo:jacuzzi|jug": [
+        "temp",
+        "hueco"
+      ],
+      "v_lujo:abajo|pide": [],
+      "v_lujo:abajo|jug": [],
+      "v_lujo:all|jug": [],
+      "v_lujo:all|ev": [],
+      "v_lujo:abajo|hace": [],
+      "base|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "base|hace": [
+        "cmx69boeh",
+        "canibal",
+        "explotan"
+      ],
+      "base|jug": [
+        "pilotar",
+        "servir",
+        "calmarbebe"
+      ],
+      "base|ev": [
+        "bebellora"
+      ]
     },
     "zones": {
       "f1": [],
@@ -747,16 +837,55 @@
         "jacuzzi",
         "abajo"
       ],
-      "f8": []
+      "f8": [],
+      "v_basico": [
+        "asientos",
+        "cabina",
+        "bodega"
+      ],
+      "v_carguero": [
+        "bodega",
+        "rampa",
+        "cabina"
+      ],
+      "v_submarino": [
+        "timon",
+        "energia"
+      ],
+      "v_jumbo": [
+        "first",
+        "business",
+        "economy"
+      ],
+      "v_lujo": [
+        "pista",
+        "jacuzzi",
+        "abajo"
+      ],
+      "v_nave": [
+        "nave",
+        "antigrav"
+      ],
+      "v_basbus": [
+        "business",
+        "economy",
+        "cabina",
+        "bodega"
+      ],
+      "v_filas32": [
+        "filas32",
+        "cabina",
+        "bodega"
+      ]
     },
     "planes": {
-      "f1": "connie_bus",
+      "f1": "basico",
       "f2": "carguero",
-      "f3": "connie_bus",
+      "f3": "basico",
       "f4": "submarino",
-      "f5": "family",
-      "f6": "jumbito",
-      "f7": "jumbito",
+      "f5": "jumbo",
+      "f6": "lujo",
+      "f7": "lujo",
       "f8": "nave"
     },
     "flights": [
@@ -842,7 +971,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T18:35:54.321Z",
+    "ts": "2026-12-02T19:57:48.755Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -852,12 +981,45 @@
       "cmx6d42yf",
       "algo",
       "aspirar",
-      "hbong"
+      "hbong",
+      "hcowbell"
     ],
     "moved": {
       "canibal": 1,
       "pbebe": 1,
-      "riskInit": 1
-    }
+      "riskInit": 1,
+      "veh": 1
+    },
+    "status": {
+      "cajarota": "val",
+      "parlante": "val",
+      "motores": "val",
+      "ceniza": "val",
+      "arena": "val",
+      "everest": "val",
+      "equipaje": "val",
+      "banana": "juego",
+      "cafe": "juego",
+      "soda": "juego",
+      "hcowbell": "juego",
+      "hcafetera": "juego",
+      "hmartillo": "juego",
+      "hbong": "juego",
+      "hbandeja": "juego",
+      "hmatafuegos": "juego",
+      "hlanzallamas": "juego",
+      "hbengalas": "juego",
+      "hmascara": "juego"
+    },
+    "vehicles": [
+      "basico",
+      "basbus",
+      "jumbo",
+      "lujo",
+      "filas32",
+      "carguero",
+      "submarino",
+      "nave"
+    ]
   }
 }
