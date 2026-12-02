@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:30:26.768Z",
+  "updated": "2026-12-02T22:30:34.784Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -966,6 +966,9 @@
       ],
       "zminada|cons@agujeros": [
         "aguaentra"
+      ],
+      "zminada|jug@aguaentra": [
+        "baldes"
       ]
     },
     "zones": {
@@ -1152,7 +1155,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:30:23.829Z",
+    "ts": "2026-12-02T22:30:31.729Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
