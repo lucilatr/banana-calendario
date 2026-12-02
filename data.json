@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:02:56.372Z",
+  "updated": "2026-12-02T17:03:06.089Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -448,13 +448,8 @@
         "servir"
       ],
       "f7|mis": [],
-      "f7:all|jug": [
-        "disparar",
-        "tirarbebes"
-      ],
-      "f7:all|ev": [
-        "avionetas"
-      ],
+      "f7:all|jug": [],
+      "f7:all|ev": [],
       "f7:all|idea": [],
       "f7:pista|pide": [
         "whisky",
@@ -845,7 +840,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T17:02:53.352Z",
+    "ts": "2026-12-02T17:03:05.869Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
