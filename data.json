@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:50:52.758Z",
+  "updated": "2026-12-02T16:53:01.021Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -819,9 +819,12 @@
       },
       "cocinan": {
         "es": "Se cocinan (jacuzzi)"
+      },
+      "baldes": {
+        "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:50:49.719Z",
+    "ts": "2026-12-02T16:52:58.070Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
