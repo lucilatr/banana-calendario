@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:57:59.701Z",
+  "updated": "2026-12-02T21:58:34.679Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -955,6 +955,9 @@
       "ztormenta|cons@rayos": [
         "fuego",
         "bebefuego"
+      ],
+      "ztormenta|jug@tornado": [
+        "cmx6o197p"
       ]
     },
     "zones": {
@@ -1141,7 +1144,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T21:57:56.669Z",
+    "ts": "2026-12-02T21:58:31.723Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
