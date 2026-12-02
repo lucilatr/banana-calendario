@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:58:02.716Z",
+  "updated": "2026-12-02T15:58:10.778Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -441,9 +441,7 @@
       "f6:pista|ev": [
         "parlante"
       ],
-      "f6:pista|idea": [
-        "trencito"
-      ],
+      "f6:pista|idea": [],
       "f6:jacuzzi|pide": [
         "juguetes",
         "masaje"
@@ -720,7 +718,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:57:52.074Z",
+    "ts": "2026-12-02T15:58:07.808Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
