@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:54:39.044Z",
+  "updated": "2026-12-02T21:56:36.614Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1099,6 +1099,13 @@
         "Mueren",
         "Mueren",
         "jug"
+      ],
+      [
+        "cmx6o197p",
+        "↗️",
+        "Esquivar",
+        "Esquivar",
+        "ev"
       ]
     ],
     "labels": {
@@ -1124,7 +1131,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T21:54:35.820Z",
+    "ts": "2026-12-02T21:56:33.637Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
