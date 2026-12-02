@@ -2152,6 +2152,8 @@ function renderScript(){
   // un vuelo desplegado ocupa al menos 4 columnas: si tiene menos de 3 zonas, «todo el avión» se ensancha
   const cw=c=>c.t==='z'&&c.z==='all'?122*(1+Math.max(0,3-(S.zones[c.f]||[]).length)):122;
   const minW=150+cols.reduce((a,c)=>a+cw(c),0);
+  // un solo vuelo a la vista: ocupa todo el ancho, con sus columnas repartidas en partes iguales
+  const full=!!gsFocus&&SF&&!SB&&!SR;
   b.classList.toggle('edit',ed);
   b.innerHTML=`<div class="gshead"><h1>📜 ${es?'Estructura':'Structure'}</h1><div class="gsacts">
       <button class="zall" data-act="export">⬇️ ${es?'Exportar planilla':'Export sheet'}</button>
@@ -2163,7 +2165,7 @@ function renderScript(){
       <button class="sw${SR?' on':''}" data-act="showr">${SR?'▾':'▸'} ⚠️ ${es?'Zonas de riesgo':'Risk zones'}</button>
       <button class="sw${SB?' on':''}" data-act="showb">${SB?'▾':'▸'} 🗺️ ${es?'Biomas':'Biomes'}</button>
 </div>
-      <div class="gsscroll"><table style="width:${minW}px"><colgroup><col class="lbl">${cols.map(c=>`<col style="width:${cw(c)}px">`).join('')}</colgroup>
+      <div class="gsscroll"><table style="${full?`width:100%;min-width:${minW}px`:`width:${minW}px`}"><colgroup><col class="lbl">${cols.map(c=>full?'<col>':`<col style="width:${cw(c)}px">`).join('')}</colgroup>
       <tr><th class="corner"${anyOpen?' rowspan="2"':''}></th>${fh}${rh}${bh}</tr>${zh}${rows}</table></div></div></div>`;
   gsEqualRows();
 }
