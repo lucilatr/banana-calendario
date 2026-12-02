@@ -2122,7 +2122,7 @@ function renderScript(){
     const T=(r[0]==='hel'&&!gsHelOpen)?miniToks:toks;
     cols.forEach((c,ci)=>{ const dv=c.div?' div':'';
       if((c.t==='b'&&(r[0]==='mis'||r[0]==='hel'||r[0]==='cruza'))||(c.t==='r'&&(r[0]==='mis'||r[0]==='cruza'||r[0]==='hel'))){ h+=`<td class="nomis${dv}"></td>`; return; }
-      const T3=r[0]==='hel'?T:toks3;
+      const T3=r[0]==='hel'||r[0]==='jug'?T:toks3; // Jugadores hacen: siempre todas las fichas a la vista
       if(c.t==='b'){ h+=cellTd(c.b+'|'+r[0],dv,T3(c.b+'|'+r[0])); return; }
       if(c.t==='r'){ h+=cellTd(c.r+'|'+r[0],dv+' rcell',T3(c.r+'|'+r[0])); return; }
       if(r[0]==='mis'||r[0]==='cruza'){ if(c.t==='z'&&!c.first) return; const n=c.t==='z'?zs(c.f).length:1; const k=c.f+'|'+r[0];
@@ -2174,7 +2174,7 @@ function gsExport(){
 }
 // con zonas desplegadas, todas las filas con la misma altura: la de la más alta
 function gsEqualRows(){
-  const tds=[...document.querySelectorAll('#gsBody td.rl')].filter(td=>td.dataset.row!=='hel'&&td.dataset.row!=='cruza'); if(!tds.length) return;
+  const tds=[...document.querySelectorAll('#gsBody td.rl')].filter(td=>!['hel','cruza','jug'].includes(td.dataset.row)); if(!tds.length) return;
   tds.forEach(td=>td.style.height='');
   if(!(gsShow.f&&gsOpen.size) && gsShow.f) return;
   const h=Math.max(...tds.map(td=>td.parentElement.getBoundingClientRect().height));
