@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T20:08:27.431Z",
+  "updated": "2026-12-02T20:08:39.992Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -872,9 +872,7 @@
       ],
       "v_basbus": [
         "business",
-        "economy",
-        "cabina",
-        "bodega"
+        "economy"
       ],
       "v_filas32": [
         "filas32",
@@ -975,7 +973,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T20:08:24.506Z",
+    "ts": "2026-12-02T20:08:36.989Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
