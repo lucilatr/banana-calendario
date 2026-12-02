@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:56:20.389Z",
+  "updated": "2026-12-02T16:56:28.370Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -393,9 +393,7 @@
         "cafe",
         "soda"
       ],
-      "f5:first|hace": [
-        "exigen"
-      ],
+      "f5:first|hace": [],
       "f5:first|idea": [],
       "f5:business|pide": [
         "banana",
@@ -407,9 +405,7 @@
         "cafe",
         "soda"
       ],
-      "f5:economy|hace": [
-        "pelean"
-      ],
+      "f5:economy|hace": [],
       "f6:all|idea": [],
       "f6:pista|pide": [
         "whisky",
@@ -832,7 +828,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:56:17.444Z",
+    "ts": "2026-12-02T16:56:25.406Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
