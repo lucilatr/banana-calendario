@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:57:48.128Z",
+  "updated": "2026-12-02T15:57:52.299Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -370,9 +370,7 @@
         "avionetas",
         "agujeros"
       ],
-      "f3:all|idea": [
-        "globos"
-      ],
+      "f3:all|idea": [],
       "f3:asientos|pide": [
         "banana",
         "cafe",
@@ -409,9 +407,7 @@
       "f5:first|hace": [
         "exigen"
       ],
-      "f5:first|idea": [
-        "masluj"
-      ],
+      "f5:first|idea": [],
       "f5:business|pide": [
         "banana",
         "cafe",
@@ -724,7 +720,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:57:45.041Z",
+    "ts": "2026-12-02T15:57:52.074Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
