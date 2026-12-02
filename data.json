@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:02:23.986Z",
+  "updated": "2026-12-02T17:02:56.372Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -722,6 +722,9 @@
       ],
       "f5:business|ev": [
         "bebellora"
+      ],
+      "f7:jacuzzi|pide": [
+        "juguetes"
       ]
     },
     "zones": {
@@ -842,7 +845,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T17:02:20.917Z",
+    "ts": "2026-12-02T17:02:53.352Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
