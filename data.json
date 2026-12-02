@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:51:49.812Z",
+  "updated": "2026-12-02T21:54:39.044Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -942,6 +942,9 @@
       ],
       "zradio|cons@mutante": [
         "explotan"
+      ],
+      "zrestr|cons@misiles": [
+        "motorroto"
       ]
     },
     "zones": {
@@ -1121,7 +1124,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T21:51:46.886Z",
+    "ts": "2026-12-02T21:54:35.820Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
