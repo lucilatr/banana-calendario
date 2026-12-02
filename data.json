@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:03:12.352Z",
+  "updated": "2026-12-02T16:23:40.545Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -632,6 +632,54 @@
         "cmx69boeh",
         "canibal",
         "explotan"
+      ],
+      "f1|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
+      ],
+      "f2|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
+      ],
+      "f3|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
+      ],
+      "f4|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
+      ],
+      "f5|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
+      ],
+      "f6|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
+      ],
+      "f7|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
+      ],
+      "f8|cruza": [
+        "zguerra",
+        "zradio",
+        "zrestr",
+        "ztormenta"
       ]
     },
     "zones": {
@@ -676,8 +724,8 @@
     },
     "flights": [
       "f1",
-      "f2",
       "f3",
+      "f2",
       "f4",
       "f5",
       "f6",
@@ -709,14 +757,15 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:03:09.299Z",
+    "ts": "2026-12-02T16:23:37.630Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
     ],
     "moved": {
       "canibal": 1,
-      "pbebe": 1
+      "pbebe": 1,
+      "riskInit": 1
     }
   }
 }
