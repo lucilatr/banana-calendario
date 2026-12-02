@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:04:20.095Z",
+  "updated": "2026-12-02T21:04:25.090Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -851,6 +851,9 @@
       ],
       "v_lujo:pista|jat@tragos": [
         "hueco"
+      ],
+      "v_lujo:pista|hace@tragos": [
+        "hueco"
       ]
     },
     "zones": {
@@ -993,7 +996,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:04:17.160Z",
+    "ts": "2026-12-02T21:04:22.076Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
