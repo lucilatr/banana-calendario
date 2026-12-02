@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:18:23.327Z",
+  "updated": "2026-12-02T17:19:27.603Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -416,8 +416,7 @@
       "f6:all|idea": [],
       "f6:pista|pide": [
         "whisky",
-        "tragos",
-        "finger"
+        "tragos"
       ],
       "f6:pista|hace": [
         "aburren",
@@ -433,7 +432,8 @@
       ],
       "f6:pista|idea": [],
       "f6:jacuzzi|pide": [
-        "juguetes"
+        "juguetes",
+        "finger"
       ],
       "f6:jacuzzi|hace": [
         "cocinan"
@@ -848,7 +848,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:18:20.336Z",
+    "ts": "2026-12-02T17:19:24.687Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
