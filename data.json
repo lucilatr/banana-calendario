@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:38:38.678Z",
+  "updated": "2026-12-02T16:38:48.506Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -705,6 +705,9 @@
       ],
       "zrestr|ev": [
         "misiles"
+      ],
+      "zrestr|jug": [
+        "cmx6cockd"
       ]
     },
     "zones": {
@@ -810,7 +813,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:38:35.677Z",
+    "ts": "2026-12-02T16:38:45.560Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
