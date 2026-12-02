@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:33:02.230Z",
+  "updated": "2026-12-02T16:33:43.351Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -757,6 +757,13 @@
         "Piden comida",
         "Piden comida",
         "pas"
+      ],
+      [
+        "cmx6ci0nd",
+        "💡",
+        "Inyectan mutantes",
+        "Inyectan mutantes",
+        "jug"
       ]
     ],
     "labels": {
@@ -767,7 +774,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:32:59.269Z",
+    "ts": "2026-12-02T16:33:40.297Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
