@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:05:33.384Z",
+  "updated": "2026-12-02T17:05:59.790Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -840,9 +840,12 @@
       },
       "baldes": {
         "es": "Vaciar el agua"
+      },
+      "erupcion": {
+        "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:05:30.391Z",
+    "ts": "2026-12-02T17:05:56.724Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
