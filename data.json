@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:47:26.976Z",
+  "updated": "2026-12-02T16:47:46.537Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -378,7 +378,8 @@
         "aguaentra"
       ],
       "f4:timon|jug": [
-        "pescar"
+        "pescar",
+        "servir"
       ],
       "f5|mis": [],
       "f5:all|jug": [
@@ -803,7 +804,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:47:24.008Z",
+    "ts": "2026-12-02T16:47:43.521Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
