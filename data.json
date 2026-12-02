@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:06:00.785Z",
+  "updated": "2026-12-02T21:15:19.935Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -687,9 +687,13 @@
       "oceano|ev": [],
       "f1|mis": [],
       "v_basico:all|jug": [],
-      "v_basico:all|ev": [],
+      "v_basico:all|ev": [
+        "hueco"
+      ],
       "v_basico:all|idea": [],
-      "v_basico:all|pide": [],
+      "v_basico:all|pide": [
+        "hueco"
+      ],
       "v_basico:all|hace": [],
       "v_carguero:all|jug": [],
       "v_carguero:all|ev": [
@@ -697,7 +701,9 @@
       ],
       "v_carguero:all|idea": [],
       "v_carguero:all|hace": [],
-      "v_carguero:all|pide": [],
+      "v_carguero:all|pide": [
+        "hueco"
+      ],
       "v_submarino:all|jug": [],
       "v_submarino:all|ev": [
         "agujeros",
@@ -707,7 +713,9 @@
       "v_submarino:timon|jug": [
         "pescar"
       ],
-      "v_submarino:all|pide": [],
+      "v_submarino:all|pide": [
+        "hueco"
+      ],
       "v_submarino:all|hace": [],
       "v_submarino:energia|jug": [
         "cmx6d1n7n",
@@ -728,7 +736,6 @@
       "v_jumbo:economy|ev": [],
       "v_jumbo:first|ev": [],
       "v_jumbo:business|ev": [],
-      "v_lujo:all|idea": [],
       "v_lujo:pista|pide": [
         "whisky",
         "tragos"
@@ -740,7 +747,10 @@
       "v_lujo:pista|ev": [
         "parlante"
       ],
-      "v_lujo:pista|idea": [],
+      "v_lujo:pista|idea": [
+        "dj",
+        "animar"
+      ],
       "v_lujo:jacuzzi|pide": [
         "juguetes",
         "finger"
@@ -753,8 +763,6 @@
         "hueco"
       ],
       "v_lujo:abajo|jug": [],
-      "v_lujo:all|jug": [],
-      "v_lujo:all|ev": [],
       "v_lujo:abajo|hace": [],
       "base|pide": [
         "banana",
@@ -807,10 +815,7 @@
         "servir",
         "calmarbebe"
       ],
-      "v_lujo:pista|jat": [
-        "dj",
-        "animar"
-      ],
+      "v_lujo:pista|jat": [],
       "v_lujo:jacuzzi|jat": [
         "temp",
         "hueco"
@@ -857,7 +862,30 @@
       ],
       "v_lujo:pista|cons@parlante": [
         "aburren"
-      ]
+      ],
+      "v_basbus:all|pide": [
+        "hueco"
+      ],
+      "v_basbus:all|ev": [
+        "hueco"
+      ],
+      "v_jumbo:all|ev": [
+        "hueco"
+      ],
+      "v_filas32:all|pide": [
+        "hueco"
+      ],
+      "v_filas32:all|ev": [
+        "hueco"
+      ],
+      "v_nave:all|pide": [
+        "hueco"
+      ],
+      "v_nave:all|ev": [
+        "hueco"
+      ],
+      "v_lujo:abajo|idea": [],
+      "v_lujo:abajo|ev": []
     },
     "zones": {
       "f1": [],
@@ -999,7 +1027,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:05:57.629Z",
+    "ts": "2026-12-02T21:15:16.918Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1020,7 +1048,9 @@
       "vmis": 1,
       "loops": 1,
       "zord": 1,
-      "chain1": 1
+      "chain1": 1,
+      "idea2": 1,
+      "huecos2": 1
     },
     "status": {
       "cajarota": "val",
@@ -1052,6 +1082,9 @@
       "carguero",
       "submarino",
       "nave"
-    ]
+    ],
+    "noAll": {
+      "v_lujo": true
+    }
   }
 }
