@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:32:07.860Z",
+  "updated": "2026-12-02T16:32:50.613Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -688,9 +688,7 @@
       "zradio|ev": [
         "mutante"
       ],
-      "zradio|jug": [
-        "pjeringas"
-      ]
+      "zradio|jug": []
     },
     "zones": {
       "f1": [],
@@ -767,11 +765,12 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:32:04.884Z",
+    "ts": "2026-12-02T16:32:50.469Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
-      "nuclear"
+      "nuclear",
+      "pjeringas"
     ],
     "moved": {
       "canibal": 1,
