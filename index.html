@@ -2042,6 +2042,8 @@ function pickScript(pub,pubTs){
     Object.keys(st.cells).forEach(k=>{ if(k.endsWith('|hel')) st.cells[k]=st.cells[k].filter(x=>!['hbanana','hcafe','hsoda'].includes(x)); });
     (st.flights||GS_FLIGHTS_DEFAULT).filter(f=>GS_FLIGHTS_DEFAULT.includes(f)).forEach(f=>{ const k=f+':all|hel'; if(!(st.cells[k]||[]).length) st.cells[k]=gsHelFor(f); }); st.helInit=2; }
   // fichas que cambiaron de fila: se mueven una sola vez a la fila nueva de la misma columna
+  // las fichas sacadas de la lista no quedan puestas en ninguna celda
+  if((st.hidden||[]).length) Object.keys(st.cells).forEach(k=>{ st.cells[k]=st.cells[k].filter(x=>!st.hidden.includes(x)); });
   // por defecto cada vuelo puede cruzar todas las zonas de riesgo (una sola vez; las zonas se completan a mano)
   st.moved=st.moved||{}; if(!st.moved.riskInit){ (st.flights||GS_FLIGHTS_DEFAULT).forEach(f=>{ const k=f+'|cruza'; if(!(st.cells[k]||[]).length) st.cells[k]=['zguerra','zradio','zrestr','ztormenta']; });
     st.moved.riskInit=1; }
@@ -2204,7 +2206,9 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
     if(!a){ const fhd=e.target.closest('th.fhd'); if(fhd&&!gsFocus&&!gsDragged){ gsFocus=fhd.dataset.flight; renderScript(); window.scrollTo({top:0}); } return; }
     if(!EDITABLE) return;
     const es=lang==='es';
-    if(a.dataset.act==='hide'){ const t=a.closest('.tok'); if(!t) return; snap(); scriptState.hidden=scriptState.hidden||[]; if(!scriptState.hidden.includes(t.dataset.id)) scriptState.hidden.push(t.dataset.id); saveScript(); renderScript(); return; }
+    if(a.dataset.act==='hide'){ const t=a.closest('.tok'); if(!t) return; snap(); scriptState.hidden=scriptState.hidden||[]; if(!scriptState.hidden.includes(t.dataset.id)) scriptState.hidden.push(t.dataset.id);
+      // sacarla de la lista también la saca de todas las celdas donde estaba puesta
+      Object.keys(scriptState.cells).forEach(k=>{ scriptState.cells[k]=scriptState.cells[k].filter(x=>x!==t.dataset.id); }); saveScript(); renderScript(); return; }
     if(a.dataset.act==='rm'){ const t=a.closest('.tok'), k=t&&t.dataset.from; if(!k) return; snap(); scriptState.cells[k]=(scriptState.cells[k]||[]).filter(x=>x!==t.dataset.id); saveScript(); renderScript(); return; }
     if(a.dataset.act==='undo' && gsUndo.length){ scriptState=JSON.parse(gsUndo.pop()); saveScript(); renderScript(); }
     if(a.dataset.act==='new'){ const name=prompt(gsTab==='mis'?(es?'Misión nueva:':'New mission:'):(es?'Nombre de la ficha:':'Token name:')); if(!name||!name.trim()) return;
