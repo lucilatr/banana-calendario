@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:50:22.912Z",
+  "updated": "2026-12-02T21:50:32.115Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -937,7 +937,8 @@
         "jradiacion",
         "cmx6cj99l"
       ],
-      "zradio|cons@cmx6ckbwd": [
+      "zradio|cons@cmx6ckbwd": [],
+      "zradio|cons@mutante": [
         "explotan"
       ]
     },
@@ -1104,7 +1105,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T21:50:19.968Z",
+    "ts": "2026-12-02T21:50:29.151Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
