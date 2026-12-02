@@ -295,7 +295,11 @@
   .sbitem:focus-visible,.sbToggle:focus-visible,.sbfoot .btn:focus-visible{outline:2px solid var(--sb-yellow);outline-offset:1px;}
   .sidebar.collapsed .sbnav{padding-inline:10px;}
   .sidebar.collapsed .sbitem{justify-content:center;padding-inline:0;}
-  .sbfoot{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 14px;border-top:1px solid var(--sb-line);}
+  .sbfoot{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 14px;border-top:1px solid var(--sb-line);position:sticky;bottom:0;background:var(--sb-bg);z-index:1;}
+  .sidebar.collapsed.editing .sbfoot{display:flex;flex-direction:column;padding:10px 6px;}
+  .sidebar.collapsed.editing .sbfoot>:not(#pubBtn){display:none;}
+  .sidebar.collapsed.editing #pubBtn{font-size:0;padding:6px 0;}
+  .sidebar.collapsed.editing #pubBtn::before{content:'⬆️';font-size:16px;}
   .sbfoot .btn{background:rgba(255,255,255,.07);border:1px solid var(--sb-line);color:var(--sb-text);}
   .sbfoot .btn:hover{background:rgba(255,255,255,.13);border-color:var(--sb-line);}
   .sbfoot #pubBtn{width:100%;background:var(--sb-yellow);border-color:var(--sb-yellow);color:#1b150d;font-weight:700;}
@@ -2208,7 +2212,7 @@ $('#mileAlert').addEventListener('click',(e)=>{ const b=e.target.closest('[data-
   c.scrollIntoView({block:'nearest',behavior:'smooth'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),2500); });
 $('#sumBody').addEventListener('click',(e)=>{ const b=e.target.closest('[data-goto]'); if(b) showView(b.dataset.goto); });
 $('#meetBody').addEventListener('click',(e)=>{ const top=e.target.closest('.mctop'); if(top) top.parentElement.classList.toggle('open'); });
-if(EDITABLE && $('#pubBtn')){ $('#pubBtn').style.display=''; $('#pubBtn').onclick=publish; }
+if(EDITABLE && $('#pubBtn')){ $('#pubBtn').style.display=''; $('#sidebar').classList.add('editing'); $('#pubBtn').title='Publicar'; $('#pubBtn').onclick=publish; }
 $('#weeks').addEventListener('click',(e)=>{ const c=e.target.closest('.cell.wk'); if(!c) return; const w=+c.dataset.w; expandedWk.has(w)?expandedWk.delete(w):expandedWk.add(w); render(); });
 $('#rows').addEventListener('click',(e)=>{
   const gt=e.target.closest('.grpTitle');
