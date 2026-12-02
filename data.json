@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:30:24.512Z",
+  "updated": "2026-12-02T16:31:22.507Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -681,6 +681,9 @@
       ],
       "zguerra|ev": [
         "avionetas"
+      ],
+      "zguerra|jug": [
+        "disparar"
       ]
     },
     "zones": {
@@ -758,7 +761,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:30:21.399Z",
+    "ts": "2026-12-02T16:31:19.452Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
