@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:38:59.475Z",
+  "updated": "2026-12-02T22:39:04.133Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1166,7 +1166,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:38:59.054Z",
+    "ts": "2026-12-02T22:39:01.170Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1257,7 +1257,8 @@
       "ztormenta|jug@rayos#cmx6o197p": "juego",
       "ztormenta|cons@rayos#fuego": "juego",
       "ztormenta|cons@rayos#bebefuego": "juego",
-      "ztormenta|ev#turbulencia": "juego"
+      "ztormenta|ev#turbulencia": "juego",
+      "ztormenta|jug@turbulencia#cmx6o197p": "juego"
     }
   }
 }
