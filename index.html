@@ -508,6 +508,13 @@
   body.dark .gs .bh .fic{color:var(--c-qa-b);}
   .gs td{vertical-align:top;padding:4px 3px;border-top:1px solid var(--grid);}
   .gs td.cell{min-height:40px;}
+  .gs.edit th.fhd{cursor:grab;}
+  .gs .fmove{position:absolute;top:50%;transform:translateY(-50%);width:20px;height:30px;border:1px solid var(--gridStrong);border-radius:6px;background:var(--bg);color:var(--muted);font-size:16px;font-weight:800;line-height:1;cursor:pointer;padding:0;}
+  .gs .fmove:hover{color:var(--text);border-color:var(--text);}
+  .gs .fmove.l{left:4px;} .gs .fmove.r{right:4px;}
+  .gs th.fhd.fmoving{opacity:.45;}
+  .gs th.fhd.dropL{box-shadow:inset 4px 0 0 var(--c-sys-a);}
+  .gs th.fhd.dropR{box-shadow:inset -4px 0 0 var(--c-sys-a);}
   .gs th.fhd.over{outline:2px dashed var(--c-sys-a);outline-offset:-2px;background:color-mix(in srgb,var(--c-sys-a) 12%,transparent);}
   .gs td.nomis{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--grid) 6px 7px);}
   .gs td.cell.over{background:color-mix(in srgb,var(--c-sys-a) 12%,transparent);outline:2px dashed var(--c-sys-a);outline-offset:-2px;}
@@ -2105,7 +2112,7 @@ function renderScript(){
   const planeSel=f=>`<select class="psel" data-f="${f}">${S.planes[f]?'':`<option value="" selected>${es?'— Elegí avión —':'— Choose plane —'}</option>`}${planeIds.map(id=>`<option value="${id}"${S.planes[f]===id?' selected':''}>${planeName(id)}</option>`).join('')}</select>`;
   const fh=!SF?'':FL.map((f,i)=>{ const open=gsOpen.has(f.k), n=open?zs(f.k).length:1;
     const zi=(S.zones[f.k]||[]).map(z=>gsZone(z)[0]).join(' ');
-    return `<th colspan="${n}" class="fhd${i===0?' div':''}${open?' open':''}" data-flight="${f.k}"${ed?` title="${gsFocus?'':(es?'Tocá para ver solo este vuelo. ':'Tap to see only this flight. ')}${es?'Soltá un avión acá para cambiarlo':'Drop a plane here to change it'}"`:''}><div class="fh">${ed?`<button class="fdel fundo" data-act="undo"${gsUndo.length?'':' disabled'} title="${es?'Deshacer lo último que hiciste':'Undo your last change'}">↶</button>`:''}${ed?`<button class="fdel" data-act="delflight" data-f="${f.k}" title="${es?'Sacar ruta':'Remove route'}">×</button>`:''}<span class="fn">${num(f)}</span><span class="fic">${svg(gsPlane(f.k)[0])}</span>${ed?planeSel(f.k):`<span>${planeName(S.planes[f.k])}</span>`}<span class="zt">${open?'▾':'▸'} ${zi}</span>${open&&ed?`<select class="zadd zpick" data-f="${f.k}"><option value="">＋ ${es?'zona':'zone'}</option>${zoneOpts(f.k)}<option value="__new">${es?'Otra…':'Other…'}</option></select>`:''}</div></th>`; }).join('');
+    return `<th colspan="${n}" class="fhd${i===0?' div':''}${open?' open':''}" data-flight="${f.k}"${ed?` title="${gsFocus?'':(es?'Tocá para ver solo este vuelo. ':'Tap to see only this flight. ')}${es?'Soltá un avión acá para cambiarlo':'Drop a plane here to change it'}"`:''}><div class="fh">${ed&&!gsFocus&&i>0?`<button class="fmove l" data-act="moveflight" data-f="${f.k}" data-d="-1" title="${es?'Mover a la izquierda':'Move left'}">‹</button>`:''}${ed&&!gsFocus&&i<FL.length-1?`<button class="fmove r" data-act="moveflight" data-f="${f.k}" data-d="1" title="${es?'Mover a la derecha':'Move right'}">›</button>`:''}${ed?`<button class="fdel fundo" data-act="undo"${gsUndo.length?'':' disabled'} title="${es?'Deshacer lo último que hiciste':'Undo your last change'}">↶</button>`:''}${ed?`<button class="fdel" data-act="delflight" data-f="${f.k}" title="${es?'Sacar ruta':'Remove route'}">×</button>`:''}<span class="fn">${num(f)}</span><span class="fic">${svg(gsPlane(f.k)[0])}</span>${ed?planeSel(f.k):`<span>${planeName(S.planes[f.k])}</span>`}<span class="zt">${open?'▾':'▸'} ${zi}</span>${open&&ed?`<select class="zadd zpick" data-f="${f.k}"><option value="">＋ ${es?'zona':'zone'}</option>${zoneOpts(f.k)}<option value="__new">${es?'Otra…':'Other…'}</option></select>`:''}</div></th>`; }).join('');
   const rh=!SR?'':GS_RISK.map((x,i)=>{ const t=gsTok(x); return `<th class="bh rh${i===0?' div':''}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic re">${t[1]}</span><span>${gsLabel(x,t)}</span></div></th>`; }).join('');
   const bh=!SB?'':GS_BIOMES.map((x,i)=>`<th class="bh${i===0?' div':''}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic">${svg(x[0])}</span><span>${es?x[1]:x[2]}</span></div></th>`).join('');
   const zh=anyOpen?`<tr class="zrow">${FL.map((f,i)=>gsOpen.has(f.k)?zs(f.k).map((z,j)=>{ const d=z==='all'?['✈️',es?'Todo el avión':'Whole plane',es?'Todo el avión':'Whole plane']:gsZone(z);
@@ -2191,7 +2198,7 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
     if(a&&a.dataset.act==='toggleall'){ if(gsOpen.size) gsOpen.clear(); else gsFlights().forEach(f=>gsOpen.add(f.k)); renderScript(); return; }
     if(e.target.closest('select')) return;
     if(a&&a.dataset.act==='allflights'){ gsFocus=null; renderScript(); return; }
-    if(!a){ const fhd=e.target.closest('th.fhd'); if(fhd&&!gsFocus){ gsFocus=fhd.dataset.flight; renderScript(); window.scrollTo({top:0}); } return; }
+    if(!a){ const fhd=e.target.closest('th.fhd'); if(fhd&&!gsFocus&&!gsDragged){ gsFocus=fhd.dataset.flight; renderScript(); window.scrollTo({top:0}); } return; }
     if(!EDITABLE) return;
     const es=lang==='es';
     if(a.dataset.act==='hide'){ const t=a.closest('.tok'); if(!t) return; snap(); scriptState.hidden=scriptState.hidden||[]; if(!scriptState.hidden.includes(t.dataset.id)) scriptState.hidden.push(t.dataset.id); saveScript(); renderScript(); return; }
@@ -2201,6 +2208,8 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
       const em=(prompt(es?'Emoji (opcional):':'Emoji (optional):',gsTab==='mis'?'🎯':'💡')||'💡').trim();
       snap(); scriptState.custom=scriptState.custom||[]; scriptState.custom.push(['c'+Date.now().toString(36),em,name.trim(),name.trim(),gsTab]); saveScript(); renderScript(); }
     if(a.dataset.act==='addflight'){ snap(); const id='f'+Date.now(); scriptState.flights.push(id); scriptState.planes[id]=''; scriptState.zones[id]=[]; gsOpen.add(id); saveScript(); renderScript(); return; }
+    if(a.dataset.act==='moveflight'){ const fl=[...scriptState.flights], i=fl.indexOf(a.dataset.f), j=i+(+a.dataset.d); if(i<0||j<0||j>=fl.length) return;
+      snap(); [fl[i],fl[j]]=[fl[j],fl[i]]; scriptState.flights=fl; saveScript(); renderScript(); return; }
     if(a.dataset.act==='delflight'){ const f=a.dataset.f, n=scriptState.flights.indexOf(f)+1;
       if(!confirm(es?`¿Sacar la ruta ${n} y todo lo que tiene?`:`Remove route ${n} and everything in it?`)) return;
       snap(); scriptState.flights=scriptState.flights.filter(x=>x!==f); Object.keys(scriptState.cells).forEach(k=>{ if(k.startsWith(f+':')||k.startsWith(f+'|')) delete scriptState.cells[k]; });
@@ -2265,6 +2274,21 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
       C[key]=C[key]||[]; if(!C[key].includes(d.id)) C[key].push(d.id); gsMore.add(key); }
     saveScript(); renderScript();
   };
+  // arrastrar el encabezado de un vuelo lo cambia de lugar, con todas sus fichas
+  let fd=null;
+  body.addEventListener('pointerdown',e=>{ if(!EDITABLE||gsFocus) return; const th=e.target.closest('th.fhd'); if(!th||e.target.closest('select,button,.tok')) return;
+    fd={f:th.dataset.flight, th, x:e.clientX, y:e.clientY, on:false, tgt:null, after:false}; });
+  body.addEventListener('pointermove',e=>{ if(!fd) return;
+    if(!fd.on){ if(Math.hypot(e.clientX-fd.x,e.clientY-fd.y)<8) return; fd.on=true; fd.th.classList.add('fmoving'); document.body.style.cursor='grabbing'; }
+    const u=document.elementFromPoint(e.clientX,e.clientY), th=u&&u.closest('th.fhd');
+    body.querySelectorAll('th.fhd.dropL,th.fhd.dropR').forEach(x=>x.classList.remove('dropL','dropR'));
+    fd.tgt=null; if(th&&th!==fd.th){ const r=th.getBoundingClientRect(); fd.tgt=th.dataset.flight; fd.after=e.clientX>r.left+r.width/2; th.classList.add(fd.after?'dropR':'dropL'); } });
+  const fend=()=>{ if(!fd) return; const d=fd; fd=null; document.body.style.cursor='';
+    body.querySelectorAll('th.fhd.dropL,th.fhd.dropR,th.fhd.fmoving').forEach(x=>x.classList.remove('dropL','dropR','fmoving'));
+    if(!d.on) return; gsDragged=true; setTimeout(()=>{ gsDragged=false; },0); if(!d.tgt) return;
+    const fl=scriptState.flights.filter(x=>x!==d.f), i=fl.indexOf(d.tgt); if(i<0) return; fl.splice(d.after?i+1:i,0,d.f);
+    if(fl.join()===scriptState.flights.join()) return; snap(); scriptState.flights=fl; saveScript(); renderScript(); };
+  body.addEventListener('pointerup',fend); body.addEventListener('pointercancel',fend);
   body.addEventListener('pointerup',end); body.addEventListener('pointercancel',e=>{ if(drag&&drag.ghost){ drag.ghost.remove(); drag.el.classList.remove('dragging'); drag.over&&drag.over.classList.remove('over'); } drag=null; });
 })();
 function renderBiome(k){
