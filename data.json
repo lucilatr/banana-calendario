@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:39:42.760Z",
+  "updated": "2026-12-02T16:39:57.830Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -357,7 +357,6 @@
         "cargar"
       ],
       "f2:all|ev": [
-        "avionetas",
         "cajarota"
       ],
       "f2:all|idea": [],
@@ -808,7 +807,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:39:39.748Z",
+    "ts": "2026-12-02T16:39:54.911Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
