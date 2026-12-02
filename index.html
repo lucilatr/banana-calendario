@@ -444,6 +444,11 @@
   .gs td.rcell{background:color-mix(in srgb,#b91c1c 4%,transparent);}
   .gs td.cruza .tok{border-left-style:dashed;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--bg)) 0 6px,color-mix(in srgb,var(--c) 7%,var(--bg)) 6px 12px);}
   /* «puede cruzar»: las zonas en una sola línea, achicadas para entrar en el ancho del vuelo */
+  /* misión especial con una sola misión: la ficha llena toda la celda */
+  .gs td.mis1{position:relative;}
+  .gs td.mis1 .cellin{position:absolute;inset:4px 3px;}
+  .gs td.mis1 .tok{flex:1;justify-content:center;text-align:center;font-size:13px;padding:8px 26px;}
+  .gs td.mis1 .tok .e{font-size:22px;}
   .gs td.cruza .cellin{flex-direction:row;flex-wrap:nowrap;gap:3px;}
   .gs td.cruza .tok{flex:1 1 0;min-width:0;font-size:10px;padding:2px 4px 2px 3px;gap:3px;white-space:nowrap;}
   .gs td.cruza .tok .e{font-size:12px;}
@@ -1243,7 +1248,28 @@ const MEETINGS=[
     agenda_es:[{t:"Test: revisar la progresión de las rutas, los biomas y los elementos.", fold:true, sub:["Terminar un nivel y pasar a otro layout de avión y a otra ruta.","Avión de carga, embarque y avión que te persigue, aunque no estén al 100%.","Ver si el submarino entra en alguna ruta."]},
      {t:"Brainstorm, después del test: cosas a decidir.", fold:true, sub:["Pensar la jugabilidad en cada bioma.","Ingredientes: por ejemplo, que dentro de cada ruta haya misiones.","Qué refinar, qué sacar y qué agregar."]}],
     agenda_en:[{t:"Test: review the progression of routes, biomes and elements.", fold:true, sub:["Finish a level and move on to another plane layout and another route.","Cargo plane, boarding and chasing plane, even if they aren't 100% done.","See whether the submarine fits on a route."]},
-     {t:"Brainstorm, after the test: things to decide.", fold:true, sub:["Think about the gameplay in each biome.","Ingredients: for example, missions within each route.","What to refine, cut and add."]}]},
+     {t:"Brainstorm, after the test: things to decide.", fold:true, sub:["Think about the gameplay in each biome.","Ingredients: for example, missions within each route.","What to refine, cut and add."]}],
+    decided_es:[
+     {t:"Qué funcionó en la partida larga", sub:["Se entiende bien la progresión: el mundito y el recorrido al terminar cada vuelo.", "Disparar a los aviones enemigos fue lo más gratificante.", "El avión de carga se sintió como un desafío nuevo; sirve como descanso de los pasajeros, pero durante el vuelo le faltan más cosas que hacer.", "El avión ancho con first class y bodega más grande se siente como un espacio distinto.", "Hielo en alas y alerones + lanzallamas para descongelar: buena idea."]},
+     {t:"Arreglos pedidos", sub:["Que los objetos chicos que te golpean no te tiren al piso (Germán: arreglarlo antes del trailer nuevo).", "Agarrar objetos: que queden en la mano en vez del magnetismo raro, o sumarle feedback (outline, manito que se cierra). También antes del trailer nuevo.", "Lanzallamas: fuego mucho más grande (\"le triplicaría el tamaño\") y más fácil de conseguir.", "Avión de carga: objetos flotando o mal ubicados (matafuegos, arma), falla el conteo de cajas y el volante no gira.", "Avión ensanchado (first y turista): errores de geometría y espacios.", "Nave espacial: no estaba la versión actualizada. Submarino: se ve muy oscuro adentro.", "Aviones enemigos: de noche no se ven; necesitan alguna luz.", "El último vuelo, antes de la luna, fue demasiado largo: o se acorta o necesita muchas más situaciones.", "Valen arranca con estos arreglos (housekeeping) mientras se arma el guion.", "Sin definir: el arma aparece directo en la mano cuando te atacan; se habla después.", "Sin definir: qué pasa si un jugador se queda abajo cuando despega el avión. Ideas: volver al avión tras unos segundos, una cuenta regresiva o un castigo.", "Sin definir: quien entra a la partida no ve la ruta del día hasta terminar el primer vuelo."]},
+     {t:"Guion de misiones", sub:["Definir para cada ruta una misión que se conozca antes de subir al avión, con sus peligros: así cada vuelo se juega distinto.", "Priorizar misiones que tengan a los pasajeros en el centro, no las más complejas (el rescate militar sí aplica).", "Sumar elementos nuevos sobre dinámicas que ya existen; por ejemplo, el arma también sirve para pájaros, globos o estructuras.", "Volver a los pasajeros: que los desastres también los afecten (por ejemplo, heridos por un ataque que hay que vendar). Faltan tareas cooperativas.", "Diferenciar tipos de pasajeros por lo que hacen y piden, no solo por el look; first class y fiesta, más exigentes o con otros pedidos.", "Cantidad de aviones: está bien o casi; quizás uno más, un poco más grande que el básico pero no tanto como el jumbo.", "Sin definir: 5 slots de inventario en los aviones grandes, como upgrade."]},
+     {t:"Planilla de estructura", sub:["Lu arma una planilla visual, con poco texto: aviones, sectores del avión, eventos, qué piden y qué hacen los pasajeros en cada lugar, y misiones por ruta.", "Listar por categoría lo que ya existe: herramientas para arreglar problemas, problemas, lo que se le puede hacer a los pasajeros (comida, radiación…), equipaje y tragos.", "Ordenar por prioridad la lista de ideas de esta reunión para ir probando.", "Las ideas que surgieron quedan cargadas en Guion › Estructura."]},
+     {t:"Próximo paso", sub:["Mañana miércoles 2 Dic a las 15:30: revisar el guion y definir prioridades. No es para jugar.", "Se cancela el sync de las 11:00 del miércoles.", "Sin definir: volver a jugar hacia el viernes 4 Dic."]}],
+    decided_en:[
+     {t:"What worked in the long match", sub:["The progression is easy to follow: the little world and the route shown after each flight.", "Shooting the enemy planes was the most rewarding part.", "The cargo plane felt like a new challenge; it works as a break from passengers, but needs more to do during the flight.", "The wide plane with first class and a bigger hold feels like a different space.", "Ice on wings and ailerons + flamethrower to thaw them: good idea."]},
+     {t:"Requested fixes", sub:["Small objects that hit you shouldn't knock you down (Germán: fix it before the new trailer).", "Grabbing objects: they should stay in your hand instead of the odd magnetism, or get feedback (outline, closing hand icon). Also before the new trailer.", "Flamethrower: much bigger fire (\"triple its size\") and easier to get.", "Cargo plane: floating or misplaced objects (extinguisher, gun), the box count fails and the steering wheel doesn't turn.", "Widened plane (first and economy): geometry and space errors.", "Spaceship: the updated version wasn't in. Submarine: too dark inside.", "Enemy planes: can't be seen at night; they need some light.", "The last flight, before the moon, was too long: shorten it or give it many more situations.", "Valen starts on these fixes (housekeeping) while the script is put together.", "Undecided: the gun appears straight in your hand when you're attacked; to be discussed later.", "Undecided: what happens if a player stays on the ground when the plane takes off. Ideas: return to the plane after a few seconds, a countdown, or a penalty.", "Undecided: players who join don't see the day's route until the first flight ends."]},
+     {t:"Mission script", sub:["Define for each route a mission you know before boarding, with its dangers: that way every flight plays differently.", "Prioritize missions centered on passengers, not the most complex ones (military rescue does fit).", "Add new elements on top of existing mechanics; for example, the gun also works for birds, balloons or structures.", "Bring it back to passengers: disasters should affect them too (e.g., wounded passengers after an attack who need bandaging). Co-op tasks are missing.", "Tell passenger types apart by what they do and ask for, not just their look; first class and party passengers, more demanding or with other requests.", "Number of planes: fine or nearly; maybe one more, a bit bigger than the basic one but not as big as the jumbo.", "Undecided: 5 inventory slots on big planes, as an upgrade."]},
+     {t:"Structure sheet", sub:["Lu builds a visual sheet with little text: planes, plane sections, events, what passengers ask for and do in each place, and missions per route.", "List by category what already exists: tools to fix problems, problems, what you can do to passengers (food, radiation…), luggage and drinks.", "Rank this meeting's ideas by priority so they can be tested.", "The ideas that came up are loaded in Script › Structure."]},
+     {t:"Next step", sub:["Tomorrow, Wednesday Dec 2 at 3:30 pm: review the script and set priorities. Not for playing.", "Wednesday's 11:00 sync is cancelled.", "Undecided: play again around Friday Dec 4."]}]},
+ ]},
+ {date:'2026-12-02', dlabel_es:'Miércoles 2 de diciembre', dlabel_en:'Wednesday, December 2', items:[
+   {time:'15:30', es:'Revisión de la estructura del guion', en:'Game script structure review', req:['Jorge Tereso','Valentín Frare','Federico Carlini','Germán Heller','Fernando Maldonado'], opt:[],
+    goal_es:["Revisar la estructura del guion del juego en Guion › Estructura.","Definir prioridades."],
+    goal_en:["Review the game script structure in Script › Structure.","Set priorities."],
+    note_es:"Reemplaza al sync de las 11:00 de hoy.",
+    note_en:"Replaces today's 11:00 sync.",
+    agenda_es:[{t:"Revisar la estructura del guion del juego, en Guion › Estructura."}],
+    agenda_en:[{t:"Review the game script structure, in Script › Structure."}]},
  ]},
 ];
 
@@ -2142,7 +2168,7 @@ function renderScript(){
       if(c.t==='b'){ h+=cellTd(c.b+'|'+r[0],dv,T(c.b+'|'+r[0])); return; }
       if(c.t==='r'){ h+=cellTd(c.r+'|'+r[0],dv+' rcell',T(c.r+'|'+r[0])); return; }
       if(r[0]==='mis'||r[0]==='cruza'){ if(c.t==='z'&&!c.first) return; const n=c.t==='z'?zs(c.f).length:1; const k=c.f+'|'+r[0];
-        h+=`<td class="cell${dv}${r[0]==='cruza'?' cruza'+(c.t==='f'?' mini':''):''}" colspan="${n}" data-cell="${k}"><div class="cellin">${T(k)}</div></td>`; return; }
+        h+=`<td class="cell${dv}${r[0]==='cruza'?' cruza'+(c.t==='f'?' mini':''):''}${r[0]==='mis'&&(S.cells[k]||[]).length===1?' mis1':''}" colspan="${n}" data-cell="${k}"><div class="cellin">${T(k)}</div></td>`; return; }
       if(c.t==='z'){ const k=`${c.f}:${c.z}|${r[0]}`; h+=`<td class="cell zcell${dv}${c.first?' zfirst':''}${c.z==='all'&&(S.zones[c.f]||[]).length<3?' wide':''}"${c.z==='all'?'':` style="--zc:${zcol(c.f,c.z)}"`} data-cell="${k}"><div class="cellin">${T3(k)}</div></td>`; return; }
       // vuelo plegado: todo agrupado por zona
       const inner=zs(c.f).map(z=>{ const k=`${c.f}:${z}|${r[0]}`, t=T(k); if(!t) return ''; const d=z==='all'?null:gsZone(z);
@@ -2170,24 +2196,37 @@ function renderScript(){
   gsEqualRows();
 }
 // planilla en texto (CSV, sin íconos): una fila por zona de cada vuelo y después una por bioma
-function gsExport(){
+// planilla Excel (.xlsx) con tres solapas: Vuelos, Zonas de riesgo y Biomas (texto, sin íconos)
+let gsXlsx=null;
+const gsLoadXlsx=()=>gsXlsx||(gsXlsx=new Promise((ok,ko)=>{ if(window.XLSX) return ok(window.XLSX); const sc=document.createElement('script');
+  sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload=()=>ok(window.XLSX); sc.onerror=()=>{ gsXlsx=null; ko(new Error('no se pudo cargar')); }; document.head.appendChild(sc); }));
+async function gsExport(){
   const S=scriptState, es=lang==='es', L=es?1:2;
   const name=id=>{ const t=gsTok(id); return t?gsLabel(id,t)+(t[5]==='r'?(es?' (idea reunión 1/12)':' (Dec 1 meeting idea)'):''):''; };
   const list=k=>(S.cells[k]||[]).map(name).filter(Boolean).join('\n');
-  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  // igual que la tabla: 1ª columna = filas; fila 1 = vuelos, fila 2 = zonas; después lo de cada celda (una ficha por renglón)
-  const cols=[];
-  if(gsShow.f) gsFlights().forEach((f,i)=>{ const pl=name(S.planes[f.k])||gsPlane(f.k)[L];
-    ['all',...(S.zones[f.k]||[])].forEach((z,j)=>cols.push({top:j?'':`${es?'Vuelo':'Flight'} ${i+1} · ${pl}`, sub:z==='all'?(es?'Todo el avión':'Whole plane'):gsZone(z)[L],
-      cell:r=>r==='mis'||r==='cruza'?(j?'':list(f.k+'|'+r)):list(`${f.k}:${z}|${r}`)})); });
-  if(gsShow.r) GS_RISK.forEach((x,j)=>cols.push({top:j?'':(es?'Zonas de riesgo':'Risk zones'), sub:name(x), cell:r=>r==='mis'||r==='cruza'||r==='hel'?'':list(x+'|'+r)}));
-  if(gsShow.b) GS_BIOMES.forEach((x,j)=>cols.push({top:j?'':(es?'Biomas':'Biomes'), sub:es?x[1]:x[2], cell:r=>r==='mis'||r==='hel'||r==='cruza'?'':list(x[0]+'|'+r)}));
-  const out=[['',...cols.map(c=>c.top)],['',...cols.map(c=>c.sub)],
-    ...GS_ROWS.filter(r=>gsShow.f||(r[0]!=='mis'&&r[0]!=='cruza'&&r[0]!=='hel')).map(r=>[es?r[2]:r[3],...cols.map(c=>c.cell(r[0]))])];
-  const csv='\ufeff'+out.map(r=>r.map(q).join(',')).join('\r\n');
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a.download=(es?'estructura-guion-':'script-structure-')+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  const lab=r=>(es?r[2]:r[3]).replace(/\s*🎲/u,'');
+  // cada solapa igual que la tabla: 1ª columna = filas; fila 1 = título de columna (y fila 2 = zonas en Vuelos)
+  const sheet=(head,rows,merges)=>{ const ws=XLSX.utils.aoa_to_sheet([...head,...rows]); ws['!merges']=merges;
+    ws['!cols']=[{wch:22},...head[0].slice(1).map(()=>({wch:26}))]; return ws; };
+  let XLSX; try{ XLSX=await gsLoadXlsx(); }catch(e){ alert(es?'No se pudo armar la planilla: revisá la conexión y probá de nuevo.':'Could not build the sheet: check your connection and try again.'); return; }
+  const wb=XLSX.utils.book_new();
+  // Vuelos
+  { const top=[''], sub=[''], merges=[], cells=[]; let c=1;
+    gsFlights().forEach((f,i)=>{ const zs=['all',...(S.zones[f.k]||[])], pl=name(S.planes[f.k])||gsPlane(f.k)[L];
+      top.push(`${es?'Vuelo':'Flight'} ${i+1} · ${pl}`,...zs.slice(1).map(()=>''));
+      zs.forEach(z=>sub.push(z==='all'?(es?'Todo el avión':'Whole plane'):gsZone(z)[L]));
+      cells.push({f:f.k,zs,c}); if(zs.length>1) merges.push({s:{r:0,c},e:{r:0,c:c+zs.length-1}}); c+=zs.length; });
+    const rowsF=GS_ROWS.map((r,ri)=>{ const row=[lab(r)];
+      cells.forEach(({f,zs,c})=>{ if(r[0]==='mis'||r[0]==='cruza'){ row.push(list(f+'|'+r[0]),...zs.slice(1).map(()=>'')); if(zs.length>1) merges.push({s:{r:2+ri,c},e:{r:2+ri,c:c+zs.length-1}}); }
+        else zs.forEach(z=>row.push(list(`${f}:${z}|${r[0]}`))); });
+      return row; });
+    XLSX.utils.book_append_sheet(wb,sheet([top,sub],rowsF,merges),es?'Vuelos':'Flights'); }
+  const plain=GS_ROWS.filter(r=>!['mis','cruza','hel'].includes(r[0]));
+  // Zonas de riesgo
+  XLSX.utils.book_append_sheet(wb,sheet([['',...GS_RISK.map(name)]],plain.map(r=>[lab(r),...GS_RISK.map(x=>list(x+'|'+r[0]))]),[]),es?'Zonas de riesgo':'Risk zones');
+  // Biomas
+  XLSX.utils.book_append_sheet(wb,sheet([['',...GS_BIOMES.map(x=>es?x[1]:x[2])]],plain.map(r=>[lab(r),...GS_BIOMES.map(x=>list(x[0]+'|'+r[0]))]),[]),es?'Biomas':'Biomes');
+  XLSX.writeFile(wb,(es?'estructura-guion-':'script-structure-')+new Date().toISOString().slice(0,10)+'.xlsx');
 }
 // con zonas desplegadas, todas las filas con la misma altura: la de la más alta
 function gsEqualRows(){
