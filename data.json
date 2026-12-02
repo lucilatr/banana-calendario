@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:17:08.447Z",
+  "updated": "2026-12-02T21:17:15.055Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -814,9 +814,7 @@
         "calmarbebe"
       ],
       "v_lujo:pista|jat": [],
-      "v_lujo:jacuzzi|jat": [
-        "hueco"
-      ],
+      "v_lujo:jacuzzi|jat": [],
       "base|jat": [
         "servir",
         "calmarbebe"
@@ -1028,7 +1026,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:17:05.367Z",
+    "ts": "2026-12-02T21:17:12.117Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
