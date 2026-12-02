@@ -400,6 +400,108 @@
   .tkdsec{font-size:14px;font-weight:800;margin:18px 0 2px;}
   .tkwho button:disabled{cursor:default;}
   .tksrc{flex:none;margin-top:1px;padding:0 6px;border-radius:5px;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--grid);white-space:nowrap;}
+  .gs{padding:8px 24px 40px;font-size:13px;line-height:1.4;}
+  .gs h1{font-size:22px;font-weight:800;margin:18px 0 4px;}
+  .gs .gsintro{margin:0 0 12px;color:var(--muted);}
+  .gs .gsgoal{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--panel);border-left:4px solid #5b5bd6;font-size:13.5px;}
+  .gs .gswrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start;}
+  .gs .tray{position:sticky;top:8px;z-index:5;max-height:calc(100vh - 16px);overflow:auto;background:var(--bg);padding:10px;border:1px solid var(--grid);border-radius:12px;}
+  .gs .tray .add{width:100%;margin-top:8px;padding:6px;border:1.5px dashed var(--gridStrong);border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;}
+  .gs .trayfoot{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--grid);}
+  @media (max-width:900px){.gs .gswrap{grid-template-columns:1fr;} .gs .tray{position:static;max-height:none;}}
+  .gs .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;align-items:center;}
+  .gs .tabs button{border:1px solid var(--grid);background:var(--panel);color:var(--text);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+  .gs .tabs button.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .gs .trayfoot .act{border:1px solid var(--grid);background:var(--panel);color:var(--text);border-radius:8px;padding:5px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+  .gs .trayfoot .act:disabled{opacity:.45;cursor:default;}
+  .gs .traytoks{display:flex;flex-direction:column;gap:5px;align-items:stretch;}
+  .gs .trash{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 12px;border:2px dashed var(--gridStrong);border-radius:10px;color:var(--muted);font-size:12px;font-weight:700;}
+  .gs .trash.over{border-color:var(--c-port-a);color:var(--c-port-a);background:color-mix(in srgb,var(--c-port-a) 10%,transparent);}
+  .gs .gsscroll{overflow-x:auto;}
+  .gs table{border-collapse:collapse;table-layout:fixed;width:100%;}
+  .gs col.lbl{width:150px;}
+  .gs th{vertical-align:bottom;padding:6px 3px 8px;font-size:12px;font-weight:800;text-align:center;}
+  .gs th.sec{font-size:11px;font-weight:800;color:var(--muted);text-align:left;padding:0 6px 2px;border-bottom:none;}
+  .gs th.fhd{cursor:pointer;border-radius:10px 10px 0 0;}
+  .gs th.fhd:hover{background:var(--panel);}
+  .gs th.fhd.open{background:var(--panel);}
+  .gs .psel{max-width:100%;font:inherit;font-size:12px;font-weight:800;color:var(--text);background:var(--bg);border:1px solid var(--gridStrong);border-radius:7px;padding:2px 4px;cursor:pointer;text-align:center;}
+  .gs th.fhd{position:relative;}
+  .gs .zpick{width:76px;padding:1px 4px;text-align:center;}
+  .gs .fdel{position:absolute;top:4px;right:4px;border:none;background:transparent;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:0 4px;opacity:.55;}
+  .gs th.fhd:hover .fdel{opacity:1;}
+  .gs .fdel:hover{color:var(--c-port-a);}
+  @media (hover:none){.gs .fdel{opacity:1;}}
+  .gs .zt{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap;}
+  .gs .zadd,.gs .zall{border:1px dashed var(--gridStrong);background:var(--bg);color:var(--text);border-radius:7px;padding:1px 8px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;}
+  .gs .zall{border-style:solid;background:var(--panel);padding:4px 10px;font-size:12px;}
+  .gs .gsmain{min-width:0;}
+  .gs .back{border-style:solid;font-size:12px;padding:3px 10px;}
+  .gs .fdel.fundo{right:24px;}
+  .gs .fdel.fundo:hover{color:var(--text);}
+  .gs .fdel.fundo:disabled{opacity:.2;cursor:default;}
+  .gs .gshead{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;}
+  .gs .gsacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .gs .gsbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;}
+  .gs .gsbar .sw{border:1px solid var(--grid);background:var(--bg);color:var(--muted);border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;}
+  .gs .gsbar .sw.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .gs tr.zrow th{background:var(--panel);font-size:11px;font-weight:700;padding:6px 3px;vertical-align:top;position:relative;}
+  .gs tr.zrow th.zh{border-top:1px solid var(--grid);}
+  .gs tr.zrow th.zfirst,.gs td.zfirst{box-shadow:inset 2px 0 0 var(--grid);}
+  .gs tr.zrow .ze{display:block;font-size:20px;line-height:1.2;}
+  .gs .zdel{position:absolute;top:2px;right:2px;border:none;background:transparent;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;padding:0 3px;}
+  .gs .zdel:hover{color:var(--c-port-a);}
+  .gs .zg{display:flex;flex-direction:column;gap:3px;}
+  .gs .zg + .zg{margin-top:6px;}
+  .gs .zb{padding:0 4px 5px;border-radius:9px;background:color-mix(in srgb,var(--zc) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--zc) 45%,transparent);}
+  .gs .zl{display:flex;align-items:center;gap:5px;margin:0 -4px 2px;padding:3px 6px;border-radius:7px 7px 0 0;background:color-mix(in srgb,var(--zc) 22%,var(--bg));font-size:11px;font-weight:800;color:var(--text);}
+  .gs .zl span{font-size:14px;}
+  .gs td.zcell[style]{background:color-mix(in srgb,var(--zc) 8%,transparent);}
+  .gs tr.zrow th.zh[style]{background:color-mix(in srgb,var(--zc) 22%,var(--bg));border-top:3px solid var(--zc);}
+  .gs .tok{position:relative;}
+  .gs .tx{display:none;position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;border:none;background:var(--c-port-a);color:#fff;font-size:12px;font-weight:800;line-height:17px;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+  .gs.edit .tok:hover .tx{display:block;}
+  @media (hover:none){.gs.edit .tok .tx{display:block;}}
+  .gs .traytoks .tx{top:50%;right:6px;margin-top:-8.5px;}
+  .gs .fh{display:flex;flex-direction:column;align-items:center;gap:3px;}
+  .gs .fic{position:relative;width:30px;height:30px;color:var(--text);}
+  .gs .fic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .gs .fic .bdg{position:absolute;right:-9px;top:-6px;width:16px;height:16px;color:var(--c-port-a);}
+  .gs .fic .bdg svg{width:16px;height:16px;stroke-width:2.2;}
+  .gs .fn{font-size:11px;font-weight:800;color:#fff;background:var(--c-dev-a);border-radius:6px;padding:0 6px;}
+  .gs .fsub{font-weight:600;font-size:10.5px;color:var(--muted);line-height:1.2;}
+  .gs .bh .fic{color:var(--c-qa-a);}
+  body.dark .gs .bh .fic{color:var(--c-qa-b);}
+  .gs td{vertical-align:top;padding:4px 3px;border-top:1px solid var(--grid);}
+  .gs td.cell{min-height:40px;}
+  .gs th.fhd.over{outline:2px dashed var(--c-sys-a);outline-offset:-2px;background:color-mix(in srgb,var(--c-sys-a) 12%,transparent);}
+  .gs td.nomis{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--grid) 6px 7px);}
+  .gs td.cell.over{background:color-mix(in srgb,var(--c-sys-a) 12%,transparent);outline:2px dashed var(--c-sys-a);outline-offset:-2px;}
+  .gs td.div,.gs th.div{border-left:3px solid var(--gridStrong);}
+  .gs td.rl{font-weight:800;font-size:12.5px;padding:8px 4px 8px 0;white-space:nowrap;}
+  .gs td.rl,.gs th.corner{position:sticky;left:0;z-index:3;background:var(--bg);}
+  .gs td.rl[style]{background:color-mix(in srgb,var(--rc) 16%,var(--bg));border-left:4px solid var(--rc);padding-left:8px;}
+  .gs td.rl span{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;}
+  .gs .cellin{display:flex;flex-direction:column;gap:3px;min-height:34px;}
+  /* «todo el avión» ensanchado: las fichas miden lo mismo que en una columna y se acomodan una al lado de la otra */
+  .gs td.wide .cellin{align-items:center;}
+  .gs td.wide .more{align-self:center;}
+  .gs td.wide .cellin>.tok{width:116px;}
+  .gs .more{align-self:flex-start;border:none;background:transparent;font:inherit;font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;padding:0 4px;}
+  .gs .more:hover{color:var(--text);}
+  .gs .tok{display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:7px;background:color-mix(in srgb,var(--c) 16%,var(--bg));border-left:3px solid var(--c);font-size:11px;font-weight:600;line-height:1.2;user-select:none;-webkit-user-select:none;max-width:100%;box-sizing:border-box;overflow-wrap:break-word;hyphens:auto;}
+  .gs .tok .lb[contenteditable="true"]{outline:2px solid var(--c-sys-a);outline-offset:1px;border-radius:3px;background:var(--bg);cursor:text;user-select:text;-webkit-user-select:text;padding:0 2px;}
+  .gs .heltg{display:inline-block;vertical-align:top;max-width:calc(100% - 16px);white-space:normal;text-align:left;border:none;background:transparent;font:inherit;font-weight:800;color:inherit;cursor:pointer;padding:0;}
+  .gs .helmini{display:flex;flex-wrap:wrap;gap:3px;}
+  .gs .tok[data-r]{border-left-style:dashed;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--bg)) 0 6px,color-mix(in srgb,var(--c) 8%,var(--bg)) 6px 12px);}
+  .gs .r1{flex:none;font-size:9px;font-weight:700;line-height:1;padding:2px 4px;border-radius:4px;border:1px dashed currentColor;opacity:.75;}
+  .gs .rleg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin:0 0 6px;line-height:1.3;}
+  .gs .tok.mini{padding:2px 4px;border-left-width:0;}
+  .gs .tok .e{font-size:15px;flex:none;}
+  .gs.edit .tok{cursor:grab;touch-action:none;}
+  .gs .tok.ghost{position:fixed;z-index:999;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:rotate(-3deg);}
+  .gs .tok.dragging{opacity:.35;}
+  .gs .traytoks .tok{font-size:12px;padding:4px 8px 4px 5px;}
   .bio{padding:8px 24px 36px;font-size:14px;line-height:1.5;}
   .bio h1{font-size:22px;font-weight:800;margin:18px 0 4px;}
   .bio .biointro{margin:0 0 4px;color:var(--muted);}
@@ -497,6 +599,8 @@
       <button class="sbitem" data-view="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lb" data-es="Tareas" data-en="Tasks">Tareas</span></button>
       <button class="sbitem" data-view="meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lb" data-es="Reuniones" data-en="Meetings">Reuniones</span></button>
       <button class="sbitem" data-view="workflows"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lb">Workflows</span></button>
+      <div class="sbsec" data-es="Guion" data-en="Script">Guion</div>
+      <button class="sbitem" data-view="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="lb" data-es="Estructura" data-en="Structure">Estructura</span></button>
       <div class="sbsec" data-es="Biomas" data-en="Biomes">Biomas</div>
       <button class="sbitem" data-view="bio-volcan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20L15 9h-6z"/><path d="M10 9c-1-2 0-4 2-4s3-2 2-4M12 9v3"/></svg><span class="lb" data-es="Volcán" data-en="Volcano">Volcán</span></button>
       <button class="sbitem" data-view="bio-nieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3"/></svg><span class="lb" data-es="Nieve" data-en="Snow">Nieve</span></button>
@@ -567,6 +671,9 @@
       <div class="mbody" id="meetBody"></div>
     </section>
 
+    <section class="view" id="view-guion">
+      <div class="gs" id="gsBody"></div>
+    </section>
     <section class="view" id="view-bio-volcan">
       <div class="bio" id="bioBody-volcan"></div>
     </section>
@@ -1193,7 +1300,7 @@ const EDITABLE = location.protocol==='file:' || location.search.includes('edit')
 let barOverrides={}, lastPublished=null, undoStack=[], redoStack=[];
 function saveOverrides(){ try{ localStorage.setItem('banana_bars',JSON.stringify(barOverrides)); }catch(e){} }
 // ---- checklist de tomas/capturas para el trailer ----
-let shotState={}, taskState={};
+let shotState={}, taskState={}, scriptState=null;
 function saveTasks(){ try{ localStorage.setItem('banana_tasks',JSON.stringify(taskState)); }catch(e){} }
 function saveShots(){ try{ localStorage.setItem('banana_shots',JSON.stringify(shotState)); }catch(e){} }
 const SHOTS=[
@@ -1250,17 +1357,18 @@ function renderShots(){
 function fmtTs(iso){ try{ return new Date(iso).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(e){ return iso; } }
 function showPubStatus(txt){ const ps=$('#pubStatus'); if(ps){ ps.style.display=''; ps.textContent=txt; } }
 async function loadState(){
-  try{ const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const d=await r.json(); barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; lastPublished=(d&&d.updated)||null; return; } }catch(e){}
+  try{ const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const d=await r.json(); barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; lastPublished=(d&&d.updated)||null; scriptState=pickScript(d&&d.script,lastPublished); return; } }catch(e){}
   try{ barOverrides=JSON.parse(localStorage.getItem('banana_bars')||'{}'); }catch(e){}
   try{ shotState=JSON.parse(localStorage.getItem('banana_shots')||'{}'); }catch(e){}
   try{ taskState=JSON.parse(localStorage.getItem('banana_tasks')||'{}'); }catch(e){}
+  scriptState=pickScript(null,null);
 }
 async function publish(){
   let token=localStorage.getItem('banana_gh_token');
   if(!token){ token=prompt('Pegá tu token de GitHub (con permiso de repo). Solo queda en este navegador:'); if(!token) return; localStorage.setItem('banana_gh_token',token); }
   const btn=$('#pubBtn'), old=btn?btn.textContent:'';
   if(btn) btn.textContent='Publicando…';
-  const state={version:1, updated:new Date().toISOString(), barOverrides, shots:shotState, tasks:taskState};
+  const state={version:1, updated:new Date().toISOString(), barOverrides, shots:shotState, tasks:taskState, script:scriptState};
   const content=btoa(unescape(encodeURIComponent(JSON.stringify(state,null,2))));
   const api=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
   try{
@@ -1750,6 +1858,294 @@ const ROUTE_INGREDIENTS={
   ['prop','Pasajero preso','Prisoner on board','Un preso escoltado que intenta escaparse durante el vuelo.','An escorted prisoner who tries to escape during the flight.']],
  missions_es:'Cada página de bioma tiene sus misiones propuestas. Una ruta podría tener una misión principal (llegar con la carga, apagar el volcán, evacuar) y el puntaje sale de cómo la cumpliste.',
  missions_en:'Each biome page has its proposed missions. A route could have one main mission (arrive with the cargo, put out the volcano, evacuate) and the score comes from how well you did it.'};
+// estructura del guion: tablero de fichas. Columnas: 8 vuelos y, aparte, los 7 biomas (el bioma depende de la ruta, no del avión).
+// En modo edición las fichas se arrastran desde la bandeja a cualquier celda; el tablero se guarda con Publicar (data.json → script).
+const GS_IC={
+ plane:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+ box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+ sub:'<path d="M2 15c0-2.5 3.5-4 10-4s10 1.5 10 4-3.5 4-10 4-10-1.5-10-4z"/><path d="M9 11V8h5v3M12 8V5h3"/><circle cx="8" cy="15" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="16" cy="15" r="1"/>',
+ seats:'<path d="M4 19v-7a2 2 0 0 1 4 0v7M10 19v-7a2 2 0 0 1 4 0v7M16 19v-7a2 2 0 0 1 4 0v7M2 19h20"/><path d="M5 8h2M11 8h2M17 8h2"/>',
+ lux:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ rocket:'<path d="M12 2c3 2.5 4.5 6 4.5 10v4h-9v-4C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13 4 17v2h3.5M16.5 13l3.5 4v2h-3.5M10 19.5 12 22l2-2.5"/>',
+ rows:'<path d="M2 18v-5a1.5 1.5 0 0 1 3 0v5M6 18v-5a1.5 1.5 0 0 1 3 0v5M10 18v-5a1.5 1.5 0 0 1 3 0v5M16 18v-5a1.5 1.5 0 0 1 3 0v5M19.5 18v-5a1.5 1.5 0 0 1 3 0v5M1 18h22"/>',
+ war:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+ llanura:'<circle cx="17" cy="7" r="3"/><path d="M2 19h20M5 19v-4M7.5 19v-6M10 19v-3M14 19v-4M16.5 19v-6M19 19v-3"/>',
+ oceano:'<path d="M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+ montanas:'<path d="m2 20 7-13 4 7 3-4 6 10z"/><path d="m7.5 10 1.5 1.5L10.5 10"/>',
+ volcan:`<path d="M2 21h20L15 9h-6z"/><path d="M10 9c-1-2 0-4 2-4s3-2 2-4M12 9v3"/>`, nieve:`<path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3"/>`, selva:`<path d="M12 22V10"/><path d="M12 10C9 5 5 5 3 7c3 0 6 1 9 3zM12 10c3-5 7-5 9-3-3 0-6 1-9 3zM12 10c-1-4 1-7 3-8-1 3-1 5-3 8z"/>`, desierto:`<circle cx="17" cy="6" r="3"/><path d="M2 18c4-5 8-5 12 0M10 18c3-3 7-4 12 0M2 21h20"/>`};
+const GS_CATS={avion:['Aviones','Planes','#64748b'],mis:['Misiones','Missions','#5b5bd6'],pide:['Piden','Requests','#e0a800'],pas:['Pasajeros','Passengers','#d23b5a'],jug:['Jugadores','Players','#2563c9'],ev:['Eventos','Events','#e08900'],her:['Herramientas','Tools','#6b7280'],hel:['Heladera/items a bordo','Fridge/onboard items','#0ea5c6'],idea:['Ideas','Ideas','#2e7d32']};
+// [id, emoji, es, en, categoría]
+// aviones: [ícono, es, en, zonas por defecto]
+const GS_PLANES={
+ connie_eco:['plane','Connie Economy','Connie Economy',['economy','cabina','bodega']],
+ connie_bus:['plane','Connie Business','Connie Business',['business','cabina','bodega']],
+ connie_first:['plane','Connie First Class','Connie First Class',['first','cabina','bodega']],
+ carguero:['box','Carguero','Cargo plane',['bodega','rampa','cabina']],
+ submarino:['sub','Submarino','Submarine',['asientos','timon','energia']],
+ family:['seats','Family Size','Family Size',['first','business','economy','bodega']],
+ jumbito:['lux','Jumbito (de lujo)','Jumbito (luxury)',['pista','jacuzzi','abajo']],
+ connie32:['rows','Connie 3 y 2 filas','Connie 3-and-2 rows',['filas32','cabina','bodega']],
+ nave:['rocket','Nave espacial','Spaceship',['nave','antigrav']]};
+const GS_PLANES_DEFAULT={f1:'connie_bus',f2:'carguero',f3:'connie_bus',f4:'submarino',f5:'family',f6:'jumbito',f7:'jumbito',f8:'nave'};
+const GS_PLANE_EMOJI={connie_eco:'✈️',connie_bus:'✈️',connie_first:'✈️',carguero:'📦',submarino:'⚓',family:'👨‍👩‍👧',jumbito:'💎',connie32:'💺',nave:'🚀'};
+const GS_TOKENS=[
+ ...Object.entries(GS_PLANES).map(([k,p])=>[k,GS_PLANE_EMOJI[k],p[1],p[2],'avion']),
+ ['vip','⭐','Llevar una celebrity de un punto a otro','Fly a celebrity from A to B','mis'],['cargasana','🥚','Mantener sana la carga frágil: se mueve con cada giro','Keep the fragile cargo intact: it shifts with every turn','mis'],['entregas','🪂','Entregar cosas tirándolas del avión en ciertos lugares','Deliver things by dropping them from the plane at set spots','mis'],['baby','👶','Baby delivery: tirar bebés en las zonas de entrega','Baby delivery: drop babies in the delivery zones','mis'],['rescate','🎖️','Rescate militar: buscar soldados y curarlos','Military rescue: pick up soldiers and heal them','mis'],['arca','🛶','Arca de Noé','Noah\'s Ark','mis'],['warf','🛩️','War fighter','War fighter','mis'],
+ ['banana','🍌','Banana','Banana','pide'],['cafe','☕','Café','Coffee','pide'],['soda','🥤','Soda','Soda','pide'],['whisky','🥃','Whisky','Whisky','pide'],['tragos','🍹','Tragos','Drinks','pide'],['finger','🍤','Finger food','Finger food','pide'],['juguetes','🦆','Juguetes','Toys','pide'],['masaje','💆‍♂️','Masaje','Massage','pide'],['mantas','🧣','Mantas','Blankets','pide'],['agua','💧','Agua','Water','pide'],['helado','🍦','Helado','Ice cream','pide'],['abanico','🪭','Abanico','Fan','pide'],['mascara','😷','Máscara','Mask','pide'],['sushi','🍣','Sushi','Sushi','pide'],
+ ['pbebe','😭','Bebé llora','Baby cries','pas'],['animales','🐄','Animales','Animals','pas'],['heridos','🩸','Heridos','Wounded','pas'],['exigen','😤','Exigen','Demanding','pas'],['pelean','🥊','Se pelean','Fight','pas'],['aburren','😑','Se aburren','Get bored','pas'],['cocinan','🍗','Se cocinan','Get cooked','pas'],['tiritan','🥶','Tiritan','Shiver','pas'],['tosen','😮‍💨','Tosen','Cough','pas'],['desmayan','😵','Se desmayan','Faint','pas'],['panico','😱','Pánico','Panic','pas'],['loco','🤪','Se vuelve loco','Freaks out','pas'],['gloton','🐷','Glotón','Glutton','pas'],['vegetariano','🥬','Vegetariano','Vegetarian','pas'],['alergico','🤧','Alérgico','Allergic','pas'],['terrorista','😈','Terrorista','Terrorist','pas'],['disfraz','🦎','Disfrazado','In disguise','pas'],['mutantes','🧬','Otras mutaciones','Other mutations','pas'],['nolegusta','🙅','No le gusta','Dislikes it','pas'],['picante','🌶️','Picante','Spicy','pas'],['podrida','🤢','Comida podrida','Rotten food','pas'],['algo','❔','«Algo para comer»','"Something to eat"','pas'],
+ ['servir','🍽️','Servir','Serve','jug'],['reparar','🔨','Reparar / tapar','Repair / patch','jug'],['apagar','🧯','Apagar fuego','Put out fire','jug'],['cargar','📦','Cargar y atar','Load and strap','jug'],['disparar','🔫','Disparar','Shoot','jug'],['vendar','🩹','Vendar','Bandage','jug'],['pescar','🐍','Pescar anguilas','Catch eels','jug'],['dj','🎛️','Música DJ','DJ music','jug'],['animar','🎤','Animar','Hype up','jug'],['temp','🌡️','Regular el agua','Water temp','jug'],['preparar','🍹','Preparar tragos','Mix drinks','jug'],['descongelar','🔥','Descongelar','Thaw','jug'],['tirarbebes','👶','Tirar bebés','Throw babies','jug'],['baldes','🪣','Baldes de agua','Water buckets','jug'],['enfriar','🧯','Enfriar motores','Cool engines','jug'],['limpiar','🧽','Limpiaparabrisas','Wipers','jug'],['jradiacion','☢️','Jeringa radiación','Radiation syringe','jug'],['jpanico','💉','Jeringa pánico','Panic syringe','jug'],['sodaboca','🥤','Soda en la boca','Soda in the mouth','jug'],['panal','🧷','Pañal','Diaper','jug'],['tiraralmalo','🚪','Tirar al malo','Throw out the bad one','jug'],['aspirar','🌀','Aspirar al loco','Vacuum the crazy one','jug'],
+ ['tornado','🌪️','Tornado','Tornado','ev'],['tormenta','⛈️','Tormenta','Storm','ev'],['rayos','⚡','Rayo','Lightning','ev'],['turbulencia','🎢','Turbulencia fuerte','Severe turbulence','ev'],['nuclear','☢️','Zona nuclear','Nuclear zone','ev'],['hielo','🧊','Alas congeladas','Frozen wings','ev'],['erupcion','🌋','Volcán','Volcano','ev'],['pajaros','🐦','Bandada de pájaros','Flock of birds','ev'],['avionetas','✈️','Avionetas enemigas','Enemy planes','ev'],['misiles','🚀','Misiles','Missiles','ev'],['ovni','🛸','OVNI','UFO','ev'],['meteoritos','☄️','Lluvia de meteoritos (sólo en el espacio)','Meteor shower (space only)','ev'],['fuego','🔥','Incendio','Fire','ev'],['motorroto','⚙️','Motor roto','Broken engine','ev'],['agujeros','🕳️','Agujero en el casco','Hole in the hull','ev'],['abejas','🐝','Abejas','Bees','ev'],['apagon','🔌','Apagón','Blackout','ev'],['mutante','🧟','Pasajero mutante','Mutant passenger','ev'],['canibal','🍖','Canibalismo','Cannibalism','ev'],['bebellora','😭','Bebé que llora','Crying baby','ev'],['aguaentra','💦','Inundación (sólo en el submarino)','Flooding (submarine only)','ev'],['minas','💣','Minas (sólo en el submarino)','Mines (submarine only)','ev'],['cajarota','💥','Caja rota','Broken box','ev','r'],['parlante','🔊','Parlante roto','Broken speaker','ev','r'],['motores','🌡️','Motores recalentados','Overheating engines','ev','r'],['ceniza','🌫️','Ceniza','Ash','ev','r'],['arena','🏜️','Tormenta de arena','Sandstorm','ev','r'],['everest','🏔️','Esquivar el Everest','Dodge Everest','ev','r'],['equipaje','🧳','Equipaje descontrolado','Luggage out of control','ev','r'],
+ ['martillo','🔨','Martillo','Hammer','her'],['lanzallamas','🔥','Lanzallamas','Flamethrower','her'],['matafuegos','🧯','Matafuegos','Extinguisher','her'],['arma','🔫','Arma','Gun','her'],['garra','🦾','Garra','Claw','her'],['jeringas','💉','Jeringas','Syringes','her'],['paracaidas','🪂','Paracaídas','Parachute','her'],['jetpack','🎒','Jetpack','Jetpack','her'],['lazo','🪢','Lazo','Lasso','her'],['telequinesis','🧠','Telequinesis','Telekinesis','her'],
+ ['hcowbell','🔔','Cowbell','Cowbell','hel'],['hcafetera','☕','Cafetera','Coffee maker','hel'],['hmartillo','🔨','Martillo','Hammer','hel'],['hbong','💨','Bong','Bong','hel'],['hbandeja','🍽️','Bandeja','Tray','hel'],['hmatafuegos','🧯','Matafuegos','Extinguisher','hel'],['hlanzallamas','🔥','Lanzallamas','Flamethrower','hel'],['hbengalas','🎇','Pistola de bengalas','Flare gun','hel'],['hmascara','😷','Máscara de gas','Gas mask','hel'],['hsnorkel','🤿','Snorkel (solo submarino)','Snorkel (submarine only)','hel'],['hjetpack','🎒','Jetpack (solo espacio)','Jetpack (space only)','hel'],
+ ['llave','🔧','Llave de tuercas','Wrench','idea'],['nafta','⛽','Fuga de nafta','Fuel leak','idea'],['dinamita','🧨','Dinamita','Dynamite','idea'],['fragil','🥚','Carga frágil','Fragile cargo','idea'],['sorpresa','❓','Carga sorpresa','Mystery cargo','idea'],['globos','🎈','Globos y pájaros','Balloons and birds','idea'],['trencito','🚂','Trencito','Conga line','idea'],['charango','🪕','Charango','Charango','idea'],['masluj','✨','Más lujo','Fancier','idea'],['soga','🪢','Subir pasajeros con soga','Board passengers by rope','idea'],['parar','🛑','Parar en el camino','Stop on the way','idea'],['cooperativo','🤝','Caja de a dos','Two-person box','idea']];
+const GS_ROWS=[['mis','🎯','Misión especial','Special mission','#5b5bd6'],['pide','🙋','Pasajeros piden','Passengers ask for','#e0a800'],['hace','🐔','Pasajeros hacen','Passengers do','#d23b5a'],['jug','🧑‍✈️','Jugadores hacen','Players do','#2563c9'],['ev','⚠️','Eventos','Events','#e08900'],['hel','🧊','Heladera/items a bordo','Fridge/onboard items','#0ea5c6'],['idea','💡','Ideas','Ideas','#2e7d32']];
+// rutas del día, en orden (se pueden agregar y sacar)
+const GS_FLIGHTS_DEFAULT=['f1','f2','f3','f4','f5','f6','f7','f8'];
+const GS_BIOMES=[['llanura','Llanura','Plains'],['oceano','Océano','Ocean'],['selva','Selva','Jungle'],['desierto','Desierto','Desert'],['nieve','Nieve','Snow'],['volcan','Volcán','Volcano'],['montanas','Montañas','Mountains']];
+// zonas de cada vuelo: [id, emoji, es, en]. «all» = todo el avión
+const GS_Z={asientos:['💺','Asientos','Seats'],cabina:['🧑‍✈️','Cabina','Cockpit'],bodega:['🧳','Bodega','Hold'],rampa:['🚪','Rampa','Ramp'],timon:['🎡','Timón y garra','Helm and claw'],energia:['⚡','Tubo de energía','Energy tube'],first:['🥂','First','First'],business:['💼','Business','Business'],economy:['🪑','Economy','Economy'],filas32:['🪑','Asientos 3 y 2','Seats 3 and 2'],pista:['🪩','Pista de baile y barra','Dance floor and bar'],jacuzzi:['🛁','Jacuzzi y spa','Jacuzzi and spa'],abajo:['💺','Asientos (abajo)','Seats (downstairs)'],nave:['🚀','Nave','Ship'],antigrav:['🪐','Antigravedad','Anti-gravity']};
+const GS_ZONES_DEFAULT={f1:['asientos','cabina','bodega'],f2:['bodega','rampa','cabina'],f3:['asientos','cabina','bodega'],f4:['asientos','timon','energia'],f5:['first','business','economy','bodega'],f6:['pista','jacuzzi','abajo'],f7:['pista','jacuzzi','abajo'],f8:['nave','antigrav']};
+// heladera de cada vuelo: lo de siempre + snorkel en el submarino y jetpack en el espacio
+const GS_HEL_BASE=['hcowbell','hcafetera','hmartillo','hbong','hbandeja','hmatafuegos','hlanzallamas','hbengalas','hmascara'];
+const gsHelFor=f=>[...GS_HEL_BASE,...(f==='f4'?['hsnorkel']:f==='f8'?['hjetpack']:[])];
+// tablero inicial: celda = 'vuelo:zona|fila', 'vuelo|mis' o 'bioma|fila'
+const GS_DEFAULT={
+ 'f1:all|jug':['reparar','apagar'],'f1:all|ev':['tormenta','fuego'],'f1:all|idea':['llave','nafta'],'f1:asientos|pide':['banana','cafe','soda'],'f1:asientos|hace':['pbebe'],'f1:asientos|jug':['servir'],
+ 'f2|mis':['cargasana'],'f2:all|jug':['disparar'],'f2:all|ev':['avionetas'],'f2:all|idea':['dinamita','sorpresa'],'f2:bodega|hace':['animales'],'f2:bodega|jug':['cargar'],'f2:bodega|ev':['cajarota'],
+ 'f3|mis':['rescate'],'f3:all|jug':['disparar','reparar'],'f3:all|ev':['avionetas','agujeros'],'f3:all|idea':['globos'],'f3:asientos|pide':['banana','cafe','soda'],'f3:asientos|hace':['heridos'],'f3:asientos|jug':['vendar'],
+ 'f4:all|jug':['reparar'],'f4:all|ev':['agujeros','aguaentra'],'f4:asientos|pide':['banana','cafe','soda'],'f4:timon|jug':['pescar'],
+ 'f5|mis':['vip'],'f5:all|jug':['servir'],'f5:first|pide':['masaje'],'f5:first|hace':['exigen'],'f5:first|idea':['masluj'],'f5:business|pide':['banana','cafe','soda'],'f5:economy|pide':['banana','cafe','soda'],'f5:economy|hace':['pelean'],
+ 'f6:all|idea':['charango'],'f6:pista|pide':['whisky','tragos','finger'],'f6:pista|hace':['aburren','pelean'],'f6:pista|jug':['dj','animar','preparar'],'f6:pista|ev':['parlante'],'f6:pista|idea':['trencito'],'f6:jacuzzi|pide':['juguetes','masaje'],'f6:jacuzzi|hace':['cocinan'],'f6:jacuzzi|jug':['temp'],'f6:abajo|pide':['banana','cafe','soda'],'f6:abajo|jug':['servir'],
+ 'f7|mis':['baby'],'f7:all|jug':['disparar','tirarbebes'],'f7:all|ev':['avionetas'],'f7:all|idea':['jetpack'],'f7:pista|pide':['whisky','tragos'],'f7:abajo|pide':['banana','cafe'],'f7:abajo|hace':['heridos'],
+ 'nieve|pide':['mantas'],'nieve|hace':['tiritan'],'nieve|jug':['descongelar'],'nieve|ev':['hielo'],
+ 'volcan|pide':['agua','helado','abanico','mascara'],'volcan|hace':['tosen','desmayan'],'volcan|jug':['baldes','enfriar','limpiar'],'volcan|ev':['erupcion','motores','ceniza'],
+ 'desierto|jug':['limpiar'],'desierto|ev':['arena'],
+ 'montanas|ev':['everest'],
+ ...Object.fromEntries(GS_FLIGHTS_DEFAULT.map(f=>[f+':all|hel',gsHelFor(f)]))};
+const GS_V=3;
+const gsFresh=()=>({v:GS_V, helInit:2, cells:JSON.parse(JSON.stringify(GS_DEFAULT)), zones:JSON.parse(JSON.stringify(GS_ZONES_DEFAULT)), planes:{...GS_PLANES_DEFAULT}, flights:[...GS_FLIGHTS_DEFAULT], zdefs:{}, custom:[]});
+// lo que se movió en este navegador gana si es más nuevo que lo publicado
+function pickScript(pub,pubTs){
+  let loc=null; try{ loc=JSON.parse(localStorage.getItem('banana_script')||'null'); }catch(e){}
+  let st=(loc && (!pub || !pubTs || (loc.ts && loc.ts>pubTs))) ? loc : pub;
+  if(!st) return gsFresh();
+  if(st.v!==GS_V){ // versiones anteriores, sin zonas: se conservan las misiones, los biomas y las fichas nuevas
+    const n=gsFresh(), map={carga:'cargasana'}, drop=['base','fiesta','luna'];
+    Object.keys(st.cells||{}).forEach(k=>{ if(k.endsWith('|mis')||!/^f\d/.test(k)) n.cells[k]=st.cells[k].map(x=>map[x]||x).filter(x=>!drop.includes(x)); });
+    n.custom=(st.custom||[]).map(x=>(x[4]==='nueva'||x[4]==='zon')?[x[0],x[1],x[2],x[3],'idea']:x);
+    return n; }
+  if(!st.planes) st.planes={...GS_PLANES_DEFAULT};
+  if(!st.flights) st.flights=[...GS_FLIGHTS_DEFAULT];
+  if((st.helInit||0)<2){ // heladera con lo que hay en el juego (reemplaza banana/café/soda)
+    Object.keys(st.cells).forEach(k=>{ if(k.endsWith('|hel')) st.cells[k]=st.cells[k].filter(x=>!['hbanana','hcafe','hsoda'].includes(x)); });
+    (st.flights||GS_FLIGHTS_DEFAULT).filter(f=>GS_FLIGHTS_DEFAULT.includes(f)).forEach(f=>{ const k=f+':all|hel'; if(!(st.cells[k]||[]).length) st.cells[k]=gsHelFor(f); }); st.helInit=2; }
+  return st;
+}
+const gsPlane=f=>{ const id=scriptState.planes[f], p=GS_PLANES[id]; if(p) return p; const c=(scriptState.custom||[]).find(x=>x[0]===id); return c?['plane',c[2],c[3],['asientos']]:id===''?['plane','Elegí avión','Choose plane',[]]:GS_PLANES.connie_bus; };
+// cambiar el avión de una ruta: toma las zonas del avión nuevo; lo que estaba en zonas que ya no existen pasa a «todo el avión»
+function gsSetPlane(f,id){
+  const C=scriptState.cells, old=scriptState.zones[f]||[]; scriptState.planes[f]=id;
+  const p=gsPlane(f), nz=old.length?[...p[3]]:[];
+  old.filter(z=>!nz.includes(z)).forEach(z=>{ Object.keys(C).forEach(k=>{ if(k.startsWith(f+':'+z+'|')){ const row=k.split('|')[1], to=f+':all|'+row; C[to]=C[to]||[]; C[k].forEach(x=>{ if(!C[to].includes(x)) C[to].push(x); }); delete C[k]; } }); });
+  scriptState.zones[f]=nz;
+}
+function saveScript(){ scriptState.ts=new Date().toISOString(); try{ localStorage.setItem('banana_script',JSON.stringify(scriptState)); }catch(e){} }
+// al abrir: solo vuelos, con todas las zonas desplegadas
+let gsHelOpen=false, gsFocus=null, gsMore=new Set(), gsTab='mis', gsUndo=[], gsOpen=new Set(GS_FLIGHTS_DEFAULT), gsShow={f:true,b:false};
+const gsFlights=()=>(scriptState.flights||GS_FLIGHTS_DEFAULT).map(k=>({k}));
+const gsLabel=(id,t)=>{ const o=scriptState&&scriptState.labels&&scriptState.labels[id]; return (o&&o[lang])||t[lang==='es'?2:3]||t[2]; };
+function gsTok(id){ const t=GS_TOKENS.find(x=>x[0]===id)||((scriptState&&scriptState.custom)||[]).find(x=>x[0]===id); return t; }
+const gsZone=z=>(scriptState.zdefs&&scriptState.zdefs[z])||GS_Z[z]||['✈️',z,z];
+function renderScript(){
+  const b=$('#gsBody'); if(!b) return;
+  if(!scriptState) scriptState=pickScript(null,null);
+  const es=lang==='es', L=es?2:3, S=scriptState, ed=EDITABLE, ZL=es?1:2;
+  const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${GS_IC[k]}</svg>`;
+  const tok=(id,cell)=>{ const t=gsTok(id); if(!t) return ''; const c=GS_CATS[t[4]]||GS_CATS.idea;
+    return `<span class="tok" data-id="${id}"${cell?` data-from="${cell}"`:''} style="--c:${c[2]}" title="${gsLabel(id,t)}${t[5]==='r'?(es?' · idea de la reunión del 1/12, no está en el juego':' · idea from the Dec 1 meeting, not in the game'):''}"${t[5]==='r'?' data-r="1"':''}><span class="e">${t[1]}</span><span class="lb">${gsLabel(id,t)}</span>${t[5]==='r'?'<span class="r1">1/12</span>':''}${ed?`<button class="tx" data-act="${cell?'rm':'hide'}" title="${es?(cell?'Sacar':'Sacar de la lista'):(cell?'Remove':'Remove from list')}">×</button>`:''}</span>`; };
+  const toks=k=>(S.cells[k]||[]).map(id=>tok(id,k)).join('');
+  // más de 3 fichas en una celda: se ven 3 y una flechita despliega el resto
+  const toks3=k=>{ const ids=S.cells[k]||[]; if(ids.length<=3) return toks(k); const open=gsMore.has(k);
+    return (open?ids:ids.slice(0,3)).map(id=>tok(id,k)).join('')+`<button class="more" data-act="more" data-k="${k}">${open?'▴ '+(es?'menos':'less'):'▾ +'+(ids.length-3)}</button>`; };
+  const miniToks=k=>{ const ids=S.cells[k]||[]; return ids.length?`<div class="helmini">${ids.map(id=>{ const t=gsTok(id); return t?`<span class="tok mini" data-id="${id}" data-from="${k}" style="--c:${(GS_CATS[t[4]]||GS_CATS.idea)[2]}" title="${gsLabel(id,t)}"><span class="e">${t[1]}</span></span>`:''; }).join('')}</div>`:''; };
+  // cada zona con su color, para distinguirlas en bloques
+  const ZC=['#0ea5c6','#8b5cf6','#e08900','#10b981','#d23b5a','#2563c9'];
+  const zcol=(f,z)=>ZC[Math.max(0,(S.zones[f]||[]).indexOf(z))%ZC.length];
+  const tabs=Object.entries(GS_CATS).map(([k,c])=>`<button data-tab="${k}" class="${gsTab===k?'on':''}">${es?c[0]:c[1]}</button>`).join('');
+  const trayList=[...GS_TOKENS,...(S.custom||[])].filter(x=>x[4]===gsTab&&!(S.hidden||[]).includes(x[0])).map(x=>x[0]);
+  const addLbl={mis:['Agregar misión','Add mission']}[gsTab]||['Agregar','Add'];
+  const tray=`<aside class="tray"><div class="tabs">${tabs}</div>
+    ${trayList.some(id=>(gsTok(id)||[])[5]==='r')?`<div class="rleg"><span class="r1">1/12</span> ${es?'Idea de la reunión del 1/12, todavía no está en el juego':'Idea from the Dec 1 meeting, not in the game yet'}</div>`:''}<div class="traytoks">${trayList.map(id=>tok(id)).join('')||`<span class="fsub">${es?'Todavía no hay fichas acá.':'No tokens here yet.'}</span>`}</div>
+    ${ed?`<button class="add" data-act="new">＋ ${addLbl[es?0:1]}</button><div class="trayfoot"><button class="act" data-act="undo"${gsUndo.length?'':' disabled'}>↶ ${es?'Deshacer':'Undo'}</button></div>`:''}</aside>`;
+  // columnas: vuelo plegado = 1 columna; desplegado = «todo el avión» + una por zona
+  const zs=f=>['all',...(S.zones[f]||[])];
+  const SF=gsShow.f, SB=gsShow.b;
+  // vuelo elegido: se ve solo ese, desplegado (los números siguen siendo los de la lista completa)
+  const ALL=gsFlights(); if(gsFocus&&!ALL.some(f=>f.k===gsFocus)) gsFocus=null; if(gsFocus) gsOpen.add(gsFocus);
+  const FL=gsFocus?ALL.filter(f=>f.k===gsFocus):ALL, num=f=>ALL.findIndex(x=>x.k===f.k)+1;
+  const cols=[]; if(SF) FL.forEach((f,i)=>{ if(gsOpen.has(f.k)) zs(f.k).forEach((z,j)=>cols.push({t:'z',f:f.k,z,div:i===0&&j===0,first:j===0})); else cols.push({t:'f',f:f.k,div:i===0}); });
+  if(SB) GS_BIOMES.forEach((x,i)=>cols.push({t:'b',b:x[0],div:i===0}));
+  const anyOpen=SF&&gsOpen.size>0;
+  const zoneOpts=f=>{ const have=S.zones[f]||[], pz=gsPlane(f)[3], ids=[...pz,...Object.keys(GS_Z).filter(z=>!pz.includes(z)),...Object.keys(S.zdefs||{})];
+    return [...new Set(ids)].filter(z=>!have.includes(z)).map(z=>{ const d=gsZone(z); return `<option value="${z}">${d[0]} ${es?d[1]:d[2]}</option>`; }).join(''); };
+  const planeName=id=>{ const t=gsTok(id); return t?gsLabel(id,t):(es?gsPlane('')[1]:gsPlane('')[2]); };
+  const planeIds=[...Object.keys(GS_PLANES),...(S.custom||[]).filter(x=>x[4]==='avion').map(x=>x[0])];
+  const planeSel=f=>`<select class="psel" data-f="${f}">${S.planes[f]?'':`<option value="" selected>${es?'— Elegí avión —':'— Choose plane —'}</option>`}${planeIds.map(id=>`<option value="${id}"${S.planes[f]===id?' selected':''}>${planeName(id)}</option>`).join('')}</select>`;
+  const fh=!SF?'':FL.map((f,i)=>{ const open=gsOpen.has(f.k), n=open?zs(f.k).length:1;
+    const zi=(S.zones[f.k]||[]).map(z=>gsZone(z)[0]).join(' ');
+    return `<th colspan="${n}" class="fhd${i===0?' div':''}${open?' open':''}" data-flight="${f.k}"${ed?` title="${gsFocus?'':(es?'Tocá para ver solo este vuelo. ':'Tap to see only this flight. ')}${es?'Soltá un avión acá para cambiarlo':'Drop a plane here to change it'}"`:''}><div class="fh">${ed?`<button class="fdel fundo" data-act="undo"${gsUndo.length?'':' disabled'} title="${es?'Deshacer lo último que hiciste':'Undo your last change'}">↶</button>`:''}${ed?`<button class="fdel" data-act="delflight" data-f="${f.k}" title="${es?'Sacar ruta':'Remove route'}">×</button>`:''}<span class="fn">${num(f)}</span><span class="fic">${svg(gsPlane(f.k)[0])}</span>${ed?planeSel(f.k):`<span>${planeName(S.planes[f.k])}</span>`}<span class="zt">${open?'▾':'▸'} ${zi}</span>${open&&ed?`<select class="zadd zpick" data-f="${f.k}"><option value="">＋ ${es?'zona':'zone'}</option>${zoneOpts(f.k)}<option value="__new">${es?'Otra…':'Other…'}</option></select>`:''}</div></th>`; }).join('');
+  const bh=!SB?'':GS_BIOMES.map((x,i)=>`<th class="bh${i===0?' div':''}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic">${svg(x[0])}</span><span>${es?x[1]:x[2]}</span></div></th>`).join('');
+  const zh=anyOpen?`<tr class="zrow">${FL.map((f,i)=>gsOpen.has(f.k)?zs(f.k).map((z,j)=>{ const d=z==='all'?['✈️',es?'Todo el avión':'Whole plane',es?'Todo el avión':'Whole plane']:gsZone(z);
+      return `<th class="zh${i===0&&j===0?' div':''}${j===0?' zfirst':''}"${z==='all'?'':` style="--zc:${zcol(f.k,z)}"`}><span class="ze">${d[0]}</span><span>${d[ZL]}</span>${ed&&z!=='all'?`<button class="zdel" data-act="delzone" data-f="${f.k}" data-z="${z}" title="${es?'Sacar zona':'Remove zone'}">×</button>`:''}</th>`; }).join(''):`<th class="${i===0?'div':''}"></th>`).join('')}</tr>`:'';
+  const cellTd=(key,cls,inner)=>`<td class="cell${cls}" data-cell="${key}"><div class="cellin">${inner}</div></td>`;
+  const rows=GS_ROWS.filter(r=>SF||(r[0]!=='mis'&&r[0]!=='hel')).map(r=>{ let h=`<tr><td class="rl" data-row="${r[0]}" style="--rc:${r[4]}"><span style="background:${r[4]}"></span>${r[0]==='hel'?`<button class="heltg" data-act="heltoggle">${gsHelOpen?'▾':'▸'} ${(es?r[2]:r[3]).split('/').map(x=>x.replace(/ /g,'&nbsp;')).join('/<wbr>')}</button>`:(es?r[2]:r[3])}</td>`;
+    const T=(r[0]==='hel'&&!gsHelOpen)?miniToks:toks;
+    cols.forEach((c,ci)=>{ const dv=c.div?' div':'';
+      if(c.t==='b'&&(r[0]==='mis'||r[0]==='hel')){ h+=`<td class="nomis${dv}"></td>`; return; }
+      const T3=r[0]==='hel'?T:toks3;
+      if(c.t==='b'){ h+=cellTd(c.b+'|'+r[0],dv,T3(c.b+'|'+r[0])); return; }
+      if(r[0]==='mis'){ if(c.t==='z'&&!c.first) return; const n=c.t==='z'?zs(c.f).length:1; const k=c.f+'|mis';
+        h+=`<td class="cell${dv}" colspan="${n}" data-cell="${k}"><div class="cellin">${T(k)}</div></td>`; return; }
+      if(c.t==='z'){ const k=`${c.f}:${c.z}|${r[0]}`; h+=`<td class="cell zcell${dv}${c.first?' zfirst':''}${c.z==='all'&&(S.zones[c.f]||[]).length<3?' wide':''}"${c.z==='all'?'':` style="--zc:${zcol(c.f,c.z)}"`} data-cell="${k}"><div class="cellin">${T3(k)}</div></td>`; return; }
+      // vuelo plegado: todo agrupado por zona
+      const inner=zs(c.f).map(z=>{ const k=`${c.f}:${z}|${r[0]}`, t=T(k); if(!t) return ''; const d=z==='all'?null:gsZone(z);
+        return d?`<div class="zg zb" style="--zc:${zcol(c.f,z)}"><div class="zl"><span>${d[0]}</span>${d[ZL]}</div>${t}</div>`:`<div class="zg">${t}</div>`; }).join('');
+      h+=cellTd(`${c.f}:all|${r[0]}`,dv,inner); });
+    return h+'</tr>'; }).join('');
+  // un vuelo desplegado ocupa al menos 4 columnas: si tiene menos de 3 zonas, «todo el avión» se ensancha
+  const cw=c=>c.t==='z'&&c.z==='all'?122*(1+Math.max(0,3-(S.zones[c.f]||[]).length)):122;
+  const minW=150+cols.reduce((a,c)=>a+cw(c),0);
+  b.classList.toggle('edit',ed);
+  b.innerHTML=`<div class="gshead"><h1>📜 ${es?'Estructura':'Structure'}</h1><div class="gsacts">
+      <button class="zall" data-act="export">⬇️ ${es?'Exportar planilla':'Export sheet'}</button>
+      ${SF&&ed?`<button class="zall" data-act="addflight">＋ ${es?'Ruta':'Route'}</button>`:''}
+      ${SF?`<button class="zall" data-act="toggleall">${gsOpen.size?(es?'▾ Plegar zonas':'▾ Close zones'):(es?'▸ Desplegar zonas':'▸ Open zones')}</button>`:''}</div></div>
+    <p class="gsintro">${es?'1 día = 8 rutas = 8 vuelos. El bioma no va con el avión: depende de la ruta, y lo de cada bioma se suma al vuelo que lo cruza. Tocá un vuelo para verlo solo.':'1 day = 8 routes = 8 flights. The biome doesn\'t come with the plane: it depends on the route, and each biome adds to whichever flight crosses it. Tap a flight to see it on its own.'}${ed?(es?' Arrastrá las fichas a las celdas.':' Drag tokens into the cells.'):''}</p>
+    <div class="gswrap">${tray}<div class="gsmain"><div class="gsbar">
+      ${gsFocus&&SF?`<button class="zall back" data-act="allflights">← ${es?'Volver a todos los vuelos':'Back to all flights'}</button>`:''}
+      <button class="sw${SF?' on':''}" data-act="showf">${SF?'▾':'▸'} ✈️ ${es?'Vuelos':'Flights'}</button>
+      <button class="sw${SB?' on':''}" data-act="showb">${SB?'▾':'▸'} 🗺️ ${es?'Biomas':'Biomes'}</button>
+</div>
+      <div class="gsscroll"><table style="width:${minW}px"><colgroup><col class="lbl">${cols.map(c=>`<col style="width:${cw(c)}px">`).join('')}</colgroup>
+      <tr><th class="corner"${anyOpen?' rowspan="2"':''}></th>${fh}${bh}</tr>${zh}${rows}</table></div></div></div>`;
+  gsEqualRows();
+}
+// planilla en texto (CSV, sin íconos): una fila por zona de cada vuelo y después una por bioma
+function gsExport(){
+  const S=scriptState, es=lang==='es', L=es?1:2;
+  const name=id=>{ const t=gsTok(id); return t?gsLabel(id,t)+(t[5]==='r'?(es?' (idea reunión 1/12)':' (Dec 1 meeting idea)'):''):''; };
+  const list=k=>(S.cells[k]||[]).map(name).filter(Boolean).join('\n');
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  // igual que la tabla: 1ª columna = filas; fila 1 = vuelos, fila 2 = zonas; después lo de cada celda (una ficha por renglón)
+  const cols=[];
+  if(gsShow.f) gsFlights().forEach((f,i)=>{ const pl=name(S.planes[f.k])||gsPlane(f.k)[L];
+    ['all',...(S.zones[f.k]||[])].forEach((z,j)=>cols.push({top:j?'':`${es?'Vuelo':'Flight'} ${i+1} · ${pl}`, sub:z==='all'?(es?'Todo el avión':'Whole plane'):gsZone(z)[L],
+      cell:r=>r==='mis'?(j?'':list(f.k+'|mis')):list(`${f.k}:${z}|${r}`)})); });
+  if(gsShow.b) GS_BIOMES.forEach((x,j)=>cols.push({top:j?'':(es?'Biomas':'Biomes'), sub:es?x[1]:x[2], cell:r=>r==='mis'||r==='hel'?'':list(x[0]+'|'+r)}));
+  const out=[['',...cols.map(c=>c.top)],['',...cols.map(c=>c.sub)],
+    ...GS_ROWS.filter(r=>gsShow.f||(r[0]!=='mis'&&r[0]!=='hel')).map(r=>[es?r[2]:r[3],...cols.map(c=>c.cell(r[0]))])];
+  const csv='\ufeff'+out.map(r=>r.map(q).join(',')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=(es?'estructura-guion-':'script-structure-')+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+// con zonas desplegadas, todas las filas con la misma altura: la de la más alta
+function gsEqualRows(){
+  const tds=[...document.querySelectorAll('#gsBody td.rl')].filter(td=>td.dataset.row!=='hel'); if(!tds.length) return;
+  tds.forEach(td=>td.style.height='');
+  if(!(gsShow.f&&gsOpen.size) && gsShow.f) return;
+  const h=Math.max(...tds.map(td=>td.parentElement.getBoundingClientRect().height));
+  if(h>0) tds.forEach(td=>td.style.height=h+'px');
+}
+window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').classList.contains('active')) gsEqualRows(); });
+// arrastre con pointer events (mouse y touch)
+(function(){
+  const body=$('#gsBody'); if(!body) return;
+  let drag=null;
+  const snap=()=>{ gsUndo.push(JSON.stringify(scriptState)); if(gsUndo.length>50) gsUndo.shift(); };
+  body.addEventListener('click',e=>{
+    const t=e.target.closest('[data-tab]'); if(t){ gsTab=t.dataset.tab; renderScript(); return; }
+    const a=e.target.closest('[data-act]');
+    // ver solo vuelos o solo biomas: nunca se ocultan los dos
+    if(a&&(a.dataset.act==='showf'||a.dataset.act==='showb')){ const k=a.dataset.act==='showf'?'f':'b', o=k==='f'?'b':'f'; gsShow[k]=!gsShow[k]; if(!gsShow[k]&&!gsShow[o]) gsShow[o]=true; renderScript(); return; }
+    if(a&&a.dataset.act==='export'){ gsExport(); return; }
+    if(a&&a.dataset.act==='more'){ const k=a.dataset.k; gsMore.has(k)?gsMore.delete(k):gsMore.add(k); renderScript(); return; }
+    if(a&&a.dataset.act==='heltoggle'){ gsHelOpen=!gsHelOpen; renderScript(); return; }
+    if(a&&a.dataset.act==='toggleall'){ if(gsOpen.size) gsOpen.clear(); else gsFlights().forEach(f=>gsOpen.add(f.k)); renderScript(); return; }
+    if(e.target.closest('select')) return;
+    if(a&&a.dataset.act==='allflights'){ gsFocus=null; renderScript(); return; }
+    if(!a){ const fhd=e.target.closest('th.fhd'); if(fhd&&!gsFocus){ gsFocus=fhd.dataset.flight; renderScript(); window.scrollTo({top:0}); } return; }
+    if(!EDITABLE) return;
+    const es=lang==='es';
+    if(a.dataset.act==='hide'){ const t=a.closest('.tok'); if(!t) return; snap(); scriptState.hidden=scriptState.hidden||[]; if(!scriptState.hidden.includes(t.dataset.id)) scriptState.hidden.push(t.dataset.id); saveScript(); renderScript(); return; }
+    if(a.dataset.act==='rm'){ const t=a.closest('.tok'), k=t&&t.dataset.from; if(!k) return; snap(); scriptState.cells[k]=(scriptState.cells[k]||[]).filter(x=>x!==t.dataset.id); saveScript(); renderScript(); return; }
+    if(a.dataset.act==='undo' && gsUndo.length){ scriptState=JSON.parse(gsUndo.pop()); saveScript(); renderScript(); }
+    if(a.dataset.act==='new'){ const name=prompt(gsTab==='mis'?(es?'Misión nueva:':'New mission:'):(es?'Nombre de la ficha:':'Token name:')); if(!name||!name.trim()) return;
+      const em=(prompt(es?'Emoji (opcional):':'Emoji (optional):',gsTab==='mis'?'🎯':'💡')||'💡').trim();
+      snap(); scriptState.custom=scriptState.custom||[]; scriptState.custom.push(['c'+Date.now().toString(36),em,name.trim(),name.trim(),gsTab]); saveScript(); renderScript(); }
+    if(a.dataset.act==='addflight'){ snap(); const id='f'+Date.now(); scriptState.flights.push(id); scriptState.planes[id]=''; scriptState.zones[id]=[]; gsOpen.add(id); saveScript(); renderScript(); return; }
+    if(a.dataset.act==='delflight'){ const f=a.dataset.f, n=scriptState.flights.indexOf(f)+1;
+      if(!confirm(es?`¿Sacar la ruta ${n} y todo lo que tiene?`:`Remove route ${n} and everything in it?`)) return;
+      snap(); scriptState.flights=scriptState.flights.filter(x=>x!==f); Object.keys(scriptState.cells).forEach(k=>{ if(k.startsWith(f+':')||k.startsWith(f+'|')) delete scriptState.cells[k]; });
+      delete scriptState.zones[f]; delete scriptState.planes[f]; gsOpen.delete(f); saveScript(); renderScript(); return; }
+    if(a.dataset.act==='addzone'){ const f=a.dataset.f, name=prompt(es?'Zona nueva:':'New zone:'); if(!name||!name.trim()) return;
+      const em=(prompt(es?'Emoji (opcional):':'Emoji (optional):','💺')||'💺').trim(), id='z'+Date.now().toString(36);
+      snap(); scriptState.zdefs=scriptState.zdefs||{}; scriptState.zdefs[id]=[em,name.trim(),name.trim()]; (scriptState.zones[f]=scriptState.zones[f]||[]).push(id); saveScript(); renderScript(); }
+    if(a.dataset.act==='delzone'){ const f=a.dataset.f, z=a.dataset.z, C=scriptState.cells;
+      // las fichas de la zona pasan a «todo el avión», no se pierden
+      snap(); scriptState.zones[f]=scriptState.zones[f].filter(x=>x!==z);
+      Object.keys(C).forEach(k=>{ if(k.startsWith(f+':'+z+'|')){ const to=f+':all|'+k.split('|')[1]; C[to]=C[to]||[]; C[k].forEach(x=>{ if(!C[to].includes(x)) C[to].push(x); }); delete C[k]; } }); saveScript(); renderScript(); }
+  });
+  body.addEventListener('change',e=>{ const zp=e.target.closest('select.zpick'); if(zp&&EDITABLE){ const f=zp.dataset.f, v=zp.value; if(!v) return;
+      if(v==='__new'){ zp.value=''; const b=document.createElement('button'); b.dataset.act='addzone'; b.dataset.f=f; b.hidden=true; body.appendChild(b); b.click(); b.remove(); return; }
+      snap(); (scriptState.zones[f]=scriptState.zones[f]||[]).push(v); saveScript(); renderScript(); return; }
+    const sel=e.target.closest('select.psel'); if(!sel||!EDITABLE) return;
+    gsUndo.push(JSON.stringify(scriptState)); gsSetPlane(sel.dataset.f,sel.value); saveScript(); renderScript(); });
+  // Cmd+Z / Ctrl+Z deshace en la Estructura (si no estás escribiendo en un campo)
+  document.addEventListener('keydown',e=>{ if(!EDITABLE||!(e.metaKey||e.ctrlKey)||e.shiftKey||e.altKey||e.key.toLowerCase()!=='z') return;
+    if(!document.getElementById('view-guion').classList.contains('active')) return;
+    const t=e.target; if(t.closest&&t.closest('input,textarea,select,[contenteditable="true"]')) return;
+    e.preventDefault(); if(gsUndo.length){ scriptState=JSON.parse(gsUndo.pop()); saveScript(); renderScript(); } });
+  body.addEventListener('dblclick',e=>{
+    if(!EDITABLE) return; const t=e.target.closest('.traytoks .tok'); if(!t) return;
+    const lb=t.querySelector('.lb'), old=lb.textContent; let done=false;
+    lb.contentEditable='true'; lb.focus(); const r=document.createRange(); r.selectNodeContents(lb); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    const fin=save=>{ if(done) return; done=true; lb.contentEditable='false'; const v=lb.textContent.trim();
+      if(save&&v&&v!==old){ gsUndo.push(JSON.stringify(scriptState)); scriptState.labels=scriptState.labels||{}; scriptState.labels[t.dataset.id]={...(scriptState.labels[t.dataset.id]||{}),[lang]:v}; saveScript(); }
+      renderScript(); };
+    lb.addEventListener('keydown',k=>{ if(k.key==='Enter'){ k.preventDefault(); fin(true); } if(k.key==='Escape'){ k.preventDefault(); fin(false); } });
+    lb.addEventListener('blur',()=>fin(true));
+  });
+  body.addEventListener('pointerdown',e=>{
+    if(!EDITABLE||e.target.closest('.tx')||e.target.closest('[contenteditable="true"]')) return; const t=e.target.closest('.tok'); if(!t) return;
+    drag={id:t.dataset.id, from:t.dataset.from||null, el:t, x:e.clientX, y:e.clientY, ghost:null, over:null};
+    t.setPointerCapture&&t.setPointerCapture(e.pointerId);
+  });
+  body.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    if(!drag.ghost){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5) return;
+      drag.ghost=drag.el.cloneNode(true); drag.ghost.classList.add('ghost'); body.appendChild(drag.ghost); drag.el.classList.add('dragging'); }
+    drag.ghost.style.left=(e.clientX-12)+'px'; drag.ghost.style.top=(e.clientY-12)+'px';
+    const under=document.elementFromPoint(e.clientX,e.clientY), isPlane=(gsTok(drag.id)||[])[4]==='avion';
+    let tgt=under&&(isPlane?(under.closest('th.fhd')||under.closest('td.cell')):under.closest('td.cell'));
+    if(tgt&&isPlane&&!(tgt.dataset.flight||/^f\d/.test(tgt.dataset.cell||''))) tgt=null;
+    if(tgt&&isPlane&&tgt.dataset.cell) tgt=body.querySelector(`th.fhd[data-flight="${tgt.dataset.cell.split(/[:|]/)[0]}"]`);
+    if(tgt!==drag.over){ drag.over&&drag.over.classList.remove('over'); drag.over=tgt; tgt&&tgt.classList.add('over'); }
+  });
+  const end=e=>{
+    if(!drag) return; const d=drag; drag=null;
+    if(!d.ghost) return; d.ghost.remove(); d.el.classList.remove('dragging'); d.over&&d.over.classList.remove('over');
+    const tgt=d.over; if(!tgt) return;
+    const C=scriptState.cells;
+    if((gsTok(d.id)||[])[4]==='avion'){ const f=tgt.dataset.flight; if(!f||scriptState.planes[f]===d.id) return; snap(); gsSetPlane(f,d.id); saveScript(); renderScript(); return; }
+    { const key=tgt.dataset.cell; if(key===d.from) return; snap();
+      if(d.from) C[d.from]=(C[d.from]||[]).filter(x=>x!==d.id);
+      C[key]=C[key]||[]; if(!C[key].includes(d.id)) C[key].push(d.id); }
+    saveScript(); renderScript();
+  };
+  body.addEventListener('pointerup',end); body.addEventListener('pointercancel',e=>{ if(drag&&drag.ghost){ drag.ghost.remove(); drag.el.classList.remove('dragging'); drag.over&&drag.over.classList.remove('over'); } drag=null; });
+})();
 function renderBiome(k){
   const b=$('#bioBody-'+k); if(!b) return;
   const es=lang==='es', L=es?1:2, D=es?3:4;
@@ -1790,6 +2186,7 @@ function showView(v){
   else if(v==='tasks') renderTasks();
   else if(v==='playtest') renderPlaytest();
   else if(v.startsWith('bio-')) renderBiome(v.slice(4));
+  else if(v==='guion') renderScript();
   else if(v==='calendar') applyExpanded();
 }
 document.querySelectorAll('.sbitem[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
@@ -1832,7 +2229,7 @@ document.addEventListener('keydown',(e)=>{
   if(e.shiftKey){ if(redoStack.length){ undoStack.push(JSON.stringify(barOverrides)); barOverrides=JSON.parse(redoStack.pop()); saveOverrides(); render(); } }
   else { if(undoStack.length){ redoStack.push(JSON.stringify(barOverrides)); barOverrides=JSON.parse(undoStack.pop()); saveOverrides(); render(); } }
 });
-$('#langBtn').onclick=()=>{ lang = lang==='es'?'en':'es'; render(); renderMeetings(); renderWorkflows(); renderTrailer(); renderSummary(); renderTasks(); renderPlaytest(); renderBiomes(); };
+$('#langBtn').onclick=()=>{ lang = lang==='es'?'en':'es'; render(); renderMeetings(); renderWorkflows(); renderTrailer(); renderSummary(); renderTasks(); renderPlaytest(); renderBiomes(); renderScript(); };
 $('#themeBtn').onclick=()=>{
   document.body.classList.toggle('dark');
   const d=document.body.classList.contains('dark');
@@ -1853,7 +2250,7 @@ GROUPS.forEach(g=>{
 });
 // grupos colapsados por defecto (se abren con un clic)
 GROUPS.forEach((g,gi)=>{ if(g.collapsed) collapsedGrp.add(gi); });
-loadState().then(()=>{ render(); renderTasks(); renderSummary(); if(EDITABLE && lastPublished) showPubStatus('Última publicación: '+fmtTs(lastPublished)); });
+loadState().then(()=>{ render(); renderTasks(); renderSummary(); renderScript(); if(EDITABLE && lastPublished) showPubStatus('Última publicación: '+fmtTs(lastPublished)); });
 </script>
 </body>
 </html>
