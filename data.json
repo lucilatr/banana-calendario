@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:36:02.728Z",
+  "updated": "2026-12-02T16:36:06.626Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -694,7 +694,8 @@
         "cmx6ckbwd"
       ],
       "ztormenta|ev": [
-        "rayos"
+        "rayos",
+        "turbulencia"
       ]
     },
     "zones": {
@@ -793,7 +794,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:35:59.573Z",
+    "ts": "2026-12-02T16:36:06.208Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
