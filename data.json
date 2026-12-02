@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T20:10:07.926Z",
+  "updated": "2026-12-02T21:03:12.794Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -364,18 +364,14 @@
       "f2:all|idea": [],
       "f3|mis": [],
       "f3:all|jug": [
-        "pilotar",
-        "servir",
-        "calmarbebe"
+        "pilotar"
       ],
       "f3:all|ev": [
         "bebellora"
       ],
       "f3:all|idea": [],
       "f4:all|jug": [
-        "pilotar",
-        "servir",
-        "calmarbebe"
+        "pilotar"
       ],
       "f4:all|ev": [
         "agujeros",
@@ -387,9 +383,7 @@
       ],
       "f5|mis": [],
       "f5:all|jug": [
-        "pilotar",
-        "servir",
-        "calmarbebe"
+        "pilotar"
       ],
       "f5:first|pide": [
         "banana",
@@ -422,11 +416,7 @@
         "aburren",
         "pelean"
       ],
-      "f6:pista|jug": [
-        "dj",
-        "animar",
-        "preparar"
-      ],
+      "f6:pista|jug": [],
       "f6:pista|ev": [
         "parlante"
       ],
@@ -438,17 +428,13 @@
       "f6:jacuzzi|hace": [
         "cocinan"
       ],
-      "f6:jacuzzi|jug": [
-        "temp"
-      ],
+      "f6:jacuzzi|jug": [],
       "f6:abajo|pide": [
         "banana",
         "cafe",
         "soda"
       ],
-      "f6:abajo|jug": [
-        "servir"
-      ],
+      "f6:abajo|jug": [],
       "f7|mis": [],
       "f7:all|jug": [],
       "f7:all|ev": [],
@@ -466,12 +452,8 @@
       "nieve|pide": [
         "mantas"
       ],
-      "nieve|hace": [
-        "tiritan"
-      ],
-      "nieve|jug": [
-        "descongelar"
-      ],
+      "nieve|hace": [],
+      "nieve|jug": [],
       "nieve|ev": [
         "hielo"
       ],
@@ -493,9 +475,7 @@
         "motores",
         "ceniza"
       ],
-      "desierto|jug": [
-        "limpiar"
-      ],
+      "desierto|jug": [],
       "desierto|ev": [
         "arena"
       ],
@@ -564,9 +544,7 @@
         "hjetpack"
       ],
       "f1:all|jug": [
-        "pilotar",
-        "servir",
-        "calmarbebe"
+        "pilotar"
       ],
       "f1:all|ev": [
         "bebellora"
@@ -646,17 +624,11 @@
       "zguerra|ev": [
         "avionetas"
       ],
-      "zguerra|jug": [
-        "disparar"
-      ],
+      "zguerra|jug": [],
       "zradio|ev": [
         "mutante"
       ],
-      "zradio|jug": [
-        "jradiacion",
-        "cmx6cj99l",
-        "cmx6ckbwd"
-      ],
+      "zradio|jug": [],
       "ztormenta|ev": [
         "rayos",
         "turbulencia",
@@ -673,9 +645,7 @@
       "zrestr|ev": [
         "misiles"
       ],
-      "zrestr|jug": [
-        "cmx6cockd"
-      ],
+      "zrestr|jug": [],
       "f4:all|pide": [
         "banana",
         "cafe",
@@ -721,9 +691,7 @@
       "v_basico:all|idea": [],
       "v_basico:all|pide": [],
       "v_basico:all|hace": [],
-      "v_carguero:all|jug": [
-        "cargar"
-      ],
+      "v_carguero:all|jug": [],
       "v_carguero:all|ev": [
         "cajarota"
       ],
@@ -769,12 +737,7 @@
         "aburren",
         "pelean"
       ],
-      "v_lujo:pista|jug": [
-        "dj",
-        "animar",
-        "preparar",
-        "hueco"
-      ],
+      "v_lujo:pista|jug": [],
       "v_lujo:pista|ev": [
         "parlante"
       ],
@@ -786,10 +749,7 @@
       "v_lujo:jacuzzi|hace": [
         "cocinan"
       ],
-      "v_lujo:jacuzzi|jug": [
-        "temp",
-        "hueco"
-      ],
+      "v_lujo:jacuzzi|jug": [],
       "v_lujo:abajo|pide": [],
       "v_lujo:abajo|jug": [],
       "v_lujo:all|jug": [],
@@ -806,9 +766,7 @@
         "explotan"
       ],
       "base|jug": [
-        "pilotar",
-        "servir",
-        "calmarbebe"
+        "pilotar"
       ],
       "base|ev": [
         "bebellora"
@@ -820,7 +778,74 @@
       "v_submarino|mis": [],
       "v_jumbo|mis": [],
       "v_lujo|mis": [],
-      "v_nave|mis": []
+      "v_nave|mis": [],
+      "f3:all|jat": [
+        "servir",
+        "calmarbebe"
+      ],
+      "f4:all|jat": [
+        "servir",
+        "calmarbebe"
+      ],
+      "f5:all|jat": [
+        "servir",
+        "calmarbebe"
+      ],
+      "f6:pista|jat": [
+        "dj",
+        "animar",
+        "preparar"
+      ],
+      "f6:jacuzzi|jat": [
+        "temp"
+      ],
+      "f6:abajo|jat": [
+        "servir"
+      ],
+      "f1:all|jat": [
+        "servir",
+        "calmarbebe"
+      ],
+      "v_lujo:pista|jat": [
+        "dj",
+        "animar",
+        "preparar",
+        "hueco"
+      ],
+      "v_lujo:jacuzzi|jat": [
+        "temp",
+        "hueco"
+      ],
+      "base|jat": [
+        "servir",
+        "calmarbebe"
+      ],
+      "nieve|hace@mantas": [
+        "tiritan"
+      ],
+      "nieve|jug@hielo": [
+        "descongelar"
+      ],
+      "desierto|jug@arena": [
+        "limpiar"
+      ],
+      "zguerra|jug@avionetas": [
+        "disparar"
+      ],
+      "zradio|jug@mutante": [
+        "jradiacion",
+        "cmx6cj99l",
+        "cmx6ckbwd"
+      ],
+      "zrestr|jug@misiles": [
+        "cmx6cockd"
+      ],
+      "v_carguero:all|jug@cajarota": [
+        "cargar"
+      ],
+      "v_lujo:pista|jat@whisky": [
+        "hueco"
+      ]
     },
     "zones": {
       "f1": [],
@@ -853,14 +878,14 @@
         "energia"
       ],
       "v_jumbo": [
-        "first",
+        "economy",
         "business",
-        "economy"
+        "first"
       ],
       "v_lujo": [
+        "abajo",
         "pista",
-        "jacuzzi",
-        "abajo"
+        "jacuzzi"
       ],
       "v_nave": [],
       "v_basbus": [
@@ -962,7 +987,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T20:10:00.541Z",
+    "ts": "2026-12-02T21:03:09.764Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -980,7 +1005,10 @@
       "pbebe": 1,
       "riskInit": 1,
       "veh": 1,
-      "vmis": 1
+      "vmis": 1,
+      "loops": 1,
+      "zord": 1,
+      "chain1": 1
     },
     "status": {
       "cajarota": "val",
