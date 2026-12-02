@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:15:54.263Z",
+  "updated": "2026-12-02T21:16:31.510Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -737,7 +737,6 @@
       "v_jumbo:first|ev": [],
       "v_jumbo:business|ev": [],
       "v_lujo:pista|pide": [
-        "whisky",
         "tragos"
       ],
       "v_lujo:pista|hace": [
@@ -753,7 +752,8 @@
       ],
       "v_lujo:jacuzzi|pide": [
         "juguetes",
-        "finger"
+        "finger",
+        "whisky"
       ],
       "v_lujo:jacuzzi|hace": [
         "cocinan"
@@ -847,12 +847,6 @@
       "v_carguero:all|jug@cajarota": [
         "cargar"
       ],
-      "v_lujo:pista|jat@whisky": [
-        "hueco"
-      ],
-      "v_lujo:pista|hace@whisky": [
-        "hueco"
-      ],
       "v_lujo:pista|jat@tragos": [
         "hueco",
         "preparar"
@@ -885,7 +879,13 @@
         "hueco"
       ],
       "v_lujo:abajo|idea": [],
-      "v_lujo:abajo|ev": []
+      "v_lujo:abajo|ev": [],
+      "v_lujo:jacuzzi|jat@whisky": [
+        "hueco"
+      ],
+      "v_lujo:jacuzzi|hace@whisky": [
+        "hueco"
+      ]
     },
     "zones": {
       "f1": [],
@@ -1027,7 +1027,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:15:51.250Z",
+    "ts": "2026-12-02T21:16:28.590Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
