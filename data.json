@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:41:33.763Z",
+  "updated": "2026-12-02T16:46:58.664Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -635,12 +635,7 @@
         "zrestr",
         "ztormenta"
       ],
-      "f4|cruza": [
-        "zguerra",
-        "zradio",
-        "zrestr",
-        "ztormenta"
-      ],
+      "f4|cruza": [],
       "f5|cruza": [
         "zguerra",
         "zradio",
@@ -803,7 +798,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:41:30.777Z",
+    "ts": "2026-12-02T16:46:55.723Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
