@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:12:08.175Z",
+  "updated": "2026-12-02T17:12:54.047Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -655,8 +655,6 @@
         "ztormenta"
       ],
       "f8|cruza": [
-        "zguerra",
-        "zradio",
         "zrestr",
         "ztormenta"
       ],
@@ -843,7 +841,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:12:05.019Z",
+    "ts": "2026-12-02T17:12:53.932Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
