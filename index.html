@@ -2370,6 +2370,8 @@ document.querySelectorAll('.sbitem[data-view]').forEach(b=>b.addEventListener('c
 function viewFromHash(){ const v=location.hash.slice(1); showView(v && document.getElementById('view-'+v) ? v : 'summary'); }
 window.addEventListener('hashchange',viewFromHash); viewFromHash();
 $('#sbToggle').onclick=()=>{ $('#sidebar').classList.toggle('collapsed'); };
+// al abrir directo en la Estructura, el menú lateral arranca plegado para dejarle lugar a la tabla
+if(location.hash.replace('#','').split(/[?&]/)[0]==='guion' && innerWidth>900) $('#sidebar').classList.add('collapsed');
 $('#shotsCollapse').onclick=()=>{ $('#shotsCollapse').classList.toggle('closed'); $('#shotsBody').classList.toggle('hiddenc'); };
 $('#shotsBody').addEventListener('click',(e)=>{
   const cb=e.target.closest('input[type=checkbox]');
