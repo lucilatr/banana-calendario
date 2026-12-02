@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:17:15.055Z",
+  "updated": "2026-12-02T21:26:39.768Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -483,65 +483,65 @@
         "everest"
       ],
       "f2:all|hel": [
-        "hmartillo",
-        "hmatafuegos",
+        "martillo",
+        "matafuegos",
         "hbengalas"
       ],
       "f3:all|hel": [
         "hcafetera",
-        "hmartillo",
+        "martillo",
         "hbandeja",
-        "hmatafuegos",
-        "hlanzallamas",
+        "matafuegos",
+        "lanzallamas",
         "hbengalas",
         "hmascara"
       ],
       "f4:all|hel": [
         "hcafetera",
-        "hmartillo",
+        "martillo",
         "hbandeja",
-        "hmatafuegos",
-        "hlanzallamas",
+        "matafuegos",
+        "lanzallamas",
         "hbengalas",
         "hmascara",
         "hsnorkel"
       ],
       "f5:all|hel": [
         "hcafetera",
-        "hmartillo",
+        "martillo",
         "hbandeja",
-        "hmatafuegos",
-        "hlanzallamas",
+        "matafuegos",
+        "lanzallamas",
         "hbengalas",
         "hmascara"
       ],
       "f6:all|hel": [
         "hcafetera",
-        "hmartillo",
+        "martillo",
         "hbandeja",
-        "hmatafuegos",
-        "hlanzallamas",
+        "matafuegos",
+        "lanzallamas",
         "hbengalas",
         "hmascara"
       ],
       "f7:all|hel": [
         "hcafetera",
-        "hmartillo",
+        "martillo",
         "hbandeja",
-        "hmatafuegos",
-        "hlanzallamas",
+        "matafuegos",
+        "lanzallamas",
         "hbengalas",
         "hmascara"
       ],
       "f8:all|hel": [
         "hcafetera",
-        "hmartillo",
+        "martillo",
         "hbandeja",
-        "hmatafuegos",
-        "hlanzallamas",
+        "matafuegos",
+        "lanzallamas",
         "hbengalas",
         "hmascara",
-        "hjetpack"
+        "jetpack"
       ],
       "f1:all|jug": [
         "pilotar"
@@ -552,10 +552,10 @@
       "f1:all|idea": [],
       "f1:all|hel": [
         "hcafetera",
-        "hmartillo",
+        "martillo",
         "hbandeja",
-        "hmatafuegos",
-        "hlanzallamas",
+        "matafuegos",
+        "lanzallamas",
         "hbengalas",
         "hmascara"
       ],
@@ -884,6 +884,12 @@
       "v_lujo:jacuzzi|idea": [
         "temp",
         "cocinan"
+      ],
+      "v_lujo:abajo|jat@hueco": [
+        "hueco"
+      ],
+      "v_lujo:abajo|hace@hueco": [
+        "hueco"
       ]
     },
     "zones": {
@@ -1026,7 +1032,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:17:12.117Z",
+    "ts": "2026-12-02T21:26:36.830Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1049,7 +1055,8 @@
       "zord": 1,
       "chain1": 1,
       "idea2": 1,
-      "huecos2": 1
+      "huecos2": 1,
+      "dup": 1
     },
     "status": {
       "cajarota": "val",
@@ -1064,15 +1071,15 @@
       "soda": "juego",
       "hcowbell": "juego",
       "hcafetera": "juego",
-      "hmartillo": "juego",
       "hbong": "juego",
       "hbandeja": "juego",
-      "hmatafuegos": "juego",
-      "hlanzallamas": "juego",
       "hbengalas": "juego",
       "hmascara": "juego",
       "pelean": "val",
-      "preparar": "val"
+      "preparar": "val",
+      "martillo": "juego",
+      "matafuegos": "juego",
+      "lanzallamas": "juego"
     },
     "vehicles": [
       "basico",
