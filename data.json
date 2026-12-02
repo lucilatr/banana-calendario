@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:15:08.506Z",
+  "updated": "2026-12-02T17:15:17.491Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -724,6 +724,9 @@
       ],
       "zminada|ev": [
         "agujeros"
+      ],
+      "zminada|jug": [
+        "reparar"
       ]
     },
     "zones": {
@@ -844,7 +847,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:15:05.500Z",
+    "ts": "2026-12-02T17:15:14.367Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
