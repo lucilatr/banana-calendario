@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T20:08:39.992Z",
+  "updated": "2026-12-02T20:09:23.257Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -847,11 +847,7 @@
       ],
       "f8": [],
       "v_basico": [],
-      "v_carguero": [
-        "bodega",
-        "rampa",
-        "cabina"
-      ],
+      "v_carguero": [],
       "v_submarino": [
         "timon",
         "energia"
@@ -973,7 +969,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T20:08:36.989Z",
+    "ts": "2026-12-02T20:09:20.340Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
