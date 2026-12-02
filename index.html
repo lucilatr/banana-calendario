@@ -1988,7 +1988,7 @@ const GS_PLANES={
 const GS_PLANES_DEFAULT={f1:'connie_bus',f2:'carguero',f3:'connie_bus',f4:'submarino',f5:'family',f6:'jumbito',f7:'jumbito',f8:'nave'};
 const GS_PLANE_EMOJI={connie_eco:'✈️',connie_bus:'✈️',connie_first:'✈️',carguero:'📦',submarino:'⚓',family:'👨‍👩‍👧',jumbito:'💎',connie32:'💺',nave:'🚀'};
 const GS_TOKENS=[
- ['zguerra','⚔️','Zona de guerra','War zone','zona'],['zradio','☢️','Zona radioactiva','Radioactive zone','zona'],['zrestr','🚫','Zona restringida','Restricted zone','zona'],['ztormenta','⛈️','Zona de tormenta','Storm zone','zona'],
+ ['zguerra','⚔️','Zona de guerra','War zone','zona'],['zradio','☢️','Zona radioactiva','Radioactive zone','zona'],['zrestr','🚫','Zona restringida','Restricted zone','zona'],['ztormenta','⛈️','Zona de tormenta','Storm zone','zona'],['zminada','💣','Zona minada (Submarino)','Minefield (Submarine)','zona'],
  ...Object.entries(GS_PLANES).map(([k,p])=>[k,GS_PLANE_EMOJI[k],p[1],p[2],'avion']),
  ['vip','⭐','Llevar una celebrity de un punto a otro','Fly a celebrity from A to B','mis'],['cargasana','🥚','Mantener sana la carga frágil: se mueve con cada giro','Keep the fragile cargo intact: it shifts with every turn','mis'],['entregas','🪂','Entregar cosas tirándolas del avión en ciertos lugares','Deliver things by dropping them from the plane at set spots','mis'],['baby','👶','Baby delivery: tirar bebés en las zonas de entrega','Baby delivery: drop babies in the delivery zones','mis'],['rescate','🎖️','Rescate militar: buscar soldados y curarlos','Military rescue: pick up soldiers and heal them','mis'],['arca','🛶','Arca de Noé','Noah\'s Ark','mis'],['warf','🛩️','War fighter','War fighter','mis'],
  ['banana','🍌','Banana','Banana','pide'],['cafe','☕','Café','Coffee','pide'],['soda','🥤','Soda','Soda','pide'],['whisky','🥃','Whisky','Whisky','pide'],['tragos','🍹','Tragos','Drinks','pide'],['finger','🍤','Finger food','Finger food','pide'],['juguetes','🦆','Juguetes','Toys','pide'],['masaje','💆‍♂️','Masaje','Massage','pide'],['mantas','🧣','Mantas','Blankets','pide'],['agua','💧','Agua','Water','pide'],['helado','🍦','Helado','Ice cream','pide'],['abanico','🪭','Abanico','Fan','pide'],['mascara','😷','Máscara','Mask','pide'],['sushi','🍣','Sushi','Sushi','pide'],
@@ -2002,7 +2002,7 @@ const GS_ROWS=[['mis','🎯','Misión especial','Special mission','#5b5bd6'],['c
 // rutas del día, en orden (se pueden agregar y sacar)
 const GS_FLIGHTS_DEFAULT=['f1','f2','f3','f4','f5','f6','f7','f8'];
 // zonas de riesgo del mapa vivo: aparecen o no en un vuelo; cada una trae sus eventos y lo que provocan
-const GS_RISK=['zguerra','zradio','zrestr','ztormenta'];
+const GS_RISK=['zguerra','zradio','zrestr','ztormenta','zminada'];
 const GS_BIOMES=[['llanura','Llanura','Plains'],['oceano','Océano','Ocean'],['selva','Selva','Jungle'],['desierto','Desierto','Desert'],['nieve','Nieve','Snow'],['volcan','Volcán','Volcano'],['montanas','Montañas','Mountains']];
 // zonas de cada vuelo: [id, emoji, es, en]. «all» = todo el avión
 const GS_Z={asientos:['💺','Asientos','Seats'],cabina:['🧑‍✈️','Cabina','Cockpit'],bodega:['🧳','Bodega','Hold'],rampa:['🚪','Rampa','Ramp'],timon:['🎡','Timón y garra','Helm and claw'],energia:['⚡','Tubo de energía','Energy tube'],first:['🥂','First','First'],business:['💼','Business','Business'],economy:['🪑','Economy','Economy'],filas32:['🪑','Asientos 3 y 2','Seats 3 and 2'],pista:['🪩','Pista de baile y barra','Dance floor and bar'],jacuzzi:['🛁','Jacuzzi y spa','Jacuzzi and spa'],abajo:['💺','Asientos (abajo)','Seats (downstairs)'],nave:['🚀','Nave','Ship'],antigrav:['🪐','Antigravedad','Anti-gravity']};
@@ -2043,7 +2043,7 @@ function pickScript(pub,pubTs){
     (st.flights||GS_FLIGHTS_DEFAULT).filter(f=>GS_FLIGHTS_DEFAULT.includes(f)).forEach(f=>{ const k=f+':all|hel'; if(!(st.cells[k]||[]).length) st.cells[k]=gsHelFor(f); }); st.helInit=2; }
   // fichas que cambiaron de fila: se mueven una sola vez a la fila nueva de la misma columna
   // por defecto cada vuelo puede cruzar todas las zonas de riesgo (una sola vez; las zonas se completan a mano)
-  st.moved=st.moved||{}; if(!st.moved.riskInit){ (st.flights||GS_FLIGHTS_DEFAULT).forEach(f=>{ const k=f+'|cruza'; if(!(st.cells[k]||[]).length) st.cells[k]=[...GS_RISK]; });
+  st.moved=st.moved||{}; if(!st.moved.riskInit){ (st.flights||GS_FLIGHTS_DEFAULT).forEach(f=>{ const k=f+'|cruza'; if(!(st.cells[k]||[]).length) st.cells[k]=['zguerra','zradio','zrestr','ztormenta']; });
     st.moved.riskInit=1; }
   st.moved=st.moved||{}; [['canibal','ev','hace'],['pbebe','hace','ev','bebellora']].forEach(([id,from,to,nid])=>{ if(st.moved[id]) return; nid=nid||id;
     Object.keys(st.cells).forEach(k=>{ if(k.endsWith('|'+from)&&st.cells[k].includes(id)){ st.cells[k]=st.cells[k].filter(x=>x!==id); const t=k.slice(0,-from.length)+to; st.cells[t]=st.cells[t]||[]; if(!st.cells[t].includes(nid)) st.cells[t].push(nid); } });
