@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T18:35:51.550Z",
+  "updated": "2026-12-02T18:35:57.319Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -722,9 +722,7 @@
         "baldes"
       ],
       "oceano|ev": [],
-      "f1|mis": [
-        "arca"
-      ]
+      "f1|mis": []
     },
     "zones": {
       "f1": [],
@@ -844,7 +842,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T18:35:44.425Z",
+    "ts": "2026-12-02T18:35:54.321Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
