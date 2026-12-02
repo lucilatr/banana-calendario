@@ -429,6 +429,13 @@
   .gs .gsearch input{flex:1;min-width:0;border:none;outline:none;background:transparent;font:inherit;font-size:13px;color:var(--text);}
   .gs .sres{display:flex;flex-direction:column;gap:2px;cursor:pointer;}
   .gs .scat{font-size:10px;font-weight:700;color:var(--muted);padding-left:6px;}
+  #gsTip{position:fixed;z-index:300;max-width:260px;background:var(--bg);color:var(--text);border:1px solid var(--gridStrong);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none;}
+  #gsTip[hidden]{display:none;}
+  #gsTip .th{font-weight:800;margin-bottom:4px;}
+  #gsTip .tr{margin-top:4px;} #gsTip .tr b{display:block;font-size:10.5px;color:var(--muted);}
+  #gsTip .te,#gsTip .tf{color:var(--muted);font-size:11px;margin-top:4px;}
+  .gs th.rh.flash{animation:gsflash 1.8s ease-out 1;}
+  .gs td.cruza .tok{cursor:pointer;}
   .gs .tok.flash{animation:gsflash 1.8s ease-out 1;}
   @keyframes gsflash{0%,40%{box-shadow:0 0 0 3px var(--c-sys-a);}100%{box-shadow:0 0 0 0 transparent;}}
   @media (prefers-reduced-motion:reduce){.gs .tok.flash{animation:none;outline:2px solid var(--c-sys-a);}}
@@ -2065,6 +2072,10 @@ function saveScript(){ scriptState.ts=new Date().toISOString(); try{ localStorag
 let gsHelOpen=false, gsQuery='', gsDragged=false, gsFocus=null, gsMore=new Set(), gsTab='mis', gsUndo=[], gsOpen=new Set(GS_FLIGHTS_DEFAULT), gsShow={f:true,b:false,r:false};
 const gsFlights=()=>(scriptState.flights||GS_FLIGHTS_DEFAULT).map(k=>({k}));
 const gsLabel=(id,t)=>{ const o=scriptState&&scriptState.labels&&scriptState.labels[id]; return (o&&o[lang])||t[lang==='es'?2:3]||t[2]; };
+// ir a la columna de una zona de riesgo (prende «Zonas de riesgo» si estaba apagada)
+function gsGoRisk(id){ const t=document.getElementById('gsTip'); if(t) t.hidden=true; gsShow.r=true; renderScript();
+  const th=document.querySelector(`#gsBody th.rh[data-risk="${id}"]`); if(!th) return;
+  th.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); th.classList.remove('flash'); void th.offsetWidth; th.classList.add('flash'); }
 // ir a una ficha: abre su categoría y la marca en la lista y en las celdas donde está puesta
 function gsGo(id){ const t=gsTok(id); if(!t) return; gsTab=t[4]; gsQuery=''; renderScript(); const b=document.getElementById('gsBody');
   const inTray=b.querySelector(`.traytoks .tok[data-id="${id}"]`), inCells=[...b.querySelectorAll(`td.cell .tok[data-id="${id}"]`)];
@@ -2117,7 +2128,7 @@ function renderScript(){
   const fh=!SF?'':FL.map((f,i)=>{ const open=gsOpen.has(f.k), n=open?zs(f.k).length:1;
     const zi=(S.zones[f.k]||[]).map(z=>gsZone(z)[0]).join(' ');
     return `<th colspan="${n}" class="fhd${i===0?' div':''}${open?' open':''}" data-flight="${f.k}"${ed?` title="${gsFocus?'':(es?'Tocá para ver solo este vuelo. ':'Tap to see only this flight. ')}${es?'Soltá un avión acá para cambiarlo':'Drop a plane here to change it'}"`:''}><div class="fh">${ed&&!gsFocus&&i>0?`<button class="fmove l" data-act="moveflight" data-f="${f.k}" data-d="-1" title="${es?'Mover a la izquierda':'Move left'}">‹</button>`:''}${ed&&!gsFocus&&i<FL.length-1?`<button class="fmove r" data-act="moveflight" data-f="${f.k}" data-d="1" title="${es?'Mover a la derecha':'Move right'}">›</button>`:''}${ed?`<button class="fdel fundo" data-act="undo"${gsUndo.length?'':' disabled'} title="${es?'Deshacer lo último que hiciste':'Undo your last change'}">↶</button>`:''}${ed?`<button class="fdel" data-act="delflight" data-f="${f.k}" title="${es?'Sacar ruta':'Remove route'}">×</button>`:''}<span class="fn">${num(f)}</span><span class="fic">${svg(gsPlane(f.k)[0])}</span>${ed?planeSel(f.k):`<span>${planeName(S.planes[f.k])}</span>`}<span class="zt">${open?'▾':'▸'} ${zi}</span>${open&&ed?`<select class="zadd zpick" data-f="${f.k}"><option value="">＋ ${es?'zona':'zone'}</option>${zoneOpts(f.k)}<option value="__new">${es?'Otra…':'Other…'}</option></select>`:''}</div></th>`; }).join('');
-  const rh=!SR?'':GS_RISK.map((x,i)=>{ const t=gsTok(x); return `<th class="bh rh${i===0?' div':''}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic re">${t[1]}</span><span>${gsLabel(x,t)}</span></div></th>`; }).join('');
+  const rh=!SR?'':GS_RISK.map((x,i)=>{ const t=gsTok(x); return `<th class="bh rh${i===0?' div':''}" data-risk="${x}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic re">${t[1]}</span><span>${gsLabel(x,t)}</span></div></th>`; }).join('');
   const bh=!SB?'':GS_BIOMES.map((x,i)=>`<th class="bh${i===0?' div':''}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic">${svg(x[0])}</span><span>${es?x[1]:x[2]}</span></div></th>`).join('');
   const zh=anyOpen?`<tr class="zrow">${FL.map((f,i)=>gsOpen.has(f.k)?zs(f.k).map((z,j)=>{ const d=z==='all'?['✈️',es?'Todo el avión':'Whole plane',es?'Todo el avión':'Whole plane']:gsZone(z);
       return `<th class="zh${i===0&&j===0?' div':''}${j===0?' zfirst':''}"${z==='all'?'':` style="--zc:${zcol(f.k,z)}"`}><span class="ze">${d[0]}</span><span>${d[ZL]}</span>${ed&&z!=='all'?`<button class="zdel" data-act="delzone" data-f="${f.k}" data-z="${z}" title="${es?'Sacar zona':'Remove zone'}">×</button>`:''}</th>`; }).join(''):`<th class="${i===0?'div':''}"></th>`).join('')}</tr>`:'';
@@ -2146,7 +2157,6 @@ function renderScript(){
       <button class="zall" data-act="export">⬇️ ${es?'Exportar planilla':'Export sheet'}</button>
       ${SF&&ed?`<button class="zall" data-act="addflight">＋ ${es?'Ruta':'Route'}</button>`:''}
       ${SF?`<button class="zall" data-act="toggleall">${gsOpen.size?(es?'▾ Plegar zonas':'▾ Close zones'):(es?'▸ Desplegar zonas':'▸ Open zones')}</button>`:''}</div></div>
-    <p class="gsintro">${es?'1 día = 8 rutas = 8 vuelos. El bioma no va con el avión: depende de la ruta, y lo de cada bioma se suma al vuelo que lo cruza. Tocá un vuelo para verlo solo.':'1 day = 8 routes = 8 flights. The biome doesn\'t come with the plane: it depends on the route, and each biome adds to whichever flight crosses it. Tap a flight to see it on its own.'}${ed?(es?' Arrastrá las fichas a las celdas.':' Drag tokens into the cells.'):''}</p>
     <div class="gswrap">${tray}<div class="gsmain"><div class="gsbar">
       ${gsFocus&&SF?`<button class="zall back" data-act="allflights">← ${es?'Volver a todos los vuelos':'Back to all flights'}</button>`:''}
       <button class="sw${SF?' on':''}" data-act="showf">${SF?'▾':'▸'} ✈️ ${es?'Vuelos':'Flights'}</button>
@@ -2192,6 +2202,7 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
   let drag=null;
   const snap=()=>{ gsUndo.push(JSON.stringify(scriptState)); if(gsUndo.length>50) gsUndo.shift(); };
   body.addEventListener('click',e=>{
+    const zt=e.target.closest('.tok'); if(zt&&!e.target.closest('.tx')&&!e.target.closest('.sres')&&!gsDragged&&GS_RISK.includes(zt.dataset.id)){ gsGoRisk(zt.dataset.id); return; }
     const g=e.target.closest('[data-go]'); if(g&&!e.target.closest('.tx')){ if(gsDragged) return; gsGo(g.dataset.go); return; }
     const t=e.target.closest('[data-tab]'); if(t){ gsTab=t.dataset.tab; renderScript(); return; }
     const a=e.target.closest('[data-act]');
@@ -2239,6 +2250,16 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
     if(!document.getElementById('view-guion').classList.contains('active')) return;
     const t=e.target; if(t.closest&&t.closest('input,textarea,select,[contenteditable="true"]')) return;
     e.preventDefault(); if(gsUndo.length){ scriptState=JSON.parse(gsUndo.pop()); saveScript(); renderScript(); } });
+  // al pasar el mouse por una zona de riesgo: qué puede pasar ahí
+  const tip=document.createElement('div'); tip.id='gsTip'; tip.hidden=true; document.body.appendChild(tip);
+  body.addEventListener('pointerover',e=>{ const t=e.target.closest('.tok'); if(!t||!GS_RISK.includes(t.dataset.id)||t.classList.contains('ghost')) return;
+    const id=t.dataset.id, es=lang==='es', tk=gsTok(id), C=scriptState.cells, nm=x=>{ const k=gsTok(x); return k?k[1]+' '+gsLabel(x,k):''; };
+    const rows=['ev','hace','jug','pide','idea'].map(r=>{ const ids=C[id+'|'+r]||[]; if(!ids.length) return ''; const R=GS_ROWS.find(x=>x[0]===r); return `<div class="tr"><b>${es?R[2]:R[3]}</b><div>${ids.map(nm).join('<br>')}</div></div>`; }).join('');
+    tip.innerHTML=`<div class="th">${tk[1]} ${gsLabel(id,tk)}</div>${rows||`<div class="te">${es?'Todavía no tiene fichas en Zonas de riesgo.':'No tokens in Risk zones yet.'}</div>`}<div class="tf">${es?'Clic para ver la zona':'Click to see the zone'}</div>`;
+    tip.hidden=false; const r=t.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+    tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px'; tip.style.top=(r.bottom+h+12>innerHeight?r.top-h-6:r.bottom+6)+'px'; });
+  body.addEventListener('pointerout',e=>{ const t=e.target.closest('.tok'); if(t&&!t.contains(e.relatedTarget)) tip.hidden=true; });
+  body.addEventListener('pointerdown',()=>{ tip.hidden=true; });
   // lupa: escribir filtra; Enter va a la primera; Esc borra
   body.addEventListener('input',e=>{ if(e.target.id!=='gsQ') return; gsQuery=e.target.value; renderScript(); const q=document.getElementById('gsQ'); if(q){ q.focus(); q.setSelectionRange(q.value.length,q.value.length); } });
   body.addEventListener('keydown',e=>{ if(e.target.id!=='gsQ') return;
