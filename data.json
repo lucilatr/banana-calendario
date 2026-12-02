@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:29:38.493Z",
+  "updated": "2026-12-02T21:29:53.262Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -900,6 +900,9 @@
       ],
       "v_lujo:jacuzzi|hace@finger": [
         "hueco"
+      ],
+      "v_lujo:jacuzzi|ev": [
+        "cmx6n2knf"
       ]
     },
     "zones": {
@@ -1056,7 +1059,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:29:35.499Z",
+    "ts": "2026-12-02T21:29:50.331Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
