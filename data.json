@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:03:09.781Z",
+  "updated": "2026-12-02T17:05:33.384Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -484,7 +484,6 @@
         "desmayan"
       ],
       "volcan|jug": [
-        "baldes",
         "enfriar",
         "limpiar"
       ],
@@ -720,6 +719,9 @@
       ],
       "f7:jacuzzi|pide": [
         "juguetes"
+      ],
+      "oceano|jug": [
+        "baldes"
       ]
     },
     "zones": {
@@ -840,7 +842,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T17:03:05.869Z",
+    "ts": "2026-12-02T17:05:30.391Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
