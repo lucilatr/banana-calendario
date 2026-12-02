@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:47:46.537Z",
+  "updated": "2026-12-02T16:48:58.950Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -794,6 +794,13 @@
         "Disparar bengalas",
         "Disparar bengalas",
         "jug"
+      ],
+      [
+        "cmx6d1n7n",
+        "🪫",
+        "Preparar tubos energia",
+        "Preparar tubos energia",
+        "jug"
       ]
     ],
     "labels": {
@@ -804,7 +811,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:47:43.521Z",
+    "ts": "2026-12-02T16:48:56.003Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
