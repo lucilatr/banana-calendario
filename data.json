@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:58:19.847Z",
+  "updated": "2026-12-02T15:58:27.399Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -421,9 +421,7 @@
       "f5:economy|hace": [
         "pelean"
       ],
-      "f6:all|idea": [
-        "charango"
-      ],
+      "f6:all|idea": [],
       "f6:pista|pide": [
         "whisky",
         "tragos",
@@ -716,7 +714,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:58:16.875Z",
+    "ts": "2026-12-02T15:58:24.458Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
