@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:10:13.406Z",
+  "updated": "2026-12-02T15:26:59.009Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -637,15 +637,17 @@
         "hmascara"
       ],
       "f1:all|pide": [
-        "banana",
         "cafe",
-        "soda"
+        "soda",
+        "banana",
+        "whisky"
       ],
       "f1:all|hace": [
         "pbebe",
         "cmx69boeh"
       ],
-      "f2:all|hace": []
+      "f2:all|hace": [],
+      "f2:all|pide": []
     },
     "zones": {
       "f1": [],
@@ -726,7 +728,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:05:40.359Z",
+    "ts": "2026-12-02T15:24:08.165Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
