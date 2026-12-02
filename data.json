@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:21:14.073Z",
+  "updated": "2026-12-02T22:21:25.189Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -731,9 +731,7 @@
       "v_jumbo:business|pide": [
         "hueco"
       ],
-      "v_jumbo:economy|pide": [
-        "banana"
-      ],
+      "v_jumbo:economy|pide": [],
       "v_jumbo:economy|hace": [],
       "v_jumbo:business|hace": [],
       "v_jumbo:economy|ev": [
@@ -1146,7 +1144,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:21:11.167Z",
+    "ts": "2026-12-02T22:21:22.231Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
