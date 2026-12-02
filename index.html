@@ -2089,7 +2089,9 @@ function renderScript(){
   const tabs=Object.entries(GS_CATS).map(([k,c])=>`<button data-tab="${k}" class="${gsTab===k?'on':''}">${es?c[0]:c[1]}</button>`).join('');
   // con la lupa: fichas de todas las categorías cuyo nombre coincide (sin importar tildes ni mayúsculas)
   const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), qn=norm(gsQuery.trim());
-  const trayList=[...GS_TOKENS,...(S.custom||[])].filter(x=>!(S.hidden||[]).includes(x[0])&&(qn?norm(gsLabel(x[0],x)).includes(qn):x[4]===gsTab)).map(x=>x[0]);
+  const trayList=[...GS_TOKENS,...(S.custom||[])].filter(x=>!(S.hidden||[]).includes(x[0])&&(qn?norm(gsLabel(x[0],x)).includes(qn):x[4]===gsTab))
+    // orden alfabético; las ideas de la reunión del 1/12 van al final
+    .sort((a,b)=>((a[5]==='r')-(b[5]==='r'))||gsLabel(a[0],a).localeCompare(gsLabel(b[0],b),lang,{sensitivity:'base'})).map(x=>x[0]);
   const catName=id=>{ const c=GS_CATS[(gsTok(id)||[])[4]]; return c?(es?c[0]:c[1]):''; };
   const addLbl={mis:['Agregar misión','Add mission']}[gsTab]||['Agregar','Add'];
   const tray=`<aside class="tray"><label class="gsearch"><span aria-hidden="true">🔍</span><input type="search" id="gsQ" placeholder="${es?'Buscar ficha…':'Search tokens…'}" value="${gsQuery.replace(/"/g,'&quot;')}" autocomplete="off"></label>${qn?'':`<div class="tabs">${tabs}</div>`}
