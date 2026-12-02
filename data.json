@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:37:53.378Z",
+  "updated": "2026-12-02T22:38:00.892Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1163,7 +1163,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:37:50.302Z",
+    "ts": "2026-12-02T22:37:57.869Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1241,7 +1241,8 @@
       "v_basbus": true
     },
     "pstatus": {
-      "zminada|cons@aguaentra#cmx6nuusr": "val"
+      "zminada|cons@aguaentra#cmx6nuusr": "val",
+      "zradio|ev#mutante": "juego"
     }
   }
 }
