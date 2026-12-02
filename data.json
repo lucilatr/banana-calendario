@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:59:25.708Z",
+  "updated": "2026-12-02T22:20:25.817Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -784,7 +784,9 @@
         "entregas"
       ],
       "v_submarino|mis": [],
-      "v_jumbo|mis": [],
+      "v_jumbo|mis": [
+        "hueco"
+      ],
       "v_lujo|mis": [
         "hueco"
       ],
@@ -1143,7 +1145,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T21:58:46.753Z",
+    "ts": "2026-12-02T22:20:22.713Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
