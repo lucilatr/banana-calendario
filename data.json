@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:28:54.618Z",
+  "updated": "2026-12-02T21:29:35.545Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1033,6 +1033,13 @@
         "Termostato jacuzzi",
         "Termostato jacuzzi",
         "ev"
+      ],
+      [
+        "cmx6n2knf",
+        "🌡️",
+        "Termostato jacuzzi",
+        "Termostato jacuzzi",
+        "ev"
       ]
     ],
     "labels": {
@@ -1049,7 +1056,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:28:51.499Z",
+    "ts": "2026-12-02T21:29:35.499Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1060,7 +1067,8 @@
       "algo",
       "aspirar",
       "hbong",
-      "hcowbell"
+      "hcowbell",
+      "cmx6n1mp7"
     ],
     "moved": {
       "canibal": 1,
