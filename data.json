@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:02:10.054Z",
+  "updated": "2026-12-02T16:02:38.007Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -364,7 +364,10 @@
       ],
       "f2:all|idea": [],
       "f3|mis": [],
-      "f3:all|jug": [],
+      "f3:all|jug": [
+        "pilotar",
+        "servir"
+      ],
       "f3:all|ev": [
         "avionetas",
         "agujeros"
@@ -703,7 +706,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:02:07.114Z",
+    "ts": "2026-12-02T16:02:37.732Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
