@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:53:01.021Z",
+  "updated": "2026-12-02T16:53:21.937Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -702,7 +702,8 @@
         "explotan"
       ],
       "f4:energia|jug": [
-        "cmx6d1n7n"
+        "cmx6d1n7n",
+        "baldes"
       ]
     },
     "zones": {
@@ -824,7 +825,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:52:58.070Z",
+    "ts": "2026-12-02T16:53:19.000Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
