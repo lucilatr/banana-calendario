@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:54:34.237Z",
+  "updated": "2026-12-02T16:54:42.719Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -639,7 +639,9 @@
         "zrestr",
         "ztormenta"
       ],
-      "f4|cruza": [],
+      "f4|cruza": [
+        "zminada"
+      ],
       "f5|cruza": [
         "zguerra",
         "zradio",
@@ -828,7 +830,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:54:31.297Z",
+    "ts": "2026-12-02T16:54:39.782Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
