@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:44:43.433Z",
+  "updated": "2026-12-02T21:47:33.060Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1086,9 +1086,12 @@
       },
       "erupcion": {
         "es": "Erupción Volcán"
+      },
+      "mutante": {
+        "es": "Pasajero muta"
       }
     },
-    "ts": "2026-12-02T21:44:40.510Z",
+    "ts": "2026-12-02T21:47:30.089Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
