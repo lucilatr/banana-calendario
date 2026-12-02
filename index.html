@@ -2125,8 +2125,9 @@ function renderScript(){
     cols.forEach((c,ci)=>{ const dv=c.div?' div':'';
       if((c.t==='b'&&(r[0]==='mis'||r[0]==='hel'||r[0]==='cruza'))||(c.t==='r'&&(r[0]==='mis'||r[0]==='cruza'||r[0]==='hel'))){ h+=`<td class="nomis${dv}"></td>`; return; }
       const T3=r[0]==='hel'||r[0]==='jug'?T:toks3; // Jugadores hacen: siempre todas las fichas a la vista
-      if(c.t==='b'){ h+=cellTd(c.b+'|'+r[0],dv,T3(c.b+'|'+r[0])); return; }
-      if(c.t==='r'){ h+=cellTd(c.r+'|'+r[0],dv+' rcell',T3(c.r+'|'+r[0])); return; }
+      // biomas y zonas de riesgo: siempre todas las fichas a la vista
+      if(c.t==='b'){ h+=cellTd(c.b+'|'+r[0],dv,T(c.b+'|'+r[0])); return; }
+      if(c.t==='r'){ h+=cellTd(c.r+'|'+r[0],dv+' rcell',T(c.r+'|'+r[0])); return; }
       if(r[0]==='mis'||r[0]==='cruza'){ if(c.t==='z'&&!c.first) return; const n=c.t==='z'?zs(c.f).length:1; const k=c.f+'|'+r[0];
         h+=`<td class="cell${dv}${r[0]==='cruza'?' cruza'+(c.t==='f'?' mini':''):''}" colspan="${n}" data-cell="${k}"><div class="cellin">${T(k)}</div></td>`; return; }
       if(c.t==='z'){ const k=`${c.f}:${c.z}|${r[0]}`; h+=`<td class="cell zcell${dv}${c.first?' zfirst':''}${c.z==='all'&&(S.zones[c.f]||[]).length<3?' wide':''}"${c.z==='all'?'':` style="--zc:${zcol(c.f,c.z)}"`} data-cell="${k}"><div class="cellin">${T3(k)}</div></td>`; return; }
