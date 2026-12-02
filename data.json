@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:39:41.918Z",
+  "updated": "2026-12-02T22:39:54.040Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -973,6 +973,9 @@
       ],
       "zguerra|cons@avionetas": [
         "motorroto"
+      ],
+      "ztormenta|jug@motorroto": [
+        "cmx6pcbfp"
       ]
     },
     "zones": {
@@ -1166,7 +1169,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:39:39.004Z",
+    "ts": "2026-12-02T22:39:51.091Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
