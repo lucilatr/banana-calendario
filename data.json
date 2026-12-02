@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:42:16.097Z",
+  "updated": "2026-12-02T22:42:28.870Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -637,11 +637,7 @@
         "bebefuego",
         "motorroto"
       ],
-      "ztormenta|jug": [
-        "apagar",
-        "reparar",
-        "apagarbebe"
-      ],
+      "ztormenta|jug": [],
       "zrestr|ev": [
         "misiles"
       ],
@@ -1180,7 +1176,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:42:11.641Z",
+    "ts": "2026-12-02T22:42:25.891Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
