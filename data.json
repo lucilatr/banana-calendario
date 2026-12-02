@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T20:09:42.276Z",
+  "updated": "2026-12-02T20:10:03.612Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -862,10 +862,7 @@
         "jacuzzi",
         "abajo"
       ],
-      "v_nave": [
-        "nave",
-        "antigrav"
-      ],
+      "v_nave": [],
       "v_basbus": [
         "business",
         "economy"
@@ -965,7 +962,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T20:09:39.008Z",
+    "ts": "2026-12-02T20:10:00.541Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
