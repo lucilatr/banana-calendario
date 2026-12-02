@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:34:20.493Z",
+  "updated": "2026-12-02T15:43:40.707Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -614,12 +614,13 @@
       "f1:all|jug": [
         "reparar",
         "apagar",
-        "servir"
+        "servir",
+        "pilotar"
       ],
       "f1:all|ev": [
         "tormenta",
         "fuego",
-        "canibal"
+        "bebellora"
       ],
       "f1:all|idea": [
         "llave",
@@ -642,8 +643,8 @@
         "banana"
       ],
       "f1:all|hace": [
-        "pbebe",
-        "cmx69boeh"
+        "cmx69boeh",
+        "canibal"
       ],
       "f2:all|hace": [],
       "f2:all|pide": []
@@ -727,10 +728,14 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:34:17.497Z",
+    "ts": "2026-12-02T15:43:37.680Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
-    ]
+    ],
+    "moved": {
+      "canibal": 1,
+      "pbebe": 1
+    }
   }
 }
