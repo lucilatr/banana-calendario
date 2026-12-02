@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:55:42.284Z",
+  "updated": "2026-12-02T15:55:56.966Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -612,7 +612,8 @@
         "hjetpack"
       ],
       "f1:all|jug": [
-        "pilotar"
+        "pilotar",
+        "reparar"
       ],
       "f1:all|ev": [
         "tormenta",
@@ -725,7 +726,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:55:39.254Z",
+    "ts": "2026-12-02T15:55:54.005Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
