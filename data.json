@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:35:37.192Z",
+  "updated": "2026-12-02T21:39:57.162Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -684,7 +684,9 @@
         "reparar",
         "baldes"
       ],
-      "oceano|ev": [],
+      "oceano|ev": [
+        "hueco"
+      ],
       "f1|mis": [],
       "v_basico:all|jug": [],
       "v_basico:all|ev": [
@@ -783,7 +785,9 @@
       ],
       "v_submarino|mis": [],
       "v_jumbo|mis": [],
-      "v_lujo|mis": [],
+      "v_lujo|mis": [
+        "hueco"
+      ],
       "v_nave|mis": [],
       "f3:all|jat": [
         "servir",
@@ -912,6 +916,18 @@
         "hueco"
       ],
       "selva|pide": [
+        "hueco"
+      ],
+      "llanura|ev": [
+        "hueco"
+      ],
+      "selva|ev": [
+        "hueco"
+      ],
+      "desierto|pide": [
+        "hueco"
+      ],
+      "montanas|pide": [
         "hueco"
       ]
     },
@@ -1069,7 +1085,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:35:31.050Z",
+    "ts": "2026-12-02T21:39:54.197Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1095,7 +1111,8 @@
       "chain1": 1,
       "idea2": 1,
       "huecos2": 1,
-      "dup": 1
+      "dup": 1,
+      "bhuecos": 1
     },
     "status": {
       "cajarota": "val",
