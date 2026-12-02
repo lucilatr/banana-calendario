@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:07:30.306Z",
+  "updated": "2026-12-02T17:08:23.808Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -474,7 +474,6 @@
         "hielo"
       ],
       "volcan|pide": [
-        "agua",
         "helado",
         "abanico",
         "mascara"
@@ -846,7 +845,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:07:27.325Z",
+    "ts": "2026-12-02T17:08:20.876Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
