@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:40:08.555Z",
+  "updated": "2026-12-02T16:40:20.362Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -368,7 +368,9 @@
         "apagar",
         "calmarbebe"
       ],
-      "f3:all|ev": [],
+      "f3:all|ev": [
+        "bebellora"
+      ],
       "f3:all|idea": [],
       "f4:all|jug": [
         "reparar"
@@ -804,7 +806,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:40:05.343Z",
+    "ts": "2026-12-02T16:40:17.376Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
