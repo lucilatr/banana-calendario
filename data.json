@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:00:49.203Z",
+  "updated": "2026-12-02T17:01:29.322Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -431,8 +431,7 @@
       ],
       "f6:pista|idea": [],
       "f6:jacuzzi|pide": [
-        "juguetes",
-        "masaje"
+        "juguetes"
       ],
       "f6:jacuzzi|hace": [
         "cocinan"
@@ -844,7 +843,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T17:00:46.247Z",
+    "ts": "2026-12-02T17:01:26.349Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
