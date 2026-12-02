@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:01:29.322Z",
+  "updated": "2026-12-02T17:02:08.157Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -464,9 +464,7 @@
         "banana",
         "cafe"
       ],
-      "f7:abajo|hace": [
-        "heridos"
-      ],
+      "f7:abajo|hace": [],
       "nieve|pide": [
         "mantas"
       ],
@@ -843,7 +841,7 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T17:01:26.349Z",
+    "ts": "2026-12-02T17:02:05.083Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
