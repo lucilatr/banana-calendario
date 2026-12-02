@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:54:03.659Z",
+  "updated": "2026-12-02T16:54:34.237Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -828,13 +828,14 @@
         "es": "Vaciar el agua"
       }
     },
-    "ts": "2026-12-02T16:54:00.698Z",
+    "ts": "2026-12-02T16:54:31.297Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
       "nuclear",
       "pjeringas",
-      "cmx6ci0nd"
+      "cmx6ci0nd",
+      "cmx6d42yf"
     ],
     "moved": {
       "canibal": 1,
