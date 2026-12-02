@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:30:45.908Z",
+  "updated": "2026-12-02T21:35:34.031Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -904,6 +904,15 @@
       ],
       "v_lujo:jacuzzi|cons@cmx6n2knf": [
         "cocinan"
+      ],
+      "llanura|pide": [
+        "hueco"
+      ],
+      "oceano|pide": [
+        "hueco"
+      ],
+      "selva|pide": [
+        "hueco"
       ]
     },
     "zones": {
@@ -1060,7 +1069,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:30:39.949Z",
+    "ts": "2026-12-02T21:35:31.050Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
