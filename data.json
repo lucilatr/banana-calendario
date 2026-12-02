@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:31:43.445Z",
+  "updated": "2026-12-02T16:31:52.916Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -684,6 +684,9 @@
       ],
       "zguerra|jug": [
         "disparar"
+      ],
+      "zradio|ev": [
+        "mutante"
       ]
     },
     "zones": {
@@ -761,7 +764,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:31:40.468Z",
+    "ts": "2026-12-02T16:31:49.917Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
