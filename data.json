@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:30:25.404Z",
+  "updated": "2026-12-02T21:30:42.720Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -802,9 +802,7 @@
         "animar",
         "preparar"
       ],
-      "f6:jacuzzi|jat": [
-        "temp"
-      ],
+      "f6:jacuzzi|jat": [],
       "f6:abajo|jat": [
         "servir"
       ],
@@ -1062,7 +1060,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T21:30:22.382Z",
+    "ts": "2026-12-02T21:30:39.949Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1074,7 +1072,8 @@
       "aspirar",
       "hbong",
       "hcowbell",
-      "cmx6n1mp7"
+      "cmx6n1mp7",
+      "temp"
     ],
     "moved": {
       "canibal": 1,
