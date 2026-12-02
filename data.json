@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:00:28.921Z",
+  "updated": "2026-12-02T16:00:33.386Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -523,7 +523,6 @@
       ],
       "f2:all|hel": [
         "hmartillo",
-        "hbandeja",
         "hmatafuegos",
         "hlanzallamas",
         "hbengalas",
@@ -713,7 +712,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:00:28.578Z",
+    "ts": "2026-12-02T16:00:30.462Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
