@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:20:46.424Z",
+  "updated": "2026-12-02T17:21:02.053Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -588,7 +588,6 @@
         "hcowbell",
         "hcafetera",
         "hmartillo",
-        "hbong",
         "hbandeja",
         "hmatafuegos",
         "hlanzallamas",
@@ -848,7 +847,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:20:43.438Z",
+    "ts": "2026-12-02T17:20:59.105Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
