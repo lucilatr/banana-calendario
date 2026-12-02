@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T17:13:43.837Z",
+  "updated": "2026-12-02T17:14:56.320Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -676,7 +676,8 @@
         "turbulencia",
         "tornado",
         "fuego",
-        "bebefuego"
+        "bebefuego",
+        "motorroto"
       ],
       "ztormenta|jug": [
         "apagar",
@@ -840,7 +841,7 @@
         "es": "Erupción Volcán"
       }
     },
-    "ts": "2026-12-02T17:13:40.832Z",
+    "ts": "2026-12-02T17:14:53.416Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
