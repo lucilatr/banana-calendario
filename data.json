@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:01:34.329Z",
+  "updated": "2026-12-02T16:01:55.553Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -621,7 +621,9 @@
         "cafe",
         "soda"
       ],
-      "f3:all|hace": []
+      "f3:all|hace": [
+        "cmx69boeh"
+      ]
     },
     "zones": {
       "f1": [],
@@ -698,7 +700,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:01:29.763Z",
+    "ts": "2026-12-02T16:01:52.548Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
