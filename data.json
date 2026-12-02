@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:31:22.507Z",
+  "updated": "2026-12-02T16:31:43.445Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -761,10 +761,11 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:31:19.452Z",
+    "ts": "2026-12-02T16:31:40.468Z",
     "helInit": 2,
     "hidden": [
-      "cmx69ar8r"
+      "cmx69ar8r",
+      "nuclear"
     ],
     "moved": {
       "canibal": 1,
