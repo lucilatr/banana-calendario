@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T15:26:59.009Z",
+  "updated": "2026-12-02T15:34:20.493Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -639,8 +639,7 @@
       "f1:all|pide": [
         "cafe",
         "soda",
-        "banana",
-        "whisky"
+        "banana"
       ],
       "f1:all|hace": [
         "pbebe",
@@ -728,7 +727,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T15:24:08.165Z",
+    "ts": "2026-12-02T15:34:17.497Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r"
