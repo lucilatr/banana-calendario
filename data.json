@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:34:17.103Z",
+  "updated": "2026-12-02T16:34:41.190Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -764,6 +764,13 @@
         "Inyectan mutantes",
         "Inyectan mutantes",
         "jug"
+      ],
+      [
+        "cmx6cj99l",
+        "💉",
+        "Inyectan mutante",
+        "Inyectan mutante",
+        "jug"
       ]
     ],
     "labels": {
@@ -774,7 +781,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:34:03.054Z",
+    "ts": "2026-12-02T16:34:38.121Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
