@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T16:41:11.469Z",
+  "updated": "2026-12-02T16:41:15.479Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -373,12 +373,14 @@
       ],
       "f3:all|idea": [],
       "f4:all|jug": [
-        "reparar",
-        "pescar"
+        "reparar"
       ],
       "f4:all|ev": [
         "agujeros",
         "aguaentra"
+      ],
+      "f4:timon|jug": [
+        "pescar"
       ],
       "f5|mis": [],
       "f5:all|jug": [
@@ -706,6 +708,7 @@
       "f2": [],
       "f3": [],
       "f4": [
+        "timon",
         "energia"
       ],
       "f5": [
@@ -802,7 +805,7 @@
         "es": "Se cocinan (jacuzzi)"
       }
     },
-    "ts": "2026-12-02T16:41:08.377Z",
+    "ts": "2026-12-02T16:41:11.970Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
