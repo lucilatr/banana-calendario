@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T21:48:15.239Z",
+  "updated": "2026-12-02T21:48:32.148Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -626,7 +626,8 @@
       ],
       "zguerra|jug": [],
       "zradio|ev": [
-        "mutante"
+        "mutante",
+        "cmx6ckbwd"
       ],
       "zradio|jug": [],
       "ztormenta|ev": [
@@ -834,8 +835,7 @@
       ],
       "zradio|jug@mutante": [
         "jradiacion",
-        "cmx6cj99l",
-        "cmx6ckbwd"
+        "cmx6cj99l"
       ],
       "zrestr|jug@misiles": [
         "cmx6cockd"
@@ -1094,7 +1094,7 @@
         "es": "Jugadores mutan"
       }
     },
-    "ts": "2026-12-02T21:47:56.037Z",
+    "ts": "2026-12-02T21:48:29.069Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
