@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T22:43:15.439Z",
+  "updated": "2026-12-03T12:59:28.272Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -683,11 +683,13 @@
       "f1|mis": [],
       "v_basico:all|jug": [],
       "v_basico:all|ev": [
-        "hueco"
+        "bebellora"
       ],
       "v_basico:all|idea": [],
       "v_basico:all|pide": [
-        "hueco"
+        "banana",
+        "cafe",
+        "soda"
       ],
       "v_basico:all|hace": [],
       "v_carguero:all|jug": [],
@@ -979,6 +981,30 @@
       ],
       "nieve|jat@mantas": [
         "servir"
+      ],
+      "v_basico:all|jat@banana": [
+        "servir"
+      ],
+      "v_basico:all|hace@banana": [
+        "explotan",
+        "canibal"
+      ],
+      "v_basico:all|jat@cafe": [
+        "servir"
+      ],
+      "v_basico:all|hace@cafe": [
+        "explotan",
+        "canibal"
+      ],
+      "v_basico:all|jat@soda": [
+        "servir"
+      ],
+      "v_basico:all|hace@soda": [
+        "explotan",
+        "canibal"
+      ],
+      "v_basico:all|jug@bebellora": [
+        "calmarbebe"
       ]
     },
     "zones": {
@@ -1179,7 +1205,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-02T22:43:12.493Z",
+    "ts": "2026-12-03T12:59:25.303Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1208,7 +1234,8 @@
       "idea2": 1,
       "huecos2": 1,
       "dup": 1,
-      "bhuecos": 1
+      "bhuecos": 1,
+      "basefill": 1
     },
     "status": {
       "cajarota": "val",
@@ -1286,7 +1313,21 @@
       "ztormenta|cons@motorroto#cmx6plkjn": "juego",
       "nieve|pide#mantas": "val",
       "nieve|jat@mantas#servir": "val",
-      "nieve|hace@mantas#tiritan": "val"
+      "nieve|hace@mantas#tiritan": "val",
+      "v_basico:all|pide#banana": "juego",
+      "v_basico:all|pide#cafe": "juego",
+      "v_basico:all|pide#soda": "juego",
+      "v_basico:all|jat@banana#servir": "juego",
+      "v_basico:all|hace@banana#explotan": "juego",
+      "v_basico:all|hace@banana#canibal": "juego",
+      "v_basico:all|jat@cafe#servir": "juego",
+      "v_basico:all|hace@cafe#explotan": "juego",
+      "v_basico:all|hace@cafe#canibal": "juego",
+      "v_basico:all|jat@soda#servir": "juego",
+      "v_basico:all|hace@soda#explotan": "juego",
+      "v_basico:all|hace@soda#canibal": "juego",
+      "v_basico:all|ev#bebellora": "juego",
+      "v_basico:all|jug@bebellora#calmarbebe": "juego"
     }
   }
 }
