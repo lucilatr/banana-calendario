@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:10:25.778Z",
+  "updated": "2026-12-03T13:10:51.833Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1185,6 +1185,13 @@
         "Desestabilizacion de avion",
         "Desestabilizacion de avion",
         "ev"
+      ],
+      [
+        "cmx7kozsk",
+        "💡",
+        "Quitar bebe",
+        "Quitar bebe",
+        "jug"
       ]
     ],
     "labels": {
@@ -1216,7 +1223,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:10:22.836Z",
+    "ts": "2026-12-03T13:10:48.884Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
