@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:55:29.019Z",
+  "updated": "2026-12-03T13:56:12.895Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1338,7 +1338,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:55:26.088Z",
+    "ts": "2026-12-03T13:56:09.884Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1485,7 +1485,7 @@
       "ztormenta|ev#tornado": "juego",
       "ztormenta|cons@rayos#agujeros": "juego",
       "zminada|ev#agujeros": "val",
-      "zminada|jug@agujeros#reparar": "val",
+      "zminada|jug@agujeros#reparar": "juego",
       "zminada|cons@agujeros#aguaentra": "val",
       "zminada|ev#aguaentra": "val",
       "ztormenta|ev#motorroto": "juego",
