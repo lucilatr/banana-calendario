@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:26:06.191Z",
+  "updated": "2026-12-03T13:26:15.753Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1089,17 +1089,19 @@
         "agujeros",
         "aguaentra"
       ],
-      "v_submarino:energia|jug@agujeros": [
-        "reparar"
-      ],
-      "v_submarino:energia|cons@agujeros": [
-        "aguaentra"
-      ],
+      "v_submarino:energia|jug@agujeros": [],
+      "v_submarino:energia|cons@agujeros": [],
       "v_submarino:energia|jug@aguaentra": [
         "reparar"
       ],
       "v_submarino:energia|cons@aguaentra": [
         "cmx6nuusr"
+      ],
+      "v_submarino:all|jug@agujeros": [
+        "reparar"
+      ],
+      "v_submarino:all|cons@agujeros": [
+        "aguaentra"
       ]
     },
     "zones": {
@@ -1327,7 +1329,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:26:00.755Z",
+    "ts": "2026-12-03T13:26:15.321Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
