@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:24:05.605Z",
+  "updated": "2026-12-03T13:24:41.555Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -706,7 +706,8 @@
       "v_submarino:all|hace": [],
       "v_submarino:energia|jug": [
         "cmx6d1n7n",
-        "baldes"
+        "baldes",
+        "agujeros"
       ],
       "v_jumbo:first|pide": [
         "hueco"
@@ -1311,7 +1312,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:24:02.592Z",
+    "ts": "2026-12-03T13:24:38.641Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
