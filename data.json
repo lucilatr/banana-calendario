@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:04:18.498Z",
+  "updated": "2026-12-03T13:04:35.188Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1209,7 +1209,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:04:15.430Z",
+    "ts": "2026-12-03T13:04:32.180Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1261,7 +1261,6 @@
       "hbandeja": "juego",
       "hbengalas": "juego",
       "hmascara": "juego",
-      "pelean": "val",
       "preparar": "val",
       "martillo": "juego",
       "matafuegos": "juego",
