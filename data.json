@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:09:57.209Z",
+  "updated": "2026-12-03T13:10:25.778Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -673,7 +673,8 @@
       "f1|mis": [],
       "v_basico:all|jug": [],
       "v_basico:all|ev": [
-        "bebellora"
+        "bebellora",
+        "bebemaneja"
       ],
       "v_basico:all|idea": [],
       "v_basico:all|pide": [
@@ -1215,7 +1216,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:09:47.948Z",
+    "ts": "2026-12-03T13:10:22.836Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
