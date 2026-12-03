@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:02:28.495Z",
+  "updated": "2026-12-03T13:02:34.787Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -462,7 +462,6 @@
       ],
       "volcan|hace": [],
       "volcan|jug": [
-        "enfriar",
         "limpiar"
       ],
       "volcan|ev": [
@@ -1009,6 +1008,9 @@
         "desmayan",
         "erupcion",
         "ceniza"
+      ],
+      "volcan|jug@motores": [
+        "enfriar"
       ]
     },
     "zones": {
@@ -1209,7 +1211,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:02:25.432Z",
+    "ts": "2026-12-03T13:02:31.815Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
