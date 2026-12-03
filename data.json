@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T21:26:19.917Z",
+  "updated": "2026-12-03T21:27:22.763Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1180,6 +1180,9 @@
       ],
       "v_lujo:abajo|jug@lx3helice": [
         "lx3maderas"
+      ],
+      "v_lujo:abajo|cons@cmx7y291s": [
+        "cmx82fin4"
       ]
     },
     "zones": {
@@ -1565,6 +1568,13 @@
         "Gestos amistosos con pasajeros (palmadita, manos en los hombros)",
         "Gestos amistosos con pasajeros (palmadita, manos en los hombros)",
         "jug"
+      ],
+      [
+        "cmx82fin4",
+        ":(",
+        "molesta",
+        "molesta",
+        "pas"
       ]
     ],
     "labels": {
@@ -1596,7 +1606,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:26:16.987Z",
+    "ts": "2026-12-03T21:27:19.840Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1721,7 +1731,8 @@
       "cmx7yrg3f": "buena",
       "cmx7yw6xu": "val",
       "cmx7ywsrw": "val",
-      "cmx7yxmtw": "val"
+      "cmx7yxmtw": "val",
+      "cmx82fin4": "val"
     },
     "vehicles": [
       "basico",
@@ -1864,7 +1875,8 @@
       "v_lujo:abajo|hace@sushi#canibal": "juego",
       "v_lujo:abajo|hace@sushi#explotan": "juego",
       "v_lujo:abajo|hace@cmx7xpgxp#canibal": "juego",
-      "v_lujo:abajo|hace@cmx7xpgxp#explotan": "juego"
+      "v_lujo:abajo|hace@cmx7xpgxp#explotan": "juego",
+      "v_lujo:abajo|cons@cmx7y291s#cmx82fin4": "val"
     },
     "items": {
       "arma": {
