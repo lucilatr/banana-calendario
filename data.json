@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T21:26:12.783Z",
+  "updated": "2026-12-03T21:26:19.917Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1126,7 +1126,6 @@
         "cmx7xtf1b"
       ],
       "v_lujo:abajo|jug@cmx7xsq3n": [
-        "cmx7xu9yf",
         "cmx7y0dyk"
       ],
       "v_lujo:abajo|jat@cmx7xriw5": [
@@ -1597,7 +1596,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:26:04.637Z",
+    "ts": "2026-12-03T21:26:16.987Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1829,7 +1828,6 @@
       "v_lujo:abajo|pide#cmx7xriw5": "val",
       "v_lujo:abajo|ev#cmx7xsq3n": "buena",
       "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val",
-      "v_lujo:abajo|jug@cmx7xsq3n#cmx7xu9yf": "val",
       "v_lujo:abajo|ev#cmx7xwl7w": "val",
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "buena",
       "v_lujo:abajo|ev#cmx7y291s": "buena",
