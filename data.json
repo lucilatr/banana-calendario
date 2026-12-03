@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:26:32.211Z",
+  "updated": "2026-12-03T19:27:29.346Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -893,7 +893,8 @@
       "v_lujo:abajo|ev": [
         "cmx7xsq3n",
         "cmx7xwl7w",
-        "cmx7y291s"
+        "cmx7y291s",
+        "cmx7y5bym"
       ],
       "v_lujo:jacuzzi|jat@whisky": [
         "hueco"
@@ -1432,6 +1433,13 @@
         "Llevar a sector deposito",
         "Llevar a sector deposito",
         "jug"
+      ],
+      [
+        "cmx7y5bym",
+        "💡",
+        "Equipaje que se incendia",
+        "Equipaje que se incendia",
+        "ev"
       ]
     ],
     "labels": {
@@ -1463,7 +1471,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:26:29.214Z",
+    "ts": "2026-12-03T19:27:26.164Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1581,7 +1589,8 @@
       "cmx7y0dyk": "buena",
       "cmx7y0q06": "buena",
       "cmx7y291s": "buena",
-      "cmx7y440s": "buena"
+      "cmx7y440s": "buena",
+      "cmx7y5bym": "val"
     },
     "vehicles": [
       "basico",
@@ -1695,7 +1704,8 @@
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "buena",
       "v_lujo:jacuzzi|ev#cmx7y0q06": "buena",
       "v_lujo:abajo|ev#cmx7y291s": "buena",
-      "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena"
+      "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena",
+      "v_lujo:abajo|ev#cmx7y5bym": "val"
     },
     "items": {
       "arma": {
