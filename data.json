@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:40:56.297Z",
+  "updated": "2026-12-03T19:41:23.180Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -895,7 +895,8 @@
         "servir"
       ],
       "v_lujo:jacuzzi|hace@juguetes": [
-        "hueco"
+        "hueco",
+        "cmx7y8mfl"
       ],
       "v_lujo:jacuzzi|ev": [
         "cmx6n2knf",
@@ -1472,7 +1473,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:40:53.283Z",
+    "ts": "2026-12-03T19:41:20.204Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
