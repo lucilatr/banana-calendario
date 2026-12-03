@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T21:27:22.763Z",
+  "updated": "2026-12-03T21:27:37.196Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -887,12 +887,13 @@
       "v_nave:all|ev": [
         "hueco"
       ],
-      "v_lujo:abajo|idea": [],
+      "v_lujo:abajo|idea": [
+        "cmx7y5bym"
+      ],
       "v_lujo:abajo|ev": [
         "cmx7xsq3n",
         "cmx7xwl7w",
         "cmx7y291s",
-        "cmx7y5bym",
         "lx3fuga",
         "lx3helice"
       ],
@@ -1606,7 +1607,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:27:19.840Z",
+    "ts": "2026-12-03T21:27:34.173Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1843,7 +1844,6 @@
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "buena",
       "v_lujo:abajo|ev#cmx7y291s": "buena",
       "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena",
-      "v_lujo:abajo|ev#cmx7y5bym": "val",
       "v_lujo:pista|hace@tragos#cmx7y8mfl": "juego",
       "v_lujo:pista|cons@aburren#pelean": "val",
       "v_lujo:pista|cons@aburren#explotan": "val",
@@ -1876,7 +1876,8 @@
       "v_lujo:abajo|hace@sushi#explotan": "juego",
       "v_lujo:abajo|hace@cmx7xpgxp#canibal": "juego",
       "v_lujo:abajo|hace@cmx7xpgxp#explotan": "juego",
-      "v_lujo:abajo|cons@cmx7y291s#cmx82fin4": "val"
+      "v_lujo:abajo|cons@cmx7y291s#cmx82fin4": "val",
+      "v_lujo:abajo|idea#cmx7y5bym": "val"
     },
     "items": {
       "arma": {
