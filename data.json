@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:04:35.188Z",
+  "updated": "2026-12-03T13:04:50.829Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1207,9 +1207,12 @@
       },
       "explotan": {
         "es": "Explotan y mueren"
+      },
+      "animar": {
+        "es": "Animar en la pista"
       }
     },
-    "ts": "2026-12-03T13:04:32.180Z",
+    "ts": "2026-12-03T13:04:47.830Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
