@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:26:18.284Z",
+  "updated": "2026-12-03T13:26:23.299Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1091,17 +1091,19 @@
       ],
       "v_submarino:energia|jug@agujeros": [],
       "v_submarino:energia|cons@agujeros": [],
-      "v_submarino:energia|jug@aguaentra": [
-        "reparar"
-      ],
-      "v_submarino:energia|cons@aguaentra": [
-        "cmx6nuusr"
-      ],
+      "v_submarino:energia|jug@aguaentra": [],
+      "v_submarino:energia|cons@aguaentra": [],
       "v_submarino:all|jug@agujeros": [
         "reparar"
       ],
       "v_submarino:all|cons@agujeros": [
         "aguaentra"
+      ],
+      "v_submarino:all|jug@aguaentra": [
+        "reparar"
+      ],
+      "v_submarino:all|cons@aguaentra": [
+        "cmx6nuusr"
       ]
     },
     "zones": {
@@ -1329,7 +1331,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:26:15.321Z",
+    "ts": "2026-12-03T13:26:22.905Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1534,7 +1536,7 @@
       "v_carguero:all|idea#cargar": "val",
       "v_carguero|mis#cmx7l2scv": "val",
       "v_submarino:timon|idea#pescar": "juego",
-      "v_submarino:energia|cons@aguaentra#cmx6nuusr": "val"
+      "v_submarino:all|cons@aguaentra#cmx6nuusr": "val"
     }
   }
 }
