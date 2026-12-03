@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:13:17.470Z",
+  "updated": "2026-12-03T13:13:23.129Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -766,7 +766,9 @@
       "base|ev": [
         "bebellora"
       ],
-      "v_basico|mis": [],
+      "v_basico|mis": [
+        "hueco"
+      ],
       "v_carguero|mis": [
         "entregas"
       ],
@@ -1264,7 +1266,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:13:14.464Z",
+    "ts": "2026-12-03T13:13:20.097Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
