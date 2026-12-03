@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:19:31.923Z",
+  "updated": "2026-12-03T13:20:25.926Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1263,6 +1263,13 @@
         "Quitar bebe",
         "Quitar bebe",
         "jug"
+      ],
+      [
+        "cmx7l1aoj",
+        "📦",
+        "Cargar",
+        "Cargar",
+        "jug"
       ]
     ],
     "labels": {
@@ -1294,7 +1301,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:19:28.952Z",
+    "ts": "2026-12-03T13:20:22.868Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
