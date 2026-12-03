@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:26:48.553Z",
+  "updated": "2026-12-03T13:27:16.547Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1297,6 +1297,13 @@
         "Llegar con todo el cargamento a destino",
         "Llegar con todo el cargamento a destino",
         "mis"
+      ],
+      [
+        "cmx7la3lw",
+        "💡",
+        "no arranca",
+        "no arranca",
+        "ev"
       ]
     ],
     "labels": {
@@ -1328,7 +1335,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:26:45.540Z",
+    "ts": "2026-12-03T13:27:13.604Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
