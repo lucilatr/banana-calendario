@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:02:51.080Z",
+  "updated": "2026-12-03T13:03:39.886Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1209,7 +1209,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:02:44.481Z",
+    "ts": "2026-12-03T13:03:36.831Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1224,7 +1224,8 @@
       "cmx6n1mp7",
       "temp",
       "cmx6ntzb0",
-      "sodaboca"
+      "sodaboca",
+      "animales"
     ],
     "moved": {
       "canibal": 1,
