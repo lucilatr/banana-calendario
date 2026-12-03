@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:27:37.936Z",
+  "updated": "2026-12-03T13:27:53.171Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -704,9 +704,7 @@
         "hueco"
       ],
       "v_submarino:all|hace": [],
-      "v_submarino:energia|jug": [
-        "baldes"
-      ],
+      "v_submarino:energia|jug": [],
       "v_jumbo:first|pide": [
         "hueco"
       ],
@@ -1094,7 +1092,7 @@
         "aguaentra"
       ],
       "v_submarino:all|jug@aguaentra": [
-        "reparar"
+        "baldes"
       ],
       "v_submarino:all|cons@aguaentra": [
         "cmx6nuusr"
@@ -1338,7 +1336,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:27:34.936Z",
+    "ts": "2026-12-03T13:27:52.968Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
