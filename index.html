@@ -333,6 +333,7 @@
   .view .wrap{max-width:100%;}
   .vhead{padding:20px 24px 2px;}
   .vhead h1{margin:0;font-size:20px;}
+  .galframe{display:block;width:100%;height:100vh;height:100dvh;border:0;}
   .tr-countdown{margin:12px 24px;padding:16px 18px;border:1px solid var(--grid);border-radius:12px;background:var(--panel);font-size:17px;font-weight:800;color:var(--c-dev-a);}
   .tr-slice{margin:0 24px 16px;}
   .trslbl{font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--muted);margin:0 0 8px;}
@@ -822,8 +823,9 @@
       <button class="sbitem" data-view="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lb" data-es="Tareas" data-en="Tasks">Tareas</span></button>
       <button class="sbitem" data-view="meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lb" data-es="Reuniones" data-en="Meetings">Reuniones</span></button>
       <button class="sbitem" data-view="workflows"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lb">Workflows</span></button>
-      <div class="sbsec" data-es="Guion" data-en="Script">Guion</div>
-      <button class="sbitem" data-view="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="lb" data-es="Breakdown" data-en="Breakdown">Breakdown</span></button>
+      <div class="sbsec" data-es="Breakdown" data-en="Breakdown">Breakdown</div>
+      <button class="sbitem" data-view="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="lb" data-es="Juego" data-en="Game">Juego</span></button>
+      <button class="sbitem" data-view="galeria"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb" data-es="Galería de ítems" data-en="Item gallery">Galería de ítems</span></button>
       <div class="sbsec" data-es="Biomas" data-en="Biomes">Biomas</div>
       <button class="sbitem" data-view="bio-volcan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20L15 9h-6z"/><path d="M10 9c-1-2 0-4 2-4s3-2 2-4M12 9v3"/></svg><span class="lb" data-es="Volcán" data-en="Volcano">Volcán</span></button>
       <button class="sbitem" data-view="bio-nieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3"/></svg><span class="lb" data-es="Nieve" data-en="Snow">Nieve</span></button>
@@ -897,6 +899,9 @@
 
     <section class="view" id="view-guion">
       <div class="gs" id="gsBody"></div>
+    </section>
+    <section class="view" id="view-galeria">
+      <iframe id="galFrame" class="galframe" title="Galería de ítems"></iframe>
     </section>
     <section class="view" id="view-bio-volcan">
       <div class="bio" id="bioBody-volcan"></div>
@@ -2668,7 +2673,7 @@ function renderScript(){
   else if(isR) main=`<p class="fsub rhint">${es?'El orden es secundario. Se puede ordenar por dificultad: lo más fácil a la izquierda y lo más difícil a la derecha. Tocá una ruta para ver su vehículo.':'Order comes second. It can follow difficulty: easiest on the left, hardest on the right. Tap a route to see its vehicle.'}</p>${table}`;
   else main=objs();
   b.classList.toggle('edit',ed);
-  b.innerHTML=`<div class="gshead"><h1>📜 Breakdown</h1><div class="gsacts">
+  b.innerHTML=`<div class="gshead"><h1>📜 ${es?'Juego':'Game'}</h1><div class="gsacts">
       <button class="zall" data-act="report">📋 ${es?'Reporte de pendientes':'To-do report'}</button>
       ${isR&&ed&&GS_ROUTES_ON?`<button class="zall" data-act="addflight">＋ ${es?'Ruta':'Route'}</button>`:''}
       ${V==='tabla'&&SF&&gsFocus?`<button class="zall" data-act="toggleall">${gsOpen.size?(es?'▾ Plegar espacios':'▾ Close spaces'):(es?'▸ Desplegar espacios':'▸ Open spaces')}</button>`:''}</div></div>
@@ -2681,7 +2686,7 @@ function gsReportText(){ const es=lang==='es', S=scriptState, B=t=>`*${t}*`, out
   const line=x=>`• ${x.h?'⬜':'💡'} ${x.txt}`;
   const zn=(V,z)=>{ if(z==='mis') return es?'Misiones':'Missions'; if(z==='all') return es?'Todo el vehículo':'Whole vehicle'; return gsZone(z)[es?1:2]; };
   const block=(title,groups)=>{ if(!groups.length) return; out.push('',B(title)); groups.forEach(g=>{ out.push('',B(g.name)); g.items.forEach(x=>out.push(x)); }); };
-  out.push(B(`📋 ${es?'Pendientes del Breakdown':'Breakdown to-do'} · ${fecha}`));
+  out.push(B(`📋 ${es?'Pendientes del juego':'Game to-do'} · ${fecha}`));
   out.push(es?'⬜ falta idea · 💡 a validar':'⬜ needs an idea · 💡 to validate');
   // vehículos: uno por uno, con sus espacios
   block(es?'✈️ VEHÍCULOS':'✈️ VEHICLES',gsVehicles().map(f=>{ const P=gsPend(f.k), p=gsPlane(f.k); if(!P.length) return null;
@@ -2969,6 +2974,13 @@ function showView(v){
   else if(v.startsWith('bio-')) renderBiome(v.slice(4));
   else if(v==='guion') renderScript();
   else if(v==='calendar') applyExpanded();
+  else if(v==='galeria') loadGallery();
+}
+// Galería de ítems: página aparte en galeria/ (en el archivo local, la carpeta del repo); se carga la primera vez que se abre
+function loadGallery(){
+  const f=$('#galFrame'); if(f.src) return;
+  const base = location.protocol==='file:' ? 'banana-calendario/galeria/index.html' : 'galeria/index.html';
+  f.src = base+'?embed&theme='+(document.body.classList.contains('dark')?'dark':'light');
 }
 document.querySelectorAll('.sbitem[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 // link directo a una sección: …/#playtest, #tasks, #meetings…
@@ -3020,6 +3032,7 @@ $('#themeBtn').onclick=()=>{
   $('#themeBtn').dataset.es = d?'☀️ Claro':'🌙 Oscuro';
   $('#themeBtn').dataset.en = d?'☀️ Light':'🌙 Dark';
   $('#themeBtn').textContent = lang==='es'?$('#themeBtn').dataset.es:$('#themeBtn').dataset.en;
+  const gf=$('#galFrame'); if(gf.src && gf.contentWindow) gf.contentWindow.postMessage({bananaTheme:d?'dark':'light'},'*');
 };
 // (prueba) arrancar con todos los modos desplegados en sus 4 fases
 GROUPS.forEach(g=>{ if(g.kind==='levels') g.tasks.forEach(t=>{ if(!t.blocked) expandedLv.add(t.key); }); });
