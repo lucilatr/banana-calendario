@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:01:26.664Z",
+  "updated": "2026-12-03T13:01:33.615Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1007,7 +1007,7 @@
         "tosen"
       ],
       "volcan|jat@mascara": [
-        "servir"
+        "hueco"
       ]
     },
     "zones": {
@@ -1208,7 +1208,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:01:19.766Z",
+    "ts": "2026-12-03T13:01:30.683Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
