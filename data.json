@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:26:10.931Z",
+  "updated": "2026-12-03T19:26:32.211Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1150,7 +1150,9 @@
       "v_lujo:abajo|jat@cmx7xriw5": [
         "servir"
       ],
-      "v_lujo:abajo|jug@cmx7y291s": []
+      "v_lujo:abajo|jug@cmx7y291s": [
+        "cmx7y440s"
+      ]
     },
     "zones": {
       "f1": [],
@@ -1423,6 +1425,13 @@
         "Ronquidos",
         "Ronquidos",
         "ev"
+      ],
+      [
+        "cmx7y440s",
+        "💡",
+        "Llevar a sector deposito",
+        "Llevar a sector deposito",
+        "jug"
       ]
     ],
     "labels": {
@@ -1454,7 +1463,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:26:07.807Z",
+    "ts": "2026-12-03T19:26:29.214Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1571,7 +1580,8 @@
       "cmx7xwl7w": "val",
       "cmx7y0dyk": "buena",
       "cmx7y0q06": "buena",
-      "cmx7y291s": "buena"
+      "cmx7y291s": "buena",
+      "cmx7y440s": "buena"
     },
     "vehicles": [
       "basico",
@@ -1684,7 +1694,8 @@
       "v_lujo:abajo|ev#cmx7xwl7w": "val",
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "buena",
       "v_lujo:jacuzzi|ev#cmx7y0q06": "buena",
-      "v_lujo:abajo|ev#cmx7y291s": "buena"
+      "v_lujo:abajo|ev#cmx7y291s": "buena",
+      "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena"
     },
     "items": {
       "arma": {
