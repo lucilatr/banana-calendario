@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:42:02.281Z",
+  "updated": "2026-12-03T19:44:41.041Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1016,7 +1016,9 @@
       "volcan|hace@mascara": [
         "tosen"
       ],
-      "volcan|jat@mascara": [],
+      "volcan|jat@mascara": [
+        "cmx7yrg3f"
+      ],
       "volcan|idea": [
         "desmayan",
         "erupcion",
@@ -1447,6 +1449,13 @@
         "Lo suben o bajan",
         "Lo suben o bajan",
         "jug"
+      ],
+      [
+        "cmx7yrg3f",
+        "💡",
+        "Activar caida",
+        "Activar caida",
+        "jug"
       ]
     ],
     "labels": {
@@ -1478,7 +1487,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:41:58.955Z",
+    "ts": "2026-12-03T19:44:37.947Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1599,7 +1608,8 @@
       "cmx7y440s": "buena",
       "cmx7y5bym": "val",
       "cmx7y8mfl": "val",
-      "cmx7yb0fc": "val"
+      "cmx7yb0fc": "val",
+      "cmx7yrg3f": "buena"
     },
     "vehicles": [
       "basico",
@@ -1717,7 +1727,8 @@
       "v_lujo:pista|hace@tragos#cmx7y8mfl": "val",
       "v_lujo:jacuzzi|jug@cmx6n2knf#cmx7yb0fc": "val",
       "v_lujo:pista|cons@aburren#pelean": "val",
-      "v_lujo:pista|cons@aburren#explotan": "val"
+      "v_lujo:pista|cons@aburren#explotan": "val",
+      "volcan|jat@mascara#cmx7yrg3f": "buena"
     },
     "items": {
       "arma": {
