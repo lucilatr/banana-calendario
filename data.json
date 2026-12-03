@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:36:46.725Z",
+  "updated": "2026-12-03T19:37:55.466Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -768,9 +768,7 @@
         "parlante",
         "aburren"
       ],
-      "v_lujo:pista|idea": [
-        "pelean"
-      ],
+      "v_lujo:pista|idea": [],
       "v_lujo:jacuzzi|pide": [
         "juguetes",
         "finger",
@@ -1158,7 +1156,8 @@
         "animar"
       ],
       "v_lujo:pista|cons@aburren": [
-        "explotan"
+        "explotan",
+        "pelean"
       ]
     },
     "zones": {
@@ -1491,7 +1490,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:36:43.602Z",
+    "ts": "2026-12-03T19:37:52.424Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1729,7 +1728,7 @@
       "v_lujo:abajo|ev#cmx7y5bym": "val",
       "v_lujo:pista|hace@tragos#cmx7y8mfl": "val",
       "v_lujo:jacuzzi|jug@cmx6n2knf#cmx7yb0fc": "val",
-      "v_lujo:pista|idea#pelean": "val"
+      "v_lujo:pista|cons@aburren#pelean": "val"
     },
     "items": {
       "arma": {
