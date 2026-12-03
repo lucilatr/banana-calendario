@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:34:08.623Z",
+  "updated": "2026-12-03T19:34:19.586Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -769,8 +769,7 @@
         "dj"
       ],
       "v_lujo:pista|idea": [
-        "pelean",
-        "animar"
+        "pelean"
       ],
       "v_lujo:jacuzzi|pide": [
         "juguetes",
@@ -1153,6 +1152,9 @@
       ],
       "v_lujo:abajo|jug@cmx7y291s": [
         "cmx7y440s"
+      ],
+      "v_lujo:pista|jug@dj": [
+        "animar"
       ]
     },
     "zones": {
@@ -1485,7 +1487,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:33:59.838Z",
+    "ts": "2026-12-03T19:34:16.225Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
