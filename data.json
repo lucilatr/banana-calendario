@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:29:38.198Z",
+  "updated": "2026-12-03T19:30:02.839Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -871,7 +871,9 @@
       "v_lujo:pista|jat@tragos": [
         "preparar"
       ],
-      "v_lujo:pista|hace@tragos": [],
+      "v_lujo:pista|hace@tragos": [
+        "cmx7y8mfl"
+      ],
       "v_lujo:pista|cons@parlante": [
         "aburren"
       ],
@@ -1438,6 +1440,13 @@
         "Equipaje que se incendia",
         "Equipaje que se incendia",
         "ev"
+      ],
+      [
+        "cmx7y8mfl",
+        "💡",
+        "Enojo e indignación",
+        "Enojo e indignación",
+        "jug"
       ]
     ],
     "labels": {
@@ -1469,7 +1478,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:29:35.219Z",
+    "ts": "2026-12-03T19:29:59.698Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1588,7 +1597,8 @@
       "cmx7y0q06": "buena",
       "cmx7y291s": "buena",
       "cmx7y440s": "buena",
-      "cmx7y5bym": "val"
+      "cmx7y5bym": "val",
+      "cmx7y8mfl": "val"
     },
     "vehicles": [
       "basico",
@@ -1703,7 +1713,8 @@
       "v_lujo:jacuzzi|ev#cmx7y0q06": "buena",
       "v_lujo:abajo|ev#cmx7y291s": "buena",
       "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena",
-      "v_lujo:abajo|ev#cmx7y5bym": "val"
+      "v_lujo:abajo|ev#cmx7y5bym": "val",
+      "v_lujo:pista|hace@tragos#cmx7y8mfl": "val"
     },
     "items": {
       "arma": {
