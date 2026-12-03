@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:13:52.169Z",
+  "updated": "2026-12-03T19:14:04.860Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -783,9 +783,7 @@
         "sushi"
       ],
       "v_lujo:abajo|jug": [],
-      "v_lujo:abajo|hace": [
-        "hueco"
-      ],
+      "v_lujo:abajo|hace": [],
       "base|pide": [
         "banana",
         "cafe",
@@ -1131,9 +1129,7 @@
         "pilotar",
         "pescar"
       ],
-      "v_lujo:abajo|jat": [
-        "hueco"
-      ]
+      "v_lujo:abajo|jat": []
     },
     "zones": {
       "f1": [],
@@ -1367,7 +1363,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:13:48.847Z",
+    "ts": "2026-12-03T19:14:01.880Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
