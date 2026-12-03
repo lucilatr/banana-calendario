@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:01:54.941Z",
+  "updated": "2026-12-03T13:02:02.173Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -466,7 +466,6 @@
         "limpiar"
       ],
       "volcan|ev": [
-        "erupcion",
         "motores",
         "ceniza"
       ],
@@ -1008,7 +1007,8 @@
         "hueco"
       ],
       "volcan|idea": [
-        "desmayan"
+        "desmayan",
+        "erupcion"
       ]
     },
     "zones": {
@@ -1209,7 +1209,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:01:51.849Z",
+    "ts": "2026-12-03T13:01:59.182Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
