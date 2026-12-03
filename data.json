@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:00:40.062Z",
+  "updated": "2026-12-03T13:00:50.296Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -461,7 +461,6 @@
         "mascara"
       ],
       "volcan|hace": [
-        "tosen",
         "desmayan"
       ],
       "volcan|jug": [
@@ -1003,6 +1002,9 @@
       ],
       "v_basico:all|jug@bebellora": [
         "calmarbebe"
+      ],
+      "volcan|hace@mascara": [
+        "tosen"
       ]
     },
     "zones": {
@@ -1203,7 +1205,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:00:37.067Z",
+    "ts": "2026-12-03T13:00:47.184Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
