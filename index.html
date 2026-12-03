@@ -721,6 +721,20 @@
   .gs table.rt td.cruza .tok .e{font-size:18px;}
   #gsStMenu{position:fixed;z-index:310;background:var(--bg);color:var(--text);border:1px solid var(--gridStrong);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:160px;font-size:16px;}
   #gsStMenu[hidden]{display:none;}
+  #gsNew{position:fixed;z-index:311;background:var(--bg);color:var(--text);border:1px solid var(--gridStrong);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;width:300px;font-size:15px;display:flex;flex-direction:column;gap:8px;}
+  #gsNew[hidden]{display:none;}
+  #gsNew .mh{font-size:13.5px;font-weight:800;color:var(--muted);}
+  #gsNew .nr{display:flex;gap:6px;}
+  #gsNew input,#gsNew select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--gridStrong);border-radius:8px;padding:6px 8px;min-width:0;}
+  #gsNew input.ne{width:46px;text-align:center;flex:none;}
+  #gsNew input.nn{flex:1;}
+  #gsNew label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:3px;}
+  #gsNew .nst{display:flex;flex-wrap:wrap;gap:4px;}
+  #gsNew .nst button{border:1px solid var(--gridStrong);background:transparent;color:inherit;font:inherit;font-size:13.5px;padding:4px 8px;border-radius:99px;cursor:pointer;font-weight:600;}
+  #gsNew .nst button.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+  #gsNew .nb{display:flex;justify-content:flex-end;gap:6px;}
+  #gsNew .nb button{font:inherit;font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;border:1px solid var(--gridStrong);background:transparent;color:inherit;}
+  #gsNew .nb button.ok{background:#2e7d32;border-color:#2e7d32;color:#fff;}
   #gsStMenu .msub{font-size:13.5px;color:var(--muted);padding:0 6px 4px;max-width:180px;}
   #gsStMenu .mh{font-size:13.5px;font-weight:800;color:var(--muted);padding:2px 6px 4px;}
   #gsStMenu button{border:none;background:transparent;color:inherit;font:inherit;text-align:left;padding:5px 8px;border-radius:7px;cursor:pointer;font-weight:600;}
@@ -2873,6 +2887,37 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
   document.addEventListener('pointerdown',e=>{ if(!menu.hidden&&!menu.contains(e.target)) menu.hidden=true; },true);
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') menu.hidden=true; });
   body.addEventListener('dblclick',()=>{ menu.hidden=true; });
+  // doble clic en un espacio vacío de una celda: sumar una idea nueva ahí, con categoría y estado
+  const nw=document.createElement('div'); nw.id='gsNew'; nw.hidden=true; document.body.appendChild(nw);
+  const rowCat={idea:'idea',pide:'pide',ev:'ev',jat:'jug',jug:'jug',hace:'idea',cons:'idea',mis:'mis',pas:'pas'};
+  function openNew(cell,x,y,rep){ const es=lang==='es', key=cell.dataset.cell, row=(key.split('|')[1]||'').split('@')[0], cat=rowCat[row]||'idea';
+    nw.innerHTML=`<div class="mh">${es?'Idea nueva en este espacio':'New idea in this space'}</div>
+      <div class="nr"><input class="ne" maxlength="4" value="💡" aria-label="Emoji"><input class="nn" placeholder="${es?'Qué idea es…':'What’s the idea…'}" aria-label="${es?'Idea':'Idea'}"></div>
+      <label>${es?'Categoría':'Category'}<select class="nc">${Object.entries(GS_CATS).filter(([k])=>!GS_TRAY_OFF.includes(k)).map(([k,c])=>`<option value="${k}"${k===cat?' selected':''}>${es?c[0]:c[1]}</option>`).join('')}</select></label>
+      <label>${es?'Estado':'Status'}<div class="nst">${Object.entries(GS_ST).map(([k,d])=>`<button type="button" data-k="${k}"${k==='val'?' class="on"':''}>${d[0]} ${d[es?1:2]}</button>`).join('')}</div></label>
+      <div class="nb"><button type="button" class="no">${es?'Cancelar':'Cancel'}</button><button type="button" class="ok">${es?'Agregar':'Add'}</button></div>`;
+    nw.dataset.cell=key; nw.dataset.rep=rep?'1':''; nw.hidden=false; const w=nw.offsetWidth, h=nw.offsetHeight;
+    nw.style.left=Math.max(8,Math.min(innerWidth-w-8,x-20))+'px'; nw.style.top=Math.max(8,y+h+12>innerHeight?y-h-8:y+8)+'px';
+    nw.querySelector('.nn').focus(); }
+  function addNew(){ const name=nw.querySelector('.nn').value.trim(); if(!name){ nw.querySelector('.nn').focus(); return; }
+    const key=nw.dataset.cell, cat=nw.querySelector('.nc').value, em=nw.querySelector('.ne').value.trim()||'💡', stb=nw.querySelector('.nst button.on'), st=stb?stb.dataset.k:'', id='c'+Date.now().toString(36);
+    nw.hidden=true; snap(); const S=scriptState; S.custom=S.custom||[]; S.custom.push([id,em,name,name,cat]);
+    S.cells[key]=S.cells[key]||[]; const hi=nw.dataset.rep?S.cells[key].indexOf('hueco'):-1;
+    if(hi>=0){ // reemplaza el «Falta idea» en el mismo lugar, con su cadena
+      S.cells[key][hi]=id; gsPsMove(key,null,'hueco'); const fr=key.split('|').pop(), rs=GS_CHAIN_OF[fr], fc=key.slice(0,-fr.length-1);
+      (rs||[]).forEach(r=>{ const a=`${fc}|${r}@hueco`, b=`${fc}|${r}@${id}`; if(!S.cells[a]) return; S.cells[b]=S.cells[a]; delete S.cells[a]; gsPsRekey(a,b); }); }
+    else S.cells[key].push(id); gsMore.add(key);
+    if(st){ S.status=S.status||{}; S.status[id]=st; S.pstatus=S.pstatus||{}; S.pstatus[gsPK(key,id)]=st; }
+    gsTab=cat; saveScript(); renderScript(); }
+  nw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.k){ const on=b.classList.contains('on'); nw.querySelectorAll('.nst button').forEach(x=>x.classList.remove('on')); if(!on) b.classList.add('on'); return; }
+    if(b.classList.contains('no')){ nw.hidden=true; return; } if(b.classList.contains('ok')) addNew(); });
+  nw.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.tagName==='INPUT'){ e.preventDefault(); addNew(); } if(e.key==='Escape'){ nw.hidden=true; } });
+  document.addEventListener('pointerdown',e=>{ if(!nw.hidden&&!nw.contains(e.target)) nw.hidden=true; },true);
+  body.addEventListener('dblclick',e=>{ if(!EDITABLE||e.target.closest('button,input,select,textarea,a,[contenteditable="true"],.tray')) return;
+    const t=e.target.closest('.tok'); if(t&&t.dataset.id!=='hueco') return;
+    const c=t&&t.dataset.from?{dataset:{cell:t.dataset.from}}:e.target.closest('.chslot[data-cell]')||e.target.closest('td.cell[data-cell]'); if(!c||/\|(chain|pick)$/.test(c.dataset.cell)) return;
+    e.preventDefault(); getSelection().removeAllRanges(); setTimeout(()=>{ menu.hidden=true; openNew(c,e.clientX,e.clientY,!!t); },0); });
   // al pasar el mouse por una zona de riesgo: qué puede pasar ahí
   const tip=document.createElement('div'); tip.id='gsTip'; tip.hidden=true; document.body.appendChild(tip);
   body.addEventListener('pointerover',e=>{ const t=e.target.closest('.tok'); if(!t||!GS_RISK.includes(t.dataset.id)||t.classList.contains('ghost')) return;
