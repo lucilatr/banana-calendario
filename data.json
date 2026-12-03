@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:32:58.350Z",
+  "updated": "2026-12-03T13:43:33.315Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1340,7 +1340,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:32:55.276Z",
+    "ts": "2026-12-03T13:43:30.183Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1378,7 +1378,8 @@
       "bhuecos": 1,
       "basefill": 1,
       "basbusfill": 1,
-      "jumbofill": 1
+      "jumbofill": 1,
+      "items1": 1
     },
     "status": {
       "cajarota": "val",
@@ -1548,7 +1549,79 @@
       "v_submarino:energia|ev#cmx6d1n7n": "val",
       "v_submarino:energia|cons@cmx6d1n7n#cmx7la3lw": "val",
       "v_submarino:energia|jug@cmx6d1n7n#pescar": "val",
-      "v_submarino:timon|ev#pescar": "val"
+      "v_submarino:timon|ev#pescar": "val",
+      "desierto|jug@arena#limpiar": "val"
+    },
+    "items": {
+      "arma": {
+        "hace": "Dispara a las avionetas enemigas para defenderse.",
+        "cuando": "En la zona de guerra, cuando atacan las avionetas: aparece directamente en la mano.",
+        "como": ""
+      },
+      "garra": {
+        "hace": "Está solo en el submarino. Sirve para pescar anguilas, que le dan energía al submarino para avanzar.",
+        "cuando": "Está siempre.",
+        "como": "Con clic. La dirigís hacia donde querés."
+      },
+      "jeringas": {
+        "hace": "Revierten la mutación en las zonas nucleares.",
+        "cuando": "Se hacen en la bodega, en la máquina de jeringas, con bananas.",
+        "como": "Clavándosela a la persona infectada."
+      },
+      "jetpack": {
+        "hace": "Te permite volar.",
+        "cuando": "Hay que buscar información.",
+        "como": "Hay que buscar información.",
+        "pend": "info"
+      },
+      "lanzallamas": {
+        "hace": "Con su llama derrite el hielo de las alas y los alerones, para que el avión siga funcionando en zonas de hielo.",
+        "cuando": "Se puede comprar en la heladera.",
+        "como": ""
+      },
+      "lazo": {
+        "hace": "Falta idea.",
+        "cuando": "Falta idea.",
+        "como": "Falta idea.",
+        "pend": "idea"
+      },
+      "martillo": {
+        "hace": "Arregla los agujeros del avión.",
+        "cuando": "Está colgado adentro del avión.",
+        "como": "Con clic."
+      },
+      "hmascara": {
+        "hace": "Evita que te infectes durante la radiación.",
+        "cuando": "Se compra en la máquina (heladera) de la bodega.",
+        "como": "Te la colocás."
+      },
+      "matafuegos": {
+        "hace": "Apaga el fuego.",
+        "cuando": "Está colgado adentro del avión y se puede comprar en la máquina.",
+        "como": "Con clic."
+      },
+      "paracaidas": {
+        "hace": "No existe aún. Falta idea.",
+        "cuando": "Falta idea.",
+        "como": "Falta idea.",
+        "pend": "idea"
+      },
+      "hbengalas": {
+        "hace": "Evita que los misiles ataquen el avión: los redirige hacia otro lugar.",
+        "cuando": "Está colgada en la bodega todo el tiempo.",
+        "como": "Con clic."
+      },
+      "hsnorkel": {
+        "hace": "Permite nadar bajo el agua sin ahogarse.",
+        "cuando": "Se compra en la máquina de la bodega del submarino.",
+        "como": "Te lo colocás."
+      },
+      "telequinesis": {
+        "hace": "Poderes para elevar objetos con las manos. Idea a desarrollar.",
+        "cuando": "Idea a desarrollar.",
+        "como": "Idea a desarrollar.",
+        "pend": "idea"
+      }
     }
   }
 }
