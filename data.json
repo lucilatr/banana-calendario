@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:13:29.803Z",
+  "updated": "2026-12-03T19:13:52.169Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -780,11 +780,12 @@
       "v_lujo:jacuzzi|hace": [],
       "v_lujo:jacuzzi|jug": [],
       "v_lujo:abajo|pide": [
-        "hueco",
         "sushi"
       ],
       "v_lujo:abajo|jug": [],
-      "v_lujo:abajo|hace": [],
+      "v_lujo:abajo|hace": [
+        "hueco"
+      ],
       "base|pide": [
         "banana",
         "cafe",
@@ -897,12 +898,6 @@
         "hueco"
       ],
       "v_lujo:jacuzzi|idea": [],
-      "v_lujo:abajo|jat@hueco": [
-        "hueco"
-      ],
-      "v_lujo:abajo|hace@hueco": [
-        "hueco"
-      ],
       "v_lujo:jacuzzi|jat@juguetes": [
         "hueco"
       ],
@@ -1135,6 +1130,9 @@
       "v_submarino:timon|ev": [
         "pilotar",
         "pescar"
+      ],
+      "v_lujo:abajo|jat": [
+        "hueco"
       ]
     },
     "zones": {
@@ -1369,7 +1367,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:13:26.794Z",
+    "ts": "2026-12-03T19:13:48.847Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
