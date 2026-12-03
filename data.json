@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:09:25.305Z",
+  "updated": "2026-12-03T13:09:29.816Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1212,7 +1212,7 @@
         "es": "Animar en la pista"
       }
     },
-    "ts": "2026-12-03T13:09:22.260Z",
+    "ts": "2026-12-03T13:09:26.883Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1231,7 +1231,8 @@
       "animales",
       "disfraz",
       "mutantes",
-      "apagon"
+      "apagon",
+      "charango"
     ],
     "moved": {
       "canibal": 1,
