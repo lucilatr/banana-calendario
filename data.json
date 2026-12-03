@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:10:55.217Z",
+  "updated": "2026-12-03T13:11:07.979Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1010,6 +1010,9 @@
       ],
       "volcan|jug@motores": [
         "enfriar"
+      ],
+      "v_basico:all|cons@bebemaneja": [
+        "cmx6plkjn"
       ]
     },
     "zones": {
@@ -1223,7 +1226,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:10:48.884Z",
+    "ts": "2026-12-03T13:11:05.050Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
