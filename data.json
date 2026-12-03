@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:25:34.201Z",
+  "updated": "2026-12-03T13:25:48.361Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1094,6 +1094,9 @@
       ],
       "v_submarino:energia|cons@agujeros": [
         "aguaentra"
+      ],
+      "v_submarino:energia|jug@aguaentra": [
+        "reparar"
       ]
     },
     "zones": {
@@ -1321,7 +1324,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:25:31.222Z",
+    "ts": "2026-12-03T13:25:45.406Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
