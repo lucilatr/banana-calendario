@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:20:25.926Z",
+  "updated": "2026-12-03T13:20:58.192Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1301,7 +1301,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:20:22.868Z",
+    "ts": "2026-12-03T13:20:55.149Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1407,7 +1407,8 @@
       "jeringas": "juego",
       "jetpack": "juego",
       "hsnorkel": "juego",
-      "cooperativo": "juego"
+      "cooperativo": "juego",
+      "cmx7l1aoj": "juego"
     },
     "vehicles": [
       "basico",
