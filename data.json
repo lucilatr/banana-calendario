@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T20:30:30.296Z",
+  "updated": "2026-12-03T21:23:36.037Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -768,11 +768,13 @@
         "aburren"
       ],
       "v_lujo:pista|idea": [
-        "parlante"
+        "parlante",
+        "lx3jering"
       ],
       "v_lujo:jacuzzi|pide": [
         "juguetes",
-        "tragos"
+        "tragos",
+        "cmx6n2knf"
       ],
       "v_lujo:jacuzzi|hace": [],
       "v_lujo:jacuzzi|jug": [],
@@ -794,7 +796,8 @@
         "explotan"
       ],
       "base|jug": [
-        "pilotar"
+        "pilotar",
+        "lx3gestos"
       ],
       "base|ev": [
         "bebellora"
@@ -869,7 +872,8 @@
         "preparar"
       ],
       "v_lujo:pista|hace@tragos": [
-        "cmx7y8mfl"
+        "cmx7y8mfl",
+        "pelean"
       ],
       "v_filas32:all|pide": [
         "hueco"
@@ -888,24 +892,19 @@
         "cmx7xsq3n",
         "cmx7xwl7w",
         "cmx7y291s",
-        "cmx7y5bym"
+        "cmx7y5bym",
+        "lx3fuga",
+        "lx3helice"
       ],
       "v_lujo:jacuzzi|idea": [],
       "v_lujo:jacuzzi|jat@juguetes": [
         "servir"
       ],
       "v_lujo:jacuzzi|hace@juguetes": [
-        "cmx7y8mfl"
+        "hueco"
       ],
       "v_lujo:jacuzzi|ev": [
-        "cmx6n2knf",
-        "cmx7y0q06"
-      ],
-      "v_lujo:jacuzzi|jug@cmx6n2knf": [
-        "cmx7yb0fc"
-      ],
-      "v_lujo:jacuzzi|cons@cmx6n2knf": [
-        "cocinan"
+        "cmx7xsq3n"
       ],
       "llanura|pide": [
         "hueco"
@@ -1131,10 +1130,11 @@
         "cmx7y0dyk"
       ],
       "v_lujo:abajo|jat@cmx7xriw5": [
-        "servir"
+        "lx3antifaz"
       ],
       "v_lujo:abajo|jug@cmx7y291s": [
-        "cmx7y440s"
+        "cmx7y440s",
+        "lx3desp"
       ],
       "v_lujo:pista|jug@aburren": [
         "dj",
@@ -1142,7 +1142,8 @@
       ],
       "v_lujo:pista|cons@aburren": [
         "explotan",
-        "pelean"
+        "pelean",
+        "lx3lloran"
       ],
       "v_lujo:jacuzzi|hace@tragos": [
         "cmx7y8mfl"
@@ -1153,6 +1154,33 @@
       "oceano|idea": [
         "cmx7yw6xu",
         "cmx7ywsrw"
+      ],
+      "v_lujo:jacuzzi|jat@cmx6n2knf": [
+        "cmx7yb0fc"
+      ],
+      "v_lujo:jacuzzi|hace@cmx6n2knf": [
+        "cocinan"
+      ],
+      "v_lujo:jacuzzi|jug@cmx7xsq3n": [
+        "cmx7y0dyk"
+      ],
+      "v_lujo:abajo|hace@cmx7xriw5": [
+        "pelean"
+      ],
+      "v_lujo:abajo|jat@sushi": [
+        "servir"
+      ],
+      "v_lujo:abajo|hace@sushi": [
+        "hueco"
+      ],
+      "v_lujo:abajo|hace@cmx7xpgxp": [
+        "hueco"
+      ],
+      "v_lujo:abajo|jug@lx3fuga": [
+        "lx3cinta"
+      ],
+      "v_lujo:abajo|jug@lx3helice": [
+        "lx3maderas"
       ]
     },
     "zones": {
@@ -1290,9 +1318,9 @@
       [
         "cmx6n2knf",
         "🌡️",
-        "Termostato jacuzzi",
-        "Termostato jacuzzi",
-        "ev"
+        "Piden cambiar la temperatura",
+        "Piden cambiar la temperatura",
+        "pide"
       ],
       [
         "cmx6ntzb0",
@@ -1359,129 +1387,185 @@
       ],
       [
         "cmx7xpgxp",
-        "💡",
+        "🥂",
         "Copa bebida",
         "Copa bebida",
         "pide"
       ],
       [
         "cmx7xqbtj",
-        "💡",
+        "🍾",
         "Botella o dispenser",
         "Botella o dispenser",
         "jug"
       ],
       [
         "cmx7xriw5",
-        "💡",
+        "😴",
         "Antifaz dormir",
         "Antifaz dormir",
         "pide"
       ],
       [
         "cmx7xsq3n",
-        "💡",
+        "💨",
         "Pedo",
         "Pedo",
         "ev"
       ],
       [
         "cmx7xtf1b",
-        "💡",
+        "🎈",
         "se inflan y explotan",
         "se inflan y explotan",
         "pas"
       ],
       [
         "cmx7xu9yf",
-        "💡",
+        "🌬️",
         "ventilar con algo",
         "ventilar con algo",
         "jug"
       ],
       [
         "cmx7xwl7w",
-        "💡",
+        "🥚",
         "Dar a luz",
         "Dar a luz",
         "ev"
       ],
       [
         "cmx7y0dyk",
-        "💡",
+        "🚪",
         "llevarlo a un sector flatulento",
         "llevarlo a un sector flatulento",
         "jug"
       ],
       [
-        "cmx7y0q06",
-        "💡",
-        "Pedo",
-        "Pedo",
-        "ev"
-      ],
-      [
         "cmx7y291s",
-        "💡",
+        "😪",
         "Ronquidos",
         "Ronquidos",
         "ev"
       ],
       [
         "cmx7y440s",
-        "💡",
+        "📦",
         "Llevar a sector deposito",
         "Llevar a sector deposito",
         "jug"
       ],
       [
         "cmx7y5bym",
-        "💡",
+        "🧳",
         "Equipaje que se incendia",
         "Equipaje que se incendia",
         "ev"
       ],
       [
         "cmx7y8mfl",
-        "💡",
+        "😤",
         "Enojo e indignación",
         "Enojo e indignación",
-        "jug"
+        "pas"
       ],
       [
         "cmx7yb0fc",
-        "💡",
+        "🎚️",
         "Lo suben o bajan",
         "Lo suben o bajan",
         "jug"
       ],
       [
         "cmx7yrg3f",
-        "💡",
+        "😷",
         "Activar caida",
         "Activar caida",
         "jug"
       ],
       [
         "cmx7yw6xu",
-        "💡",
+        "🌊",
         "Tsunami",
         "Tsunami",
         "ev"
       ],
       [
         "cmx7ywsrw",
-        "💡",
+        "🔺",
         "Triángulo de las bermudas",
         "Triángulo de las bermudas",
         "idea"
       ],
       [
         "cmx7yxmtw",
-        "💡",
-        "AIRE ACONDICIONADO",
-        "AIRE ACONDICIONADO",
-        "pide"
+        "❄️",
+        "Aire acondicionado",
+        "Aire acondicionado",
+        "jug"
+      ],
+      [
+        "lx3lloran",
+        "😢",
+        "Lloran y se deprimen",
+        "Lloran y se deprimen",
+        "pas"
+      ],
+      [
+        "lx3jering",
+        "💉",
+        "Cargar jeringas con líquidos de colores",
+        "Cargar jeringas con líquidos de colores",
+        "jug"
+      ],
+      [
+        "lx3antifaz",
+        "😴",
+        "Llevarle el antifaz: se duerme y deja de pedir",
+        "Llevarle el antifaz: se duerme y deja de pedir",
+        "jug"
+      ],
+      [
+        "lx3desp",
+        "👋",
+        "Despertarlo con un gesto amistoso (vuelve a pedir)",
+        "Despertarlo con un gesto amistoso (vuelve a pedir)",
+        "jug"
+      ],
+      [
+        "lx3fuga",
+        "⛽",
+        "Fuga de combustible (alas)",
+        "Fuga de combustible (alas)",
+        "ev"
+      ],
+      [
+        "lx3cinta",
+        "🩹",
+        "Taparla con cinta",
+        "Taparla con cinta",
+        "jug"
+      ],
+      [
+        "lx3helice",
+        "🌀",
+        "Hélices rotas (alas)",
+        "Hélices rotas (alas)",
+        "ev"
+      ],
+      [
+        "lx3maderas",
+        "🔨",
+        "Martillo y maderitas",
+        "Martillo y maderitas",
+        "jug"
+      ],
+      [
+        "lx3gestos",
+        "🤝",
+        "Gestos amistosos con pasajeros (palmadita, manos en los hombros)",
+        "Gestos amistosos con pasajeros (palmadita, manos en los hombros)",
+        "jug"
       ]
     ],
     "labels": {
@@ -1513,7 +1597,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:49:26.613Z",
+    "ts": "2026-12-03T21:23:33.082Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1552,7 +1636,8 @@
       "basefill": 1,
       "basbusfill": 1,
       "jumbofill": 1,
-      "items1": 1
+      "items1": 1,
+      "lujo3": 1
     },
     "status": {
       "cajarota": "val",
@@ -1629,7 +1714,6 @@
       "cmx7xu9yf": "val",
       "cmx7xwl7w": "val",
       "cmx7y0dyk": "buena",
-      "cmx7y0q06": "buena",
       "cmx7y291s": "buena",
       "cmx7y440s": "buena",
       "cmx7y5bym": "val",
@@ -1741,7 +1825,6 @@
       "v_submarino:energia|jug@cmx6d1n7n#pescar": "val",
       "v_submarino:timon|ev#pescar": "val",
       "desierto|jug@arena#limpiar": "val",
-      "v_lujo:jacuzzi|cons@cmx6n2knf#cocinan": "val",
       "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "val",
       "v_lujo:abajo|pide#cmx7xriw5": "val",
       "v_lujo:abajo|ev#cmx7xsq3n": "buena",
@@ -1749,18 +1832,38 @@
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7xu9yf": "val",
       "v_lujo:abajo|ev#cmx7xwl7w": "val",
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "buena",
-      "v_lujo:jacuzzi|ev#cmx7y0q06": "buena",
       "v_lujo:abajo|ev#cmx7y291s": "buena",
       "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena",
       "v_lujo:abajo|ev#cmx7y5bym": "val",
       "v_lujo:pista|hace@tragos#cmx7y8mfl": "val",
-      "v_lujo:jacuzzi|jug@cmx6n2knf#cmx7yb0fc": "val",
       "v_lujo:pista|cons@aburren#pelean": "val",
       "v_lujo:pista|cons@aburren#explotan": "val",
       "volcan|jat@mascara#cmx7yrg3f": "buena",
       "oceano|idea#cmx7yw6xu": "val",
       "oceano|idea#cmx7ywsrw": "val",
-      "volcan|idea#cmx7yxmtw": "val"
+      "volcan|idea#cmx7yxmtw": "val",
+      "v_lujo:jacuzzi|ev#cmx7xsq3n": "buena",
+      "v_lujo:jacuzzi|jat@cmx6n2knf#cmx7yb0fc": "val",
+      "v_lujo:jacuzzi|hace@cmx6n2knf#cocinan": "buena",
+      "v_lujo:jacuzzi|jug@cmx7xsq3n#cmx7y0dyk": "val",
+      "v_lujo:pista|jat@tragos#preparar": "juego",
+      "v_lujo:pista|hace@tragos#pelean": "juego",
+      "v_lujo:pista|idea#parlante": "no",
+      "v_lujo:pista|jug@aburren#dj": "buena",
+      "v_lujo:pista|cons@aburren#lx3lloran": "val",
+      "v_lujo:pista|idea#lx3jering": "val",
+      "v_lujo:abajo|jat@cmx7xriw5#lx3antifaz": "val",
+      "v_lujo:abajo|hace@cmx7xriw5#pelean": "val",
+      "v_lujo:abajo|pide#sushi": "val",
+      "v_lujo:abajo|pide#cmx7xpgxp": "val",
+      "v_lujo:abajo|jat@sushi#servir": "juego",
+      "v_lujo:abajo|jug@cmx7y291s#lx3desp": "val",
+      "v_lujo:abajo|ev#lx3fuga": "val",
+      "v_lujo:abajo|jug@lx3fuga#lx3cinta": "val",
+      "v_lujo:abajo|ev#lx3helice": "val",
+      "v_lujo:abajo|jug@lx3helice#lx3maderas": "val",
+      "base|jug#lx3gestos": "val",
+      "v_lujo:pista|pide#tragos": "juego"
     },
     "items": {
       "arma": {
