@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:37:55.466Z",
+  "updated": "2026-12-03T19:39:32.693Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -766,7 +766,8 @@
       "v_lujo:pista|jug": [],
       "v_lujo:pista|ev": [
         "parlante",
-        "aburren"
+        "aburren",
+        "tragos"
       ],
       "v_lujo:pista|idea": [],
       "v_lujo:jacuzzi|pide": [
@@ -1490,7 +1491,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:37:52.424Z",
+    "ts": "2026-12-03T19:39:29.568Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
