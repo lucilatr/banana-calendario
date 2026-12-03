@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:18:50.592Z",
+  "updated": "2026-12-03T13:18:55.612Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -689,9 +689,7 @@
       ],
       "v_carguero:all|idea": [],
       "v_carguero:all|hace": [],
-      "v_carguero:all|pide": [
-        "hueco"
-      ],
+      "v_carguero:all|pide": [],
       "v_submarino:all|jug": [],
       "v_submarino:all|ev": [
         "agujeros",
@@ -1298,7 +1296,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:18:47.386Z",
+    "ts": "2026-12-03T13:18:52.487Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
