@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:06:48.310Z",
+  "updated": "2026-12-03T13:07:02.693Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1212,7 +1212,7 @@
         "es": "Animar en la pista"
       }
     },
-    "ts": "2026-12-03T13:06:45.294Z",
+    "ts": "2026-12-03T13:06:59.760Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1293,7 +1293,13 @@
       "reparar": "juego",
       "servir": "juego",
       "tirarbebes": "juego",
-      "pajaros": "juego"
+      "pajaros": "juego",
+      "agujeros": "juego",
+      "hielo": "juego",
+      "avionetas": "juego",
+      "bebefuego": "juego",
+      "bebellora": "juego",
+      "bebemaneja": "juego"
     },
     "vehicles": [
       "basico",
