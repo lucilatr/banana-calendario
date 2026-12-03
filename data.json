@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:39:48.431Z",
+  "updated": "2026-12-03T19:40:09.397Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -773,7 +773,8 @@
       "v_lujo:jacuzzi|pide": [
         "juguetes",
         "finger",
-        "whisky"
+        "whisky",
+        "tragos"
       ],
       "v_lujo:jacuzzi|hace": [],
       "v_lujo:jacuzzi|jug": [],
@@ -1485,7 +1486,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:39:45.413Z",
+    "ts": "2026-12-03T19:40:06.352Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
