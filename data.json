@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:15:49.099Z",
+  "updated": "2026-12-03T19:16:44.985Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -781,7 +781,8 @@
       "v_lujo:jacuzzi|jug": [],
       "v_lujo:abajo|pide": [
         "sushi",
-        "cmx7xpgxp"
+        "cmx7xpgxp",
+        "cmx7xriw5"
       ],
       "v_lujo:abajo|jug": [],
       "v_lujo:abajo|hace": [],
@@ -1350,6 +1351,13 @@
         "Botella o dispenser",
         "Botella o dispenser",
         "jug"
+      ],
+      [
+        "cmx7xriw5",
+        "💡",
+        "Antifaz dormir",
+        "Antifaz dormir",
+        "pide"
       ]
     ],
     "labels": {
@@ -1381,7 +1389,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:15:46.135Z",
+    "ts": "2026-12-03T19:16:41.958Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1490,7 +1498,8 @@
       "hsnorkel": "juego",
       "cooperativo": "juego",
       "cmx7l1aoj": "juego",
-      "cmx7xqbtj": "val"
+      "cmx7xqbtj": "val",
+      "cmx7xriw5": "val"
     },
     "vehicles": [
       "basico",
@@ -1595,7 +1604,8 @@
       "desierto|jug@arena#limpiar": "val",
       "v_lujo:jacuzzi|cons@cmx6n2knf#cocinan": "val",
       "v_lujo:pista|idea#pelean": "val",
-      "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "val"
+      "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "val",
+      "v_lujo:abajo|pide#cmx7xriw5": "val"
     },
     "items": {
       "arma": {
