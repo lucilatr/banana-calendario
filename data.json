@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:28:46.130Z",
+  "updated": "2026-12-03T13:32:58.350Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -783,7 +783,9 @@
       "v_lujo|mis": [
         "hueco"
       ],
-      "v_nave|mis": [],
+      "v_nave|mis": [
+        "hueco"
+      ],
       "f3:all|jat": [
         "servir",
         "calmarbebe"
@@ -1338,7 +1340,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:28:40.023Z",
+    "ts": "2026-12-03T13:32:55.276Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
