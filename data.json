@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:00:35.681Z",
+  "updated": "2026-12-03T13:00:40.062Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -458,7 +458,6 @@
         "hielo"
       ],
       "volcan|pide": [
-        "abanico",
         "mascara"
       ],
       "volcan|hace": [
@@ -1204,7 +1203,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:00:32.651Z",
+    "ts": "2026-12-03T13:00:37.067Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
