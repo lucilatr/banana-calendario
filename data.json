@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:17:40.983Z",
+  "updated": "2026-12-03T19:18:13.439Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1136,6 +1136,9 @@
       "v_lujo:abajo|jat": [],
       "v_lujo:abajo|jat@cmx7xpgxp": [
         "cmx7xqbtj"
+      ],
+      "v_lujo:abajo|cons@cmx7xsq3n": [
+        "cmx7xtf1b"
       ]
     },
     "zones": {
@@ -1367,6 +1370,13 @@
         "Pedo",
         "Pedo",
         "ev"
+      ],
+      [
+        "cmx7xtf1b",
+        "💡",
+        "se inflan y explotan",
+        "se inflan y explotan",
+        "pas"
       ]
     ],
     "labels": {
@@ -1398,7 +1408,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:17:37.955Z",
+    "ts": "2026-12-03T19:18:10.272Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1509,7 +1519,8 @@
       "cmx7l1aoj": "juego",
       "cmx7xqbtj": "val",
       "cmx7xriw5": "val",
-      "cmx7xsq3n": "val"
+      "cmx7xsq3n": "val",
+      "cmx7xtf1b": "val"
     },
     "vehicles": [
       "basico",
@@ -1616,7 +1627,8 @@
       "v_lujo:pista|idea#pelean": "val",
       "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "val",
       "v_lujo:abajo|pide#cmx7xriw5": "val",
-      "v_lujo:abajo|ev#cmx7xsq3n": "val"
+      "v_lujo:abajo|ev#cmx7xsq3n": "val",
+      "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val"
     },
     "items": {
       "arma": {
