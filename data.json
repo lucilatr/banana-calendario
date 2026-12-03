@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:34:19.586Z",
+  "updated": "2026-12-03T19:34:24.634Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -768,9 +768,7 @@
         "parlante",
         "dj"
       ],
-      "v_lujo:pista|idea": [
-        "pelean"
-      ],
+      "v_lujo:pista|idea": [],
       "v_lujo:jacuzzi|pide": [
         "juguetes",
         "finger",
@@ -1155,6 +1153,9 @@
       ],
       "v_lujo:pista|jug@dj": [
         "animar"
+      ],
+      "v_lujo:pista|cons@dj": [
+        "pelean"
       ]
     },
     "zones": {
@@ -1487,7 +1488,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:34:16.225Z",
+    "ts": "2026-12-03T19:34:21.489Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1712,7 +1713,6 @@
       "v_submarino:timon|ev#pescar": "val",
       "desierto|jug@arena#limpiar": "val",
       "v_lujo:jacuzzi|cons@cmx6n2knf#cocinan": "val",
-      "v_lujo:pista|idea#pelean": "val",
       "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "val",
       "v_lujo:abajo|pide#cmx7xriw5": "val",
       "v_lujo:abajo|ev#cmx7xsq3n": "buena",
@@ -1725,7 +1725,8 @@
       "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena",
       "v_lujo:abajo|ev#cmx7y5bym": "val",
       "v_lujo:pista|hace@tragos#cmx7y8mfl": "val",
-      "v_lujo:jacuzzi|jug@cmx6n2knf#cmx7yb0fc": "val"
+      "v_lujo:jacuzzi|jug@cmx6n2knf#cmx7yb0fc": "val",
+      "v_lujo:pista|cons@dj#pelean": "val"
     },
     "items": {
       "arma": {
