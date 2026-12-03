@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:41:23.180Z",
+  "updated": "2026-12-03T19:41:31.407Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1141,6 +1141,9 @@
       "v_lujo:pista|cons@aburren": [
         "explotan",
         "pelean"
+      ],
+      "v_lujo:jacuzzi|hace@tragos": [
+        "cmx7y8mfl"
       ]
     },
     "zones": {
@@ -1473,7 +1476,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:41:20.204Z",
+    "ts": "2026-12-03T19:41:28.032Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
