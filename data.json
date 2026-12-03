@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T21:25:25.182Z",
+  "updated": "2026-12-03T21:25:32.010Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1175,7 +1175,8 @@
         "explotan"
       ],
       "v_lujo:abajo|hace@cmx7xpgxp": [
-        "canibal"
+        "canibal",
+        "explotan"
       ],
       "v_lujo:abajo|jug@lx3fuga": [
         "lx3cinta"
@@ -1598,7 +1599,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:25:22.052Z",
+    "ts": "2026-12-03T21:25:31.768Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1866,7 +1867,8 @@
       "base|jug#lx3gestos": "val",
       "v_lujo:pista|pide#tragos": "juego",
       "v_lujo:abajo|hace@sushi#canibal": "juego",
-      "v_lujo:abajo|hace@sushi#explotan": "juego"
+      "v_lujo:abajo|hace@sushi#explotan": "juego",
+      "v_lujo:abajo|hace@cmx7xpgxp#canibal": "juego"
     },
     "items": {
       "arma": {
