@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:24:48.596Z",
+  "updated": "2026-12-03T13:24:53.387Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -706,8 +706,7 @@
       "v_submarino:all|hace": [],
       "v_submarino:energia|jug": [
         "cmx6d1n7n",
-        "baldes",
-        "agujeros"
+        "baldes"
       ],
       "v_jumbo:first|pide": [
         "hueco"
@@ -1085,6 +1084,9 @@
       ],
       "v_submarino:timon|idea": [
         "pescar"
+      ],
+      "v_submarino:energia|ev": [
+        "agujeros"
       ]
     },
     "zones": {
@@ -1312,7 +1314,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:24:38.641Z",
+    "ts": "2026-12-03T13:24:50.424Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
