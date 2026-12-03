@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:25:55.847Z",
+  "updated": "2026-12-03T13:26:06.191Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1327,7 +1327,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:25:52.889Z",
+    "ts": "2026-12-03T13:26:00.755Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1531,7 +1531,8 @@
       "v_jumbo:economy|jug@bebellora#calmarbebe": "juego",
       "v_carguero:all|idea#cargar": "val",
       "v_carguero|mis#cmx7l2scv": "val",
-      "v_submarino:timon|idea#pescar": "juego"
+      "v_submarino:timon|idea#pescar": "juego",
+      "v_submarino:energia|cons@aguaentra#cmx6nuusr": "val"
     }
   }
 }
