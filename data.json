@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:02:34.787Z",
+  "updated": "2026-12-03T13:02:40.028Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -461,9 +461,7 @@
         "mascara"
       ],
       "volcan|hace": [],
-      "volcan|jug": [
-        "limpiar"
-      ],
+      "volcan|jug": [],
       "volcan|ev": [
         "motores"
       ],
@@ -1211,7 +1209,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:02:31.815Z",
+    "ts": "2026-12-03T13:02:36.965Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
