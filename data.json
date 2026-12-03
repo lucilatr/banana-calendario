@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:44:41.041Z",
+  "updated": "2026-12-03T19:48:23.971Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1148,6 +1148,9 @@
       ],
       "v_lujo:jacuzzi|jat@tragos": [
         "preparar"
+      ],
+      "oceano|idea": [
+        "cmx7yw6xu"
       ]
     },
     "zones": {
@@ -1456,6 +1459,13 @@
         "Activar caida",
         "Activar caida",
         "jug"
+      ],
+      [
+        "cmx7yw6xu",
+        "💡",
+        "Tsunami",
+        "Tsunami",
+        "ev"
       ]
     ],
     "labels": {
@@ -1487,7 +1497,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:44:37.947Z",
+    "ts": "2026-12-03T19:48:19.369Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1609,7 +1619,8 @@
       "cmx7y5bym": "val",
       "cmx7y8mfl": "val",
       "cmx7yb0fc": "val",
-      "cmx7yrg3f": "buena"
+      "cmx7yrg3f": "buena",
+      "cmx7yw6xu": "val"
     },
     "vehicles": [
       "basico",
@@ -1728,7 +1739,8 @@
       "v_lujo:jacuzzi|jug@cmx6n2knf#cmx7yb0fc": "val",
       "v_lujo:pista|cons@aburren#pelean": "val",
       "v_lujo:pista|cons@aburren#explotan": "val",
-      "volcan|jat@mascara#cmx7yrg3f": "buena"
+      "volcan|jat@mascara#cmx7yrg3f": "buena",
+      "oceano|idea#cmx7yw6xu": "val"
     },
     "items": {
       "arma": {
