@@ -2308,6 +2308,8 @@ const GS_ROUTES_ON=false;
 const GS_FLIGHTS_DEFAULT=['f1','f2','f3','f4','f5','f6','f7','f8'];
 // zonas de riesgo del mapa vivo: aparecen o no en un vuelo; cada una trae sus eventos y lo que provocan
 const GS_RISK=['zguerra','zradio','zrestr','ztormenta','zminada'];
+// zonas de riesgo de cada vehículo (Lu, 3 dic): los aviones cruzan guerra, radiactiva, restringida y tormenta; el submarino, la minada; la nave, ninguna
+const gsRiskFor=v=>v==='v_submarino'?['zminada']:v==='v_nave'?[]:['zguerra','zradio','zrestr','ztormenta'];
 const GS_BIOMES=[['llanura','Llanura','Plains'],['oceano','Océano','Ocean'],['selva','Selva','Jungle'],['desierto','Desierto','Desert'],['nieve','Nieve','Snow'],['volcan','Volcán','Volcano'],['montanas','Montañas','Mountains']];
 // zonas de cada vuelo: [id, emoji, es, en]. «all» = todo el avión
 const GS_Z={asientos:['💺','Asientos','Seats'],cabina:['🧑‍✈️','Cabina','Cockpit'],bodega:['🧳','Bodega','Hold'],rampa:['🚪','Rampa','Ramp'],timon:['🎡','Timón y garra','Helm and claw'],energia:['⚡','Subsuelo','Lower deck'],first:['🥂','First','First'],business:['💼','Business','Business'],economy:['🪑','Economy','Economy'],filas32:['🪑','Asientos 3 y 2','Seats 3 and 2'],pista:['🪩','Pista de baile y barra','Dance floor and bar'],jacuzzi:['🛁','Jacuzzi y spa','Jacuzzi and spa'],abajo:['💺','Asientos (abajo)','Seats (downstairs)'],nave:['🚀','Nave','Ship'],antigrav:['🪐','Antigravedad','Anti-gravity']};
@@ -2540,14 +2542,15 @@ function renderScript(){
   const VEH=gsVehicles(), ROUTES=gsFlights();
   if(gsFocus&&!VEH.some(f=>f.k===gsFocus)) gsFocus=null; if(gsFocus) gsOpen.add(gsFocus);
   // pendientes de todo lo que esté a la vista: el vehículo elegido, las zonas de riesgo y los biomas
-  const PEND=isR||V!=='tabla'?[]:[...(SF&&gsFocus?gsPend(gsFocus):[]),...(SR?gsPend(GS_RISK):[]),...(SB?gsPend(GS_BIOMES.map(x=>x[0])):[])];
+  const RISK=SF&&gsFocus?gsRiskFor(gsFocus):GS_RISK;
+  const PEND=isR||V!=='tabla'?[]:[...(SF&&gsFocus?gsPend(gsFocus):[]),...(SR&&RISK.length?gsPend(RISK):[]),...(SB?gsPend(GS_BIOMES.map(x=>x[0])):[])];
   const pbadge=z=>{ const zp=PEND.filter(x=>x.z===z), h=zp.filter(x=>x.h).length, v=zp.filter(x=>x.v).length;
     return h||v?`<button class="zpend" data-act="pendz" data-z="${z}" title="${es?'Ver pendientes':'See to-do'}">${h?`<span class="ph">⬜ ${h}</span>`:''}${v?`<span class="pv">💡 ${v}</span>`:''}</button>`:''; };
   // cada sección (vehículo, zonas de riesgo, biomas) es su propia tabla; se apilan una debajo de la otra
   const mkTable=(SF,SR,SB)=>{
   const FL=isR?ROUTES:V!=='tabla'||!SF||!gsFocus?[]:VEH.filter(f=>f.k===gsFocus), num=f=>ROUTES.findIndex(x=>x.k===f.k)+1;
   const cols=[]; FL.forEach((f,i)=>{ if(!isR&&gsOpen.has(f.k)) zs(f.k).forEach((z,j)=>cols.push({t:'z',f:f.k,z,div:i===0&&j===0,first:j===0})); else cols.push({t:'f',f:f.k,div:i===0}); });
-  if(V==='tabla'&&SR) GS_RISK.forEach((x,i)=>cols.push({t:'r',r:x,div:i===0}));
+  if(V==='tabla'&&SR) RISK.forEach((x,i)=>cols.push({t:'r',r:x,div:i===0}));
   if(V==='tabla'&&SB) GS_BIOMES.forEach((x,i)=>cols.push({t:'b',b:x[0],div:i===0}));
   // fila de títulos de espacios solo si el vehículo tiene espacios distintos (si es todo el vehículo, no hace falta)
   const anyOpen=!isR&&FL.some(f=>gsOpen.has(f.k)&&(S.zones[f.k]||[]).length);
@@ -2563,7 +2566,7 @@ function renderScript(){
     return `<th colspan="${n}" class="fhd vhd${i===0?' div':''}${open?' open':''}" data-veh="${f.k}"${gsFocus?'':` title="${es?'Tocá para ver solo este vehículo':'Tap to see only this vehicle'}"`}><div class="fh">${(()=>{ // vehículo sin espacios: la imagen del interior va en el encabezado
       return !(S.zones[f.k]||[]).length?gsZImgHtml(f.k.slice(2)+':all','vhimg'):''; })()}<span class="fic">${svg(p[0])}</span><span class="vn">${es?p[1]:p[2]}</span>${zi?`<span class="zt">${open?'▾':'▸'} ${zi}</span>`:''}${open&&ed?`<select class="zadd zpick" data-f="${f.k}"><option value="">＋ ${es?'espacio':'space'}</option>${(S.noAll||{})[f.k]?`<option value="__all">✈️ ${es?'Todo el vehículo':'Whole vehicle'}</option>`:''}${zoneOpts(f.k)}<option value="__new">${es?'Otro…':'Other…'}</option></select>`:''}</div></th>`; };
   const fh=FL.map((f,i)=>isR?routeTh(f,i):vehTh(f,i)).join('');
-  const rh=V!=='tabla'||!SR?'':GS_RISK.map((x,i)=>{ const t=gsTok(x); return `<th class="bh rh${i===0?' div':''}" data-risk="${x}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic re">${t[1]}</span><span>${gsLabel(x,t)}</span>${pbadge(x)}</div></th>`; }).join('');
+  const rh=V!=='tabla'||!SR?'':RISK.map((x,i)=>{ const t=gsTok(x); return `<th class="bh rh${i===0?' div':''}" data-risk="${x}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic re">${t[1]}</span><span>${gsLabel(x,t)}</span>${pbadge(x)}</div></th>`; }).join('');
   const bh=V!=='tabla'||!SB?'':GS_BIOMES.map((x,i)=>`<th class="bh${i===0?' div':''}"${anyOpen?' rowspan="2"':''}><div class="fh"><span class="fic">${svg(x[0])}</span><span>${es?x[1]:x[2]}</span>${pbadge(x[0])}</div></th>`).join('');
   const zh=anyOpen?`<tr class="zrow">${FL.map((f,i)=>gsOpen.has(f.k)?zs(f.k).map((z,j)=>{ const d=z==='all'?['✈️',es?'Todo el vehículo':'Whole vehicle',es?'Todo el vehículo':'Whole vehicle']:gsZone(z);
       const zi=gsZI(f.k.slice(2)+':'+z), zp=PEND.filter(x=>x.z===z), zh_=zp.filter(x=>x.h).length, zv_=zp.filter(x=>x.v).length;
@@ -2669,7 +2672,7 @@ function renderScript(){
   // cadenas o lista, para zonas de riesgo y biomas (se recuerda en este navegador)
   const lvsw=k=>`<div class="lvsw" role="group" aria-label="${es?'Vista':'View'}"><span>${es?'Vista':'View'}</span><button class="${gsList[k]?'':'on'}" data-act="listview" data-k="${k}" data-v="0">🔗 ${es?'Cadenas':'Chains'}</button><button class="${gsList[k]?'on':''}" data-act="listview" data-k="${k}" data-v="1">☰ ${es?'Lista':'List'}</button></div>`;
   if(T){ const many=[SF,SR,SB,SO].filter(Boolean).length>1, sec=t=>many?`<h2 class="gssec">${t}</h2>`:'';
-    main=[SF?sec(`✈️ ${es?'Vehículos':'Vehicles'}`)+(gsFocus?vback+base+tblV:vgrid):'',SR?sec(`⚠️ ${es?'Zonas de riesgo':'Risk zones'}`)+lvsw('r')+tblR:'',SB?sec(`🗺️ ${es?'Biomas':'Biomes'}`)+lvsw('b')+tblB:'',SO?sec(`🧰 ${es?'Objetos a bordo':'Onboard items'}`)+objs():''].filter(Boolean).join('<div class="gssep"></div>'); }
+    main=[SF?sec(`✈️ ${es?'Vehículos':'Vehicles'}`)+(gsFocus?vback+base+tblV:vgrid):'',SR?sec(`⚠️ ${es?'Zonas de riesgo':'Risk zones'}${SF&&gsFocus?` · ${es?gsPlane(gsFocus)[1]:gsPlane(gsFocus)[2]}`:''}`)+(RISK.length?lvsw('r')+tblR:`<p class="fsub rhint">${es?gsPlane(gsFocus)[1]+' no cruza zonas de riesgo.':gsPlane(gsFocus)[2]+' doesn’t fly through risk zones.'}</p>`):'',SB?sec(`🗺️ ${es?'Biomas':'Biomes'}`)+lvsw('b')+tblB:'',SO?sec(`🧰 ${es?'Objetos a bordo':'Onboard items'}`)+objs():''].filter(Boolean).join('<div class="gssep"></div>'); }
   else if(isR) main=`<p class="fsub rhint">${es?'El orden es secundario. Se puede ordenar por dificultad: lo más fácil a la izquierda y lo más difícil a la derecha. Tocá una ruta para ver su vehículo.':'Order comes second. It can follow difficulty: easiest on the left, hardest on the right. Tap a route to see its vehicle.'}</p>${table}`;
   else main=objs();
   b.classList.toggle('edit',ed);
