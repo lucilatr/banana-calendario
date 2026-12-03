@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:22:01.868Z",
+  "updated": "2026-12-03T13:23:57.516Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -699,9 +699,7 @@
         "aguaentra",
         "hueco"
       ],
-      "v_submarino:timon|jug": [
-        "pescar"
-      ],
+      "v_submarino:timon|jug": [],
       "v_submarino:all|pide": [
         "hueco"
       ],
@@ -1083,6 +1081,9 @@
       ],
       "v_jumbo:economy|jug@bebellora": [
         "calmarbebe"
+      ],
+      "v_submarino:timon|idea": [
+        "pescar"
       ]
     },
     "zones": {
@@ -1310,7 +1311,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:21:56.080Z",
+    "ts": "2026-12-03T13:23:54.559Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
