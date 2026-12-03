@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T14:29:10.981Z",
+  "updated": "2026-12-03T14:29:19.622Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -339,10 +339,12 @@
       "who": "VALEN"
     },
     "t1c5sjnw": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "done": true
     },
     "t69a32": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "done": true
     },
     "t9ihp7j": {
       "who": "VALEN",
