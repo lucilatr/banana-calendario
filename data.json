@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:43:33.315Z",
+  "updated": "2026-12-03T13:55:29.019Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1005,9 +1005,7 @@
       "volcan|hace@mascara": [
         "tosen"
       ],
-      "volcan|jat@mascara": [
-        "hueco"
-      ],
+      "volcan|jat@mascara": [],
       "volcan|idea": [
         "desmayan",
         "erupcion",
@@ -1340,7 +1338,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:43:30.183Z",
+    "ts": "2026-12-03T13:55:26.088Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
