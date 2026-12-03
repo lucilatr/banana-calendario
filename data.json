@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:23:38.552Z",
+  "updated": "2026-12-03T19:23:54.475Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -914,7 +914,8 @@
         "hueco"
       ],
       "v_lujo:jacuzzi|ev": [
-        "cmx6n2knf"
+        "cmx6n2knf",
+        "cmx7y0q06"
       ],
       "v_lujo:jacuzzi|jug@cmx6n2knf": [
         "hueco"
@@ -1406,6 +1407,13 @@
         "llevarlo a un sector flatulento",
         "llevarlo a un sector flatulento",
         "jug"
+      ],
+      [
+        "cmx7y0q06",
+        "💡",
+        "Pedo",
+        "Pedo",
+        "ev"
       ]
     ],
     "labels": {
@@ -1437,7 +1445,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:23:35.470Z",
+    "ts": "2026-12-03T19:23:51.079Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1552,7 +1560,8 @@
       "cmx7xtf1b": "val",
       "cmx7xu9yf": "val",
       "cmx7xwl7w": "val",
-      "cmx7y0dyk": "val"
+      "cmx7y0dyk": "val",
+      "cmx7y0q06": "buena"
     },
     "vehicles": [
       "basico",
@@ -1663,7 +1672,8 @@
       "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val",
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7xu9yf": "val",
       "v_lujo:abajo|ev#cmx7xwl7w": "val",
-      "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "val"
+      "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "val",
+      "v_lujo:jacuzzi|ev#cmx7y0q06": "buena"
     },
     "items": {
       "arma": {
