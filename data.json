@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:14:04.860Z",
+  "updated": "2026-12-03T19:15:09.150Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1332,6 +1332,13 @@
         "no arranca",
         "no arranca",
         "ev"
+      ],
+      [
+        "cmx7xpgxp",
+        "💡",
+        "Copa bebida",
+        "Copa bebida",
+        "pide"
       ]
     ],
     "labels": {
@@ -1363,7 +1370,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:14:01.880Z",
+    "ts": "2026-12-03T19:15:06.109Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
