@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:08:32.879Z",
+  "updated": "2026-12-03T13:08:47.028Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1212,7 +1212,7 @@
         "es": "Animar en la pista"
       }
     },
-    "ts": "2026-12-03T13:08:26.692Z",
+    "ts": "2026-12-03T13:08:44.059Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1310,7 +1310,9 @@
       "rayos": "juego",
       "tormenta": "juego",
       "tornado": "juego",
-      "turbulencia": "juego"
+      "turbulencia": "juego",
+      "jeringas": "juego",
+      "jetpack": "juego"
     },
     "vehicles": [
       "basico",
