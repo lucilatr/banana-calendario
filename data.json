@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T21:25:36.702Z",
+  "updated": "2026-12-03T21:26:00.978Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1164,9 +1164,7 @@
       "v_lujo:jacuzzi|jug@cmx7xsq3n": [
         "cmx7y0dyk"
       ],
-      "v_lujo:abajo|hace@cmx7xriw5": [
-        "pelean"
-      ],
+      "v_lujo:abajo|hace@cmx7xriw5": [],
       "v_lujo:abajo|jat@sushi": [
         "servir"
       ],
@@ -1599,7 +1597,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:25:33.702Z",
+    "ts": "2026-12-03T21:25:57.903Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1855,7 +1853,6 @@
       "v_lujo:pista|cons@aburren#lx3lloran": "val",
       "v_lujo:pista|idea#lx3jering": "val",
       "v_lujo:abajo|jat@cmx7xriw5#lx3antifaz": "val",
-      "v_lujo:abajo|hace@cmx7xriw5#pelean": "val",
       "v_lujo:abajo|pide#sushi": "val",
       "v_lujo:abajo|pide#cmx7xpgxp": "val",
       "v_lujo:abajo|jat@sushi#servir": "juego",
