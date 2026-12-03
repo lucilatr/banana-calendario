@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:35:24.771Z",
+  "updated": "2026-12-03T19:36:46.725Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1156,6 +1156,9 @@
       "v_lujo:pista|jug@aburren": [
         "dj",
         "animar"
+      ],
+      "v_lujo:pista|cons@aburren": [
+        "explotan"
       ]
     },
     "zones": {
@@ -1488,7 +1491,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:35:21.590Z",
+    "ts": "2026-12-03T19:36:43.602Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
