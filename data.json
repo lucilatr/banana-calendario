@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:40:09.397Z",
+  "updated": "2026-12-03T19:40:31.929Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -773,10 +773,11 @@
       "v_lujo:jacuzzi|pide": [
         "juguetes",
         "finger",
-        "whisky",
         "tragos"
       ],
-      "v_lujo:jacuzzi|hace": [],
+      "v_lujo:jacuzzi|hace": [
+        "hueco"
+      ],
       "v_lujo:jacuzzi|jug": [],
       "v_lujo:abajo|pide": [
         "sushi",
@@ -843,7 +844,9 @@
         "calmarbebe"
       ],
       "v_lujo:pista|jat": [],
-      "v_lujo:jacuzzi|jat": [],
+      "v_lujo:jacuzzi|jat": [
+        "hueco"
+      ],
       "base|jat": [
         "servir",
         "calmarbebe"
@@ -891,12 +894,6 @@
         "cmx7xwl7w",
         "cmx7y291s",
         "cmx7y5bym"
-      ],
-      "v_lujo:jacuzzi|jat@whisky": [
-        "hueco"
-      ],
-      "v_lujo:jacuzzi|hace@whisky": [
-        "hueco"
       ],
       "v_lujo:jacuzzi|idea": [],
       "v_lujo:jacuzzi|jat@juguetes": [
@@ -1486,7 +1483,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:40:06.352Z",
+    "ts": "2026-12-03T19:40:28.885Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
