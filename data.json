@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:11:15.797Z",
+  "updated": "2026-12-03T13:13:17.470Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1016,6 +1016,41 @@
       ],
       "v_basico:all|jug@bebemaneja": [
         "cmx7kozsk"
+      ],
+      "v_basbus:economy|pide": [
+        "banana",
+        "cafe",
+        "soda"
+      ],
+      "v_basbus:economy|jat@banana": [
+        "servir"
+      ],
+      "v_basbus:economy|hace@banana": [
+        "explotan",
+        "canibal"
+      ],
+      "v_basbus:economy|jat@cafe": [
+        "servir"
+      ],
+      "v_basbus:economy|hace@cafe": [
+        "explotan",
+        "canibal"
+      ],
+      "v_basbus:economy|jat@soda": [
+        "servir"
+      ],
+      "v_basbus:economy|hace@soda": [
+        "explotan",
+        "canibal"
+      ],
+      "v_basbus:economy|ev": [
+        "bebellora"
+      ],
+      "v_basbus:economy|jug@bebellora": [
+        "calmarbebe"
+      ],
+      "v_basbus|mis": [
+        "hueco"
       ]
     },
     "zones": {
@@ -1060,8 +1095,8 @@
       ],
       "v_nave": [],
       "v_basbus": [
-        "business",
-        "economy"
+        "economy",
+        "business"
       ],
       "v_filas32": []
     },
@@ -1229,7 +1264,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:11:10.417Z",
+    "ts": "2026-12-03T13:13:14.464Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1265,7 +1300,8 @@
       "huecos2": 1,
       "dup": 1,
       "bhuecos": 1,
-      "basefill": 1
+      "basefill": 1,
+      "basbusfill": 1
     },
     "status": {
       "cajarota": "val",
@@ -1399,7 +1435,21 @@
       "volcan|idea#desmayan": "val",
       "volcan|idea#erupcion": "val",
       "volcan|jug@motores#enfriar": "val",
-      "volcan|pide#mascara": "val"
+      "volcan|pide#mascara": "val",
+      "v_basbus:economy|pide#banana": "juego",
+      "v_basbus:economy|pide#cafe": "juego",
+      "v_basbus:economy|pide#soda": "juego",
+      "v_basbus:economy|jat@banana#servir": "juego",
+      "v_basbus:economy|hace@banana#explotan": "juego",
+      "v_basbus:economy|hace@banana#canibal": "juego",
+      "v_basbus:economy|jat@cafe#servir": "juego",
+      "v_basbus:economy|hace@cafe#explotan": "juego",
+      "v_basbus:economy|hace@cafe#canibal": "juego",
+      "v_basbus:economy|jat@soda#servir": "juego",
+      "v_basbus:economy|hace@soda#explotan": "juego",
+      "v_basbus:economy|hace@soda#canibal": "juego",
+      "v_basbus:economy|ev#bebellora": "juego",
+      "v_basbus:economy|jug@bebellora#calmarbebe": "juego"
     }
   }
 }
