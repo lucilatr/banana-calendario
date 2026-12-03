@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:21:35.439Z",
+  "updated": "2026-12-03T13:21:42.009Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -777,7 +777,7 @@
         "hueco"
       ],
       "v_carguero|mis": [
-        "hueco"
+        "cmx7l2scv"
       ],
       "v_submarino|mis": [],
       "v_jumbo|mis": [
@@ -1308,7 +1308,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:21:32.431Z",
+    "ts": "2026-12-03T13:21:41.902Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
