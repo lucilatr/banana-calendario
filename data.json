@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:20:41.291Z",
+  "updated": "2026-12-03T19:23:38.552Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1142,7 +1142,8 @@
         "cmx7xtf1b"
       ],
       "v_lujo:abajo|jug@cmx7xsq3n": [
-        "cmx7xu9yf"
+        "cmx7xu9yf",
+        "cmx7y0dyk"
       ],
       "v_lujo:abajo|jat@cmx7xriw5": [
         "servir"
@@ -1398,6 +1399,13 @@
         "Dar a luz",
         "Dar a luz",
         "ev"
+      ],
+      [
+        "cmx7y0dyk",
+        "💡",
+        "llevarlo a un sector flatulento",
+        "llevarlo a un sector flatulento",
+        "jug"
       ]
     ],
     "labels": {
@@ -1429,7 +1437,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:20:38.253Z",
+    "ts": "2026-12-03T19:23:35.470Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1543,7 +1551,8 @@
       "cmx7xsq3n": "val",
       "cmx7xtf1b": "val",
       "cmx7xu9yf": "val",
-      "cmx7xwl7w": "val"
+      "cmx7xwl7w": "val",
+      "cmx7y0dyk": "val"
     },
     "vehicles": [
       "basico",
@@ -1653,7 +1662,8 @@
       "v_lujo:abajo|ev#cmx7xsq3n": "val",
       "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val",
       "v_lujo:abajo|jug@cmx7xsq3n#cmx7xu9yf": "val",
-      "v_lujo:abajo|ev#cmx7xwl7w": "val"
+      "v_lujo:abajo|ev#cmx7xwl7w": "val",
+      "v_lujo:abajo|jug@cmx7xsq3n#cmx7y0dyk": "val"
     },
     "items": {
       "arma": {
