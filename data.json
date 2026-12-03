@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:39:32.693Z",
+  "updated": "2026-12-03T19:39:40.104Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -765,11 +765,12 @@
       "v_lujo:pista|hace": [],
       "v_lujo:pista|jug": [],
       "v_lujo:pista|ev": [
-        "parlante",
         "aburren",
         "tragos"
       ],
-      "v_lujo:pista|idea": [],
+      "v_lujo:pista|idea": [
+        "parlante"
+      ],
       "v_lujo:jacuzzi|pide": [
         "juguetes",
         "finger",
@@ -872,9 +873,6 @@
       "v_lujo:pista|hace@tragos": [
         "cmx7y8mfl"
       ],
-      "v_lujo:pista|cons@parlante": [
-        "aburren"
-      ],
       "v_filas32:all|pide": [
         "hueco"
       ],
@@ -942,9 +940,6 @@
         "hueco"
       ],
       "montanas|pide": [
-        "hueco"
-      ],
-      "v_lujo:pista|jug@parlante": [
         "hueco"
       ],
       "zradio|jug@cmx6ckbwd": [
@@ -1491,7 +1486,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:39:29.568Z",
+    "ts": "2026-12-03T19:39:39.672Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
