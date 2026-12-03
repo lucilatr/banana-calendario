@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:16:44.985Z",
+  "updated": "2026-12-03T19:17:40.983Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -890,7 +890,9 @@
         "hueco"
       ],
       "v_lujo:abajo|idea": [],
-      "v_lujo:abajo|ev": [],
+      "v_lujo:abajo|ev": [
+        "cmx7xsq3n"
+      ],
       "v_lujo:jacuzzi|jat@whisky": [
         "hueco"
       ],
@@ -1358,6 +1360,13 @@
         "Antifaz dormir",
         "Antifaz dormir",
         "pide"
+      ],
+      [
+        "cmx7xsq3n",
+        "💡",
+        "Pedo",
+        "Pedo",
+        "ev"
       ]
     ],
     "labels": {
@@ -1389,7 +1398,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:16:41.958Z",
+    "ts": "2026-12-03T19:17:37.955Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1499,7 +1508,8 @@
       "cooperativo": "juego",
       "cmx7l1aoj": "juego",
       "cmx7xqbtj": "val",
-      "cmx7xriw5": "val"
+      "cmx7xriw5": "val",
+      "cmx7xsq3n": "val"
     },
     "vehicles": [
       "basico",
@@ -1605,7 +1615,8 @@
       "v_lujo:jacuzzi|cons@cmx6n2knf#cocinan": "val",
       "v_lujo:pista|idea#pelean": "val",
       "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "val",
-      "v_lujo:abajo|pide#cmx7xriw5": "val"
+      "v_lujo:abajo|pide#cmx7xriw5": "val",
+      "v_lujo:abajo|ev#cmx7xsq3n": "val"
     },
     "items": {
       "arma": {
