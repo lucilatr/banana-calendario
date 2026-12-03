@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:18:55.612Z",
+  "updated": "2026-12-03T13:19:08.870Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -683,11 +683,13 @@
         "soda"
       ],
       "v_basico:all|hace": [],
-      "v_carguero:all|jug": [],
-      "v_carguero:all|ev": [
+      "v_carguero:all|jug": [
+        "cargar"
+      ],
+      "v_carguero:all|ev": [],
+      "v_carguero:all|idea": [
         "cajarota"
       ],
-      "v_carguero:all|idea": [],
       "v_carguero:all|hace": [],
       "v_carguero:all|pide": [],
       "v_submarino:all|jug": [],
@@ -835,9 +837,6 @@
       ],
       "zrestr|jug@misiles": [
         "cmx6cockd"
-      ],
-      "v_carguero:all|jug@cajarota": [
-        "cargar"
       ],
       "v_lujo:pista|jat@tragos": [
         "preparar"
@@ -1296,7 +1295,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T13:18:52.487Z",
+    "ts": "2026-12-03T13:19:05.902Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
