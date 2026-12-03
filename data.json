@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T21:28:29.609Z",
+  "updated": "2026-12-03T21:29:08.885Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1186,6 +1186,9 @@
       ],
       "v_lujo:abajo|cons@cmx7y291s": [
         "cmx82fin4"
+      ],
+      "v_lujo:jacuzzi|cons@cmx7xsq3n": [
+        "cmx82fin4"
       ]
     },
     "zones": {
@@ -1609,7 +1612,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:28:26.491Z",
+    "ts": "2026-12-03T21:29:05.642Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
