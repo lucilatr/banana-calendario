@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:04:50.829Z",
+  "updated": "2026-12-03T13:05:02.185Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1212,7 +1212,7 @@
         "es": "Animar en la pista"
       }
     },
-    "ts": "2026-12-03T13:04:47.830Z",
+    "ts": "2026-12-03T13:04:59.262Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1276,7 +1276,10 @@
       "cmx6ckbwd": "juego",
       "jradiacion": "juego",
       "cmx6cj99l": "juego",
-      "cmx69boeh": "juego"
+      "cmx69boeh": "juego",
+      "calmarbebe": "juego",
+      "apagar": "juego",
+      "apagarbebe": "juego"
     },
     "vehicles": [
       "basico",
