@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:02:02.173Z",
+  "updated": "2026-12-03T13:02:06.907Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1209,7 +1209,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:01:59.182Z",
+    "ts": "2026-12-03T13:02:06.699Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1332,7 +1332,9 @@
       "v_basico:all|hace@soda#canibal": "juego",
       "v_basico:all|ev#bebellora": "juego",
       "v_basico:all|jug@bebellora#calmarbebe": "juego",
-      "volcan|hace@mascara#tosen": "val"
+      "volcan|hace@mascara#tosen": "val",
+      "volcan|idea#desmayan": "val",
+      "volcan|idea#erupcion": "val"
     }
   }
 }
