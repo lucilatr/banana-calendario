@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:19:33.855Z",
+  "updated": "2026-12-03T19:20:41.291Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -891,7 +891,8 @@
       ],
       "v_lujo:abajo|idea": [],
       "v_lujo:abajo|ev": [
-        "cmx7xsq3n"
+        "cmx7xsq3n",
+        "cmx7xwl7w"
       ],
       "v_lujo:jacuzzi|jat@whisky": [
         "hueco"
@@ -1390,6 +1391,13 @@
         "ventilar con algo",
         "ventilar con algo",
         "jug"
+      ],
+      [
+        "cmx7xwl7w",
+        "💡",
+        "Dar a luz",
+        "Dar a luz",
+        "ev"
       ]
     ],
     "labels": {
@@ -1421,7 +1429,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:19:30.840Z",
+    "ts": "2026-12-03T19:20:38.253Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1534,7 +1542,8 @@
       "cmx7xriw5": "val",
       "cmx7xsq3n": "val",
       "cmx7xtf1b": "val",
-      "cmx7xu9yf": "val"
+      "cmx7xu9yf": "val",
+      "cmx7xwl7w": "val"
     },
     "vehicles": [
       "basico",
@@ -1643,7 +1652,8 @@
       "v_lujo:abajo|pide#cmx7xriw5": "val",
       "v_lujo:abajo|ev#cmx7xsq3n": "val",
       "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val",
-      "v_lujo:abajo|jug@cmx7xsq3n#cmx7xu9yf": "val"
+      "v_lujo:abajo|jug@cmx7xsq3n#cmx7xu9yf": "val",
+      "v_lujo:abajo|ev#cmx7xwl7w": "val"
     },
     "items": {
       "arma": {
