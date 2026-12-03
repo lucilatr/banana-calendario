@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T21:23:43.894Z",
+  "updated": "2026-12-03T21:24:35.155Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1171,7 +1171,8 @@
         "servir"
       ],
       "v_lujo:abajo|hace@sushi": [
-        "hueco"
+        "hueco",
+        "canibal"
       ],
       "v_lujo:abajo|hace@cmx7xpgxp": [
         "hueco"
@@ -1597,7 +1598,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:23:40.898Z",
+    "ts": "2026-12-03T21:24:31.934Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
