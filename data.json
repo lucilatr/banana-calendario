@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T13:01:36.434Z",
+  "updated": "2026-12-03T13:01:50.256Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -460,9 +460,7 @@
       "volcan|pide": [
         "mascara"
       ],
-      "volcan|hace": [
-        "desmayan"
-      ],
+      "volcan|hace": [],
       "volcan|jug": [
         "enfriar",
         "limpiar"
@@ -1008,6 +1006,9 @@
       ],
       "volcan|jat@mascara": [
         "hueco"
+      ],
+      "volcan|idea": [
+        "desmayan"
       ]
     },
     "zones": {
@@ -1208,7 +1209,7 @@
         "es": "Explotan y mueren"
       }
     },
-    "ts": "2026-12-03T13:01:30.683Z",
+    "ts": "2026-12-03T13:01:47.149Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
