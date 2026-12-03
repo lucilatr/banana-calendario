@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:18:13.439Z",
+  "updated": "2026-12-03T19:18:53.480Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1139,6 +1139,9 @@
       ],
       "v_lujo:abajo|cons@cmx7xsq3n": [
         "cmx7xtf1b"
+      ],
+      "v_lujo:abajo|jug@cmx7xsq3n": [
+        "cmx7xu9yf"
       ]
     },
     "zones": {
@@ -1377,6 +1380,13 @@
         "se inflan y explotan",
         "se inflan y explotan",
         "pas"
+      ],
+      [
+        "cmx7xu9yf",
+        "💡",
+        "ventilar con algo",
+        "ventilar con algo",
+        "jug"
       ]
     ],
     "labels": {
@@ -1408,7 +1418,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T19:18:10.272Z",
+    "ts": "2026-12-03T19:18:50.344Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -1520,7 +1530,8 @@
       "cmx7xqbtj": "val",
       "cmx7xriw5": "val",
       "cmx7xsq3n": "val",
-      "cmx7xtf1b": "val"
+      "cmx7xtf1b": "val",
+      "cmx7xu9yf": "val"
     },
     "vehicles": [
       "basico",
@@ -1628,7 +1639,8 @@
       "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "val",
       "v_lujo:abajo|pide#cmx7xriw5": "val",
       "v_lujo:abajo|ev#cmx7xsq3n": "val",
-      "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val"
+      "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val",
+      "v_lujo:abajo|jug@cmx7xsq3n#cmx7xu9yf": "val"
     },
     "items": {
       "arma": {
