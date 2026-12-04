@@ -389,6 +389,8 @@
   .tkti input{margin-top:3px;width:16px;height:16px;accent-color:#0f9d8a;flex:none;}
   .tkti.ok span:first-of-type{color:var(--muted);text-decoration:line-through;}
   .tkok{margin-left:auto;flex:none;font-size:11px;font-weight:800;color:#0f9d8a;}
+  .tkarch summary{color:#0f9d8a!important;}
+  .tkdone+.tkarch{margin-top:14px;border-top:0;}
   .tktw{font-size:11px;font-weight:800;color:var(--muted);margin-left:4px;}
   .tkitem .txt[contenteditable="true"]{outline:2px solid var(--c-sys-a);outline-offset:2px;border-radius:4px;background:var(--bg);cursor:text;}
   .tkprio{margin:22px -12px 8px;padding:2px 12px 10px;border:2px solid #f59e0b;border-radius:12px;background:rgba(245,158,11,.08);}
@@ -420,6 +422,11 @@
   .tkwho{flex:none;display:flex;gap:4px;}
   .tkfire{flex:none;padding:0 5px;border:1px solid var(--gridStrong);border-radius:6px;background:var(--bg);font-size:11px;line-height:18px;cursor:pointer;filter:grayscale(1);opacity:.45;}
   .tkfire:hover{opacity:.9;}
+  .tkdel{flex:none;padding:0 5px;border:1px solid var(--gridStrong);border-radius:6px;background:var(--bg);font-size:11px;line-height:18px;cursor:pointer;opacity:.6;filter:grayscale(1);}
+  .tkdel:hover{opacity:1;filter:none;border-color:#dc2626;background:rgba(220,38,38,.1);}
+  .tkrest{margin-left:auto;flex:none;padding:1px 8px;border:1px solid var(--gridStrong);border-radius:6px;background:var(--bg);font-size:11.5px;font-weight:700;cursor:pointer;color:inherit;}
+  .tkdelx summary{color:var(--muted)!important;}
+  .tkdone+.tkdelx{margin-top:14px;border-top:0;}
   .tkfire.on{filter:none;opacity:1;border-color:#f59e0b;background:rgba(245,158,11,.15);}
   .tkwho button{padding:1px 7px;border-radius:6px;border:1px solid var(--gridStrong);background:var(--bg);color:var(--muted);font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.3px;cursor:pointer;}
   .tkwho button.on{background:var(--c-dev-a);border-color:var(--c-dev-a);color:#fff;}
@@ -1161,6 +1168,36 @@ const NAVE_VALEN_REF='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXh
 const TASKS={
   // prioridad absoluta de los devs ahora (13 Nov): nave de Valen. Va arriba de todo en Tareas.
   prio:[
+    // lista de Lu, 3 Dic: lo que están haciendo Valentín y Agustín (capturas de su lista). Lo tachado ya está hecho y va a «Para testear»
+    {es:"En curso: en general (3 Dic)", en:"In progress: general (Dec 3)", test:true, items:[
+      ["Piden sushi.", "They ask for sushi.", "3 Dic", "VALEN"],
+      ["Piden copitas que se llenan en un dispenser (espumante).", "They ask for glasses filled at a dispenser (sparkling wine).", "3 Dic", "VALEN"],
+      ["Antifaz: el pasajero lo pide, se lo llevás y se duerme. Si no, se enoja y se impacienta.", "Sleep mask: the passenger asks for it, you bring it and they fall asleep. If not, they get angry and impatient.", "3 Dic", "VALEN"],
+      ["Pasajero con gases: se infla y hay que llevarlo a un sector flatulento. Si no, explota y muere.", "Gassy passenger: they inflate and must be taken to a flatulence area. If not, they explode and die.", "3 Dic", "AGEZMA"],
+      ["Pasajeros que roncan: llevarlos a un sector de depósito y poder despertarlos con un toquecito.", "Snoring passengers: take them to a storage area and be able to wake them with a tap.", "3 Dic", "AGEZMA"]]},
+    {es:"En curso: jacuzzi (3 Dic)", en:"In progress: jacuzzi (Dec 3)", test:true, items:[
+      ["Piden subir o bajar la temperatura con un botón / evento.", "They ask to raise or lower the temperature with a button / event.", "3 Dic", "VALEN"],
+      ["Temperatura del agua: si te pasás, se hierven. Cuando mueren, flotan las patas.", "Water temperature: overdo it and they boil. When they die, their legs float.", "3 Dic", "VALEN"],
+      ["Temperatura del agua: si está muy fría, se congelan.", "Water temperature: if it's too cold, they freeze.", "3 Dic", "VALEN"],
+      ["Piden patitos de hule para jugar.", "They ask for rubber ducks to play with.", "3 Dic", "VALEN"],
+      ["Jacuzzi: piden tragos.", "Jacuzzi: they ask for drinks.", "3 Dic", "", 1]]},
+    {es:"En curso: pista de baile (3 Dic)", en:"In progress: dance floor (Dec 3)", test:true, items:[
+      ["Sumar cabina de DJ.", "Add a DJ booth.", "3 Dic", "VALEN"],
+      ["Cambiar la música desde la cabina de DJ. Si no, se aburren, se pelean o explotan. Botón para animar a la gente.", "Change the music from the DJ booth. If not, they get bored, fight or explode. A button to hype the crowd.", "3 Dic", "AGEZMA"],
+      ["Pista de baile: piden tragos; si no se los das, se enojan, se impacientan y te pelean.", "Dance floor: they ask for drinks; if you don't bring them, they get angry, impatient and fight you.", "3 Dic", "", 1]]},
+    {es:"En curso: barra, roturas y biomas (3 Dic)", en:"In progress: bar, breakdowns and biomes (Dec 3)", test:true, items:[
+      ["Barra: sumar jeringas que se cargan con líquidos de colores.", "Bar: add syringes filled with colored liquids.", "3 Dic", "AGEZMA"],
+      ["Roturas: la fuga de combustible se arregla con cinta.", "Breakdowns: the fuel leak is fixed with tape.", "3 Dic", "AGEZMA"],
+      ["Biomas: botón en la cabina para que caigan las máscaras en el volcán (con calor, sed; con frío, mantas).", "Biomes: a cockpit button that drops the masks in the volcano (heat: thirst; cold: blankets).", "3 Dic", "AGEZMA"]]},
+    {es:"En curso: test del build (3 Dic)", en:"In progress: build test (Dec 3)", test:true, items:[
+      ["Jumbito: separar los asientos enfrentados.", "Jumbito: space out the facing seats.", "3 Dic", "VALEN"],
+      ["Jumbito: sacar los asientos de atrás de la máquina de la barra, para que no obstaculicen.", "Jumbito: remove the seats behind the bar machine so they don't get in the way.", "3 Dic", "VALEN"],
+      ["Quitar la posibilidad de pegar: que el pasajero enojado sea el que ataca, no los jugadores primero. Sumar gestos amistosos: palmadita, manos en los hombros, palmadita en la espalda y pulgar arriba.", "Remove the ability to hit: the angry passenger attacks, not the players first. Add friendly gestures: a pat, hands on the shoulders, a pat on the back and thumbs up.", "3 Dic", "AGEZMA"],
+      ["Cambiar el lanzallamas a forma de mochila, para no confundirlo con el matafuegos.", "Make the flamethrower a backpack so it isn't confused with the extinguisher.", "3 Dic", "AGEZMA"],
+      ["Bodega del avión clásico: cajones que se abren con lanzallamas, jetpack y armas.", "Classic plane hold: drawers that open with a flamethrower, jetpack and guns.", "3 Dic", "VALEN"],
+      ["A revisar: vibración cuando llevás cajas.", "To check: stuttering when you carry boxes.", "3 Dic", "AGEZMA"],
+      ["Recarga del arma.", "Gun reloading.", "3 Dic", "AGEZMA"],
+      ["Que no haya puerta a la nada en el Jumbito.", "No door leading to nowhere in the Jumbito.", "3 Dic", "VALEN"]]},
     // lista de Lu, 3 Dic: arreglos de la partida del 1 Dic. 4º = asignada, 5º = ya hecha (para testear). test: las hechas van a «Para testear»
     {es:"Arreglos de la partida del 1 Dic (3 Dic)", en:"Fixes from the Dec 1 match (Dec 3)", test:true, items:[
       ["Suavizar cuando las cosas te pegan y te caés: es demasiado fuerte y te hace caer todo el tiempo.", "Soften getting hit by objects and falling: it's too strong and knocks you down all the time.", "3 Dic", "AGEZMA"],
@@ -2211,7 +2248,7 @@ function renderSummary(){
 // cada tarea se identifica por su texto en español, así tildarla sobrevive aunque se reordene la lista
 const TASK_WHO={prio:['AGEZMA','VALEN','CARLINI','GASTÓN'], dev:['AGEZMA','VALEN','CARLINI','GASTÓN'], art:['LAUTI','ERI','GASTÓN','VALEN','CARLINI']};
 let taskFilter=''; // '' = todas; '-' = sin asignar; si no, solo las tareas de esa persona
-let tkDoneOpen=false, tkShowSrc=false, tkQuery=''; // tkShowSrc: mostrar de qué reunión salió cada tarea // si la lista de puntos resueltos está desplegada
+let tkDoneOpen=false, tkArchOpen=false, tkShowSrc=false, tkQuery=''; // tkShowSrc: mostrar de qué reunión salió cada tarea // si la lista de puntos resueltos está desplegada
 const taskId=(s)=>{ let x=5381; for(const c of s) x=((x<<5)+x+c.charCodeAt(0))|0; return 't'+(x>>>0).toString(36); };
 // orden de un grupo: el que se eligió arrastrando (taskState[id].ord); las que nunca se movieron, en su lugar original
 function taskOrder(items){ return items.map((it,i)=>({it,o:(taskState[taskId(it[0])]||{}).ord??i})).sort((a,b)=>a.o-b.o).map(x=>x.it); }
@@ -2231,11 +2268,13 @@ function renderTasks(){
   // en edición se ven todos los nombres para elegir; en la vista del equipo, solo el asignado
   const whoBtns=(home,id,who)=>{ const ks=home==='prio'?'dev':home, list=EDITABLE?TASK_WHO[home]:TASK_WHO[home].filter(w=>w===who);
     return list.length?`<span class="tkwho ${ks}">${list.map(w=>`<button type="button" data-who="${w}" data-tid="${id}" class="${w===who?'on':''}" ${EDITABLE?'':'disabled'}>${w}</button>`).join('')}</span>`:''; };
-  const mine=(it)=>{ const who=whoOf(it); return (!taskFilter||(taskFilter==='-'?!who:who===taskFilter))&&(!q||tkNorm(it[0]+' '+it[1]+' '+Object.values(st(it).txt||{}).join(' ')).includes(q)); };
+  // eliminadas (taskState[id].del): no se ven en ningún lado; en edición quedan en «Eliminadas» para restaurarlas
+  const isDel=(it)=>!!st(it).del;
+  const mine=(it)=>{ if(isDel(it)) return false; const who=whoOf(it); return (!taskFilter||(taskFilter==='-'?!who:who===taskFilter))&&(!q||tkNorm(it[0]+' '+it[1]+' '+Object.values(st(it).txt||{}).join(' ')).includes(q)); };
   // en edición, las pendientes se arrastran para ordenarlas dentro de su grupo (data-grp)
   const row=(home,it,gk)=>{ const id=taskId(it[0]), done=isDone(it), drag=EDITABLE&&!done, pr=isPrio(home,it);
     const fire=EDITABLE&&!done?`<button type="button" class="tkfire ${pr?'on':''}" data-prio data-tid="${id}" data-home="${home}" title="${pr?(es?'Sacar de Prioridad':'Remove from Priority'):(es?'Pasar a Prioridad':'Move to Priority')}">🔥</button>`:'';
-    return `<label class="tkitem ${done?'done':''} ${/^(Sin definir|Undecided):/.test(it[L])?'open':''}" data-tid="${id}" data-grp="${gk}" ${drag?'draggable="true"':''}>${drag?'<span class="tkgrip" aria-hidden="true">⋮⋮</span>':''}<input type="checkbox" data-task="${id}" ${done?'checked':''} ${EDITABLE?'':'disabled'}><span class="txt" data-tid="${id}"${EDITABLE?` title="${es?'Doble clic para editar':'Double-click to edit'}"`:''}>${txtOf(it)}</span>${fire}${whoBtns(home,id,whoOf(it))}<span class="tksrc">${it[2]}</span></label>`; };
+    return `<label class="tkitem ${done?'done':''} ${/^(Sin definir|Undecided):/.test(it[L])?'open':''}" data-tid="${id}" data-grp="${gk}" ${drag?'draggable="true"':''}>${drag?'<span class="tkgrip" aria-hidden="true">⋮⋮</span>':''}<input type="checkbox" data-task="${id}" ${done?'checked':''} ${EDITABLE?'':'disabled'}><span class="txt" data-tid="${id}"${EDITABLE?` title="${es?'Doble clic para editar':'Double-click to edit'}"`:''}>${txtOf(it)}</span>${fire}${whoBtns(home,id,whoOf(it))}<span class="tksrc">${it[2]}</span>${EDITABLE?`<button type="button" class="tkdel" data-del="${id}" title="${es?'Eliminar: ya no hay que hacerla':'Delete: no longer needed'}">🗑</button>`:''}</label>`; };
   const titles={prio:es?'🔥 Prioridad':'🔥 Priority', dev:'DEV', art:es?'ARTE-3D':'ART-3D'};
   // a qué sección va cada tarea: Prioridad si está marcada; si no, su área (las de TASKS.prio desmarcadas van a DEV)
   const where=(home,it)=>isPrio(home,it)?'prio':(home==='prio'?'dev':home);
@@ -2261,13 +2300,22 @@ function renderTasks(){
   b.classList.toggle('showsrc',tkShowSrc);
   // para testear en el próximo build: lo que ya está hecho en los grupos marcados con test
   const tst=['prio','dev','art'].flatMap(h=>TASKS[h].filter(g=>g.test).flatMap(g=>g.items.filter(it=>isDone(it)&&mine(it))));
-  // cada una se tilda cuando ya se probó en el build (taskState[id].tested); las probadas bajan al final
-  const tOk=it=>!!st(it).tested, tsorted=[...tst].sort((a,b)=>tOk(a)-tOk(b)), tn=tst.filter(tOk).length;
-  const totest=tst.length?`<div class="tktest"><div class="tksec test">🧪 ${es?'Para testear en el build nuevo':'To test in the new build'}<span class="tkn">${tn}/${tst.length} ${es?'testeadas':'tested'}</span></div><div class="tktl">${tsorted.map(it=>{ const id=taskId(it[0]), ok=tOk(it);
-    return `<label class="tkti${ok?' ok':''}"><input type="checkbox" data-tested="${id}" ${ok?'checked':''} ${EDITABLE?'':'disabled'} title="${es?'Tildar cuando ya se probó en el build':'Check once it was tested in the build'}"><span>${txtOf(it)}</span>${whoOf(it)?`<span class="tktw">${whoOf(it)}</span>`:''}${ok?`<span class="tkok">✓ ${es?'Testeado':'Tested'}</span>`:''}</label>`; }).join('')}</div></div>`:'';
-  const body=totest+sec('prio')+sec('dev')+sec('art')+resolved;
+  // cada una se tilda cuando ya se probó en el build (taskState[id].tested, testedAt): sale de la ventanita y queda archivada en «Testeados en build», al final
+  const tOk=it=>!!st(it).tested, tpend=tst.filter(it=>!tOk(it)), tdone=tst.filter(tOk);
+  const tItem=(it,ok)=>{ const id=taskId(it[0]);
+    return `<label class="tkti${ok?' ok':''}"><input type="checkbox" data-tested="${id}" ${ok?'checked':''} ${EDITABLE?'':'disabled'} title="${ok?(es?'Destildar para devolverla a «Para testear»':'Uncheck to send it back to «To test»'):(es?'Tildar cuando ya se probó en el build':'Check once it was tested in the build')}"><span>${txtOf(it)}</span>${whoOf(it)?`<span class="tktw">${whoOf(it)}</span>`:''}</label>`; };
+  const totest=tpend.length?`<div class="tktest"><div class="tksec test">🧪 ${es?'Para testear en el build nuevo':'To test in the new build'}<span class="tkn">${tpend.length} ${es?'pendientes':'pending'}</span></div><div class="tktl">${tpend.map(it=>tItem(it,false)).join('')}</div></div>`:'';
+  // archivo: agrupado por el día en que se tildó (lo más nuevo arriba)
+  const tday=it=>st(it).testedAt||'', tdays=[...new Set(tdone.map(tday))].sort().reverse();
+  const tdate=d=>d?new Date(d+'T12:00').toLocaleDateString(es?'es-AR':'en-US',{weekday:'short',day:'numeric',month:'short'}):(es?'Antes':'Earlier');
+  const tarch=tdone.length?`<details class="tkdone tkarch" ${tkArchOpen||q?'open':''}><summary>🧪 ${es?'Testeados en build':'Tested in the build'} (${tdone.length})</summary>`
+    +tdays.map(d=>`<div class="tkdsec">${tdate(d)}</div><div class="tktl">${tdone.filter(it=>tday(it)===d).map(it=>tItem(it,true)).join('')}</div>`).join('')+`</details>`:'';
+  const dels=EDITABLE?['prio','dev','art'].flatMap(h=>TASKS[h].flatMap(g=>g.items.filter(isDel))):[];
+  const tdel=dels.length?`<details class="tkdone tkdelx"><summary>🗑 ${es?'Eliminadas':'Deleted'} (${dels.length})</summary><div class="tktl">${dels.map(it=>`<div class="tkti ok"><span>${txtOf(it)}</span><button type="button" class="tkrest" data-undel="${taskId(it[0])}">${es?'Restaurar':'Restore'}</button></div>`).join('')}</div></details>`:'';
+  const body=totest+sec('prio')+sec('dev')+sec('art')+resolved+tarch+tdel;
   b.innerHTML=filt+(body||`<div class="tkempty">${q?(es?'Ninguna tarea tiene esas palabras.':'No task matches those words.'):(es?'No hay tareas para este filtro.':'No tasks for this filter.')}</div>`);
-  const d=b.querySelector('.tkdone'); if(d) d.addEventListener("toggle",()=>{ if(!q) tkDoneOpen=d.open; });
+  const d=b.querySelector('.tkdone:not(.tkarch)'); if(d) d.addEventListener("toggle",()=>{ if(!q) tkDoneOpen=d.open; });
+  const da=b.querySelector('.tkarch'); if(da) da.addEventListener("toggle",()=>{ if(!q) tkArchOpen=da.open; });
 }
 $('#tkSearch').addEventListener('input',(e)=>{ tkQuery=e.target.value; renderTasks(); });
 // deshacer en Tareas (Cmd/Ctrl+Z): foto del estado antes de cada cambio
@@ -2298,12 +2346,16 @@ $('#tkBody').addEventListener('drop',(e)=>{ const r=e.target.closest('.tkitem');
   tkSnap(); ids.forEach((id,i)=>{ taskState[id]={...taskState[id],ord:i}; }); saveTasks(); renderTasks(); });
 $('#tkBody').addEventListener('dragend',()=>{ tkDrag=null; tkClearMarks(); document.querySelectorAll('#tkBody .dragging').forEach(x=>x.classList.remove('dragging')); });
 $('#tkBody').addEventListener('change',(e)=>{ const tc=e.target.closest('input[data-tested]'); if(tc){ if(!EDITABLE){ tc.checked=!tc.checked; return; }
-    tkSnap(); taskState[tc.dataset.tested]={...taskState[tc.dataset.tested],tested:tc.checked}; saveTasks(); renderTasks(); return; }
+    tkSnap(); taskState[tc.dataset.tested]={...taskState[tc.dataset.tested],tested:tc.checked,testedAt:tc.checked?iso(new Date()):''}; saveTasks(); renderTasks(); return; }
   const cb=e.target.closest('input[data-task]'); if(!cb) return;
   if(!EDITABLE){ cb.checked=!cb.checked; return; }
   tkSnap(); taskState[cb.dataset.task]={...taskState[cb.dataset.task],done:cb.checked}; saveTasks(); renderTasks(); });
 $('#tkBody').addEventListener('click',(e)=>{ if(EDITABLE&&e.target.closest('.tkitem .txt')){ e.preventDefault(); return; }
   if(e.target.closest('button[data-src]')){ tkShowSrc=!tkShowSrc; renderTasks(); return; }
+  const db=e.target.closest('button[data-del],button[data-undel]'); if(db){ e.preventDefault(); if(!EDITABLE) return;
+    const id=db.dataset.del||db.dataset.undel, del=!!db.dataset.del;
+    if(del&&!confirm(lang==='es'?'¿Eliminar esta tarea? Queda en «Eliminadas», al final, por si hay que restaurarla.':'Delete this task? It stays in «Deleted», at the bottom, in case it needs restoring.')) return;
+    tkSnap(); taskState[id]={...taskState[id],del}; saveTasks(); renderTasks(); return; }
   const pb=e.target.closest('button[data-prio]'); if(pb){ e.preventDefault(); if(!EDITABLE) return;
     tkSnap(); taskState[pb.dataset.tid]={...taskState[pb.dataset.tid],prio:!pb.classList.contains('on')}; saveTasks(); renderTasks(); return; }
   const f=e.target.closest('button[data-filter]'); if(f){ taskFilter=f.dataset.filter; renderTasks(); return; }
