@@ -827,6 +827,53 @@
   .mpast>summary:hover{background:var(--grid);}
   .mpcount{font-weight:500;letter-spacing:0;text-transform:none;margin-left:6px;}
   .hideEN [data-en]{display:none;}
+  /* Rutas al 20 Dic: timeline por día de cada vehículo (3D / jugabilidad / tests) */
+  .filterbar .flabel .sw{display:inline-block;width:20px;height:10px;border-radius:4px;vertical-align:middle;margin-right:3px;}
+  .filterbar .flabel + .flabel{margin-left:10px;}
+  .rt{padding:8px 24px 28px;}
+  .rt .rtsub{color:var(--muted);font-size:14px;margin:2px 0 16px;}
+  .rtscroll{overflow-x:auto;}
+  .rtg{min-width:1000px;border:1px solid var(--grid);border-radius:10px;overflow:hidden;background:var(--bg);}
+  .rtrow{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--grid);}
+  .rtrow:first-child{border-top:0;}
+  .rtname{display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:14px;background:var(--panel);border-right:1px solid var(--grid);}
+  .rttrack{position:relative;height:60px;display:grid;grid-template-columns:repeat(13,1fr);}
+  .rthead .rttrack{height:auto;}
+  .rthead .rtname{font-weight:600;font-size:12px;color:var(--muted);}
+  .rtday{border-left:1px solid var(--grid);}
+  .rthead .rtday{text-align:center;padding:7px 0;font-size:12px;color:var(--muted);background:var(--panel);}
+  .rthead .rtday b{display:block;font-size:16px;color:var(--text);}
+  .rtday.fer{background:repeating-linear-gradient(45deg,transparent,transparent 6px,var(--grid) 6px,var(--grid) 12px);}
+  .rtday.we{background:rgba(128,134,150,.10);}
+  .rtday.wk{border-left:3px solid var(--gridStrong);}
+  .rtday.today{background:var(--today);}
+  .rthead .rtday.today b{color:var(--todayLine);}
+  .rtbar{position:absolute;top:10px;height:40px;border-radius:8px;display:flex;align-items:center;padding:0 9px;color:#fff;font-size:11.5px;font-weight:600;line-height:1.15;overflow:hidden;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.14);text-shadow:0 1px 1px rgba(0,0,0,.18);cursor:default;}
+  .rtbar.d3{background:linear-gradient(90deg,var(--c-art-a),var(--c-art-b));}
+  .rtbar.jug{background:linear-gradient(90deg,var(--c-dev-a),var(--c-dev-b));}
+  .rtbar.fix{background:linear-gradient(90deg,var(--c-mkt-a),var(--c-mkt-b));}
+  .rtbar.mar{background:var(--gridStrong);color:var(--text);text-shadow:none;box-shadow:none;}
+  .rtbar[data-tip]{cursor:help;}
+  .rtbar[data-tip]::after{content:"i";position:absolute;top:4px;right:5px;width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.3);font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:italic;}
+  .rtbar[data-tip]{padding-right:20px;}
+  .rtbar.nar{font-size:10px;padding:0 5px;letter-spacing:-.1px;}
+  .rtbar.nar::after{display:none;}
+  .rtdia{position:absolute;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:3;cursor:help;}
+  .rtdia i{width:18px;height:18px;transform:rotate(45deg);border-radius:4px;background:var(--c-port-a);border:2px solid var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.25);}
+  .rtdia span{margin-top:6px;font-size:10.5px;font-weight:700;color:var(--c-port-a);white-space:nowrap;background:var(--bg);padding:0 3px;border-radius:3px;}
+  .rtleg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13px;color:var(--muted);align-items:center;}
+  .rtleg i{display:inline-block;width:24px;height:12px;border-radius:4px;vertical-align:middle;margin-right:6px;}
+  .rtleg i.dm{width:11px;height:11px;transform:rotate(45deg);background:var(--c-port-a);border-radius:2px;margin-right:9px;}
+  .rtkey{margin-top:16px;font-size:14px;line-height:1.75;}
+  .rtkey b{color:var(--c-port-a);}
+  .rthint{margin-top:10px;font-size:13px;color:var(--muted);}
+  #rtTip{position:fixed;z-index:200;max-width:430px;background:#2b3240;color:#fff;font-size:12.5px;line-height:1.4;padding:10px 13px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;}
+  #rtTip[hidden]{display:none;}
+  #rtTip .tt{font-weight:800;font-size:13px;margin-bottom:5px;}
+  #rtTip .ts{color:#ffd37a;font-size:10.5px;font-weight:700;margin:8px 0 2px;}
+  #rtTip ul{margin:0;padding-left:16px;}
+  #rtTip li{margin:2px 0;}
+  #rtTip p{margin:0;}
 </style>
 </head>
 <body>
@@ -838,6 +885,7 @@
       <button class="sbitem active" data-view="summary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 13 2 2 4-4"/></svg><span class="lb" data-es="Resumen" data-en="Summary">Resumen</span></button>
       <button class="sbitem" data-view="trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg><span class="lb">Trailer</span></button>
       <button class="sbitem" data-view="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg><span class="lb">Calendar</span></button>
+      <button class="sbitem" data-view="rutas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg><span class="lb" data-es="Rutas al 20 Dic" data-en="Routes by Dec 20">Rutas al 20 Dic</span></button>
       <div class="sbsec" data-es="Equipo" data-en="Team">Equipo</div>
       <button class="sbitem" data-view="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lb" data-es="Tareas" data-en="Tasks">Tareas</span></button>
       <button class="sbitem" data-view="meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lb" data-es="Reuniones" data-en="Meetings">Reuniones</span></button>
@@ -914,6 +962,11 @@
       </div>
     </section>
 
+    <section class="view" id="view-rutas">
+      <div class="vhead"><h1 data-es="🛫 Rutas · estructura al 20 de diciembre" data-en="🛫 Routes · structure by December 20">🛫 Rutas · estructura al 20 de diciembre</h1></div>
+      <div class="rt" id="rtBody"></div>
+    </section>
+
     <section class="view" id="view-meetings">
       <div class="vhead"><h1 data-es="🗓️ Reuniones" data-en="🗓️ Meetings">🗓️ Reuniones</h1></div>
       <div class="mbody" id="meetBody"></div>
@@ -966,7 +1019,27 @@ const MONTHS=[['OCT','OCT',1],['NOV','NOV',4],['DIC','DEC',4],['ENE','JAN',5],['
 // TODAY_WEEK y TODAY_ISO se definen dinámicamente (fecha real) más abajo, junto a dOff/START
 
 // kinds: 'mile' (milestones) · 'levels' (2 fases) · 'bars' (barras). task.cls override opcional.
+// Calendar actual (desde el 4 Dic): estructura básica de los 8 vehículos al 20 Dic. Lo de antes, por modos, queda en GROUPS_ARCH (calendario archivado).
+// Las barras de cada vehículo salen de «Rutas al 20 Dic» (RT_ROWS, campo rt): 3D, jugabilidad y ajustes.
 const GROUPS=[
+ {kind:'mile', es:'MILESTONES', en:'MILESTONES', tasks:[
+   {d:'2026-12-09', time:'11:00', icon:'👥', side:'l', es:'Test de lujo y básico', en:'Deluxe and basic test', sub_es:'mié 9 Dic · 11:00', sub_en:'Wed Dec 9 · 11 am'},
+   {d:'2026-12-18', time:'11:00', icon:'👥', side:'l', es:'Test de las 8 rutas', en:'Test of the 8 routes', sub_es:'vie 18 Dic · 11:00', sub_en:'Fri Dec 18 · 11 am'},
+   {d:'2026-12-20', es:'Estructura básica hecha', en:'Basic structure done', sub_es:'dom 20 Dic', sub_en:'Sun Dec 20'},
+   {d:'2026-12-22', side:'r', es:'Decisión plan Ene–Mar', en:'Jan–Mar plan decision', sub_es:'mar 22 Dic · hasta el lanzamiento', sub_en:'Tue Dec 22 · through launch'},
+   {d:'2027-03-31', oneline:true, es:'LANZAMIENTO · 31 Mar', en:'LAUNCH · Mar 31', sub_es:'Steam', sub_en:'Steam', launch:true},
+ ]},
+ {kind:'bars', es:'8 VEHÍCULOS · estructura básica al 20 Dic', en:'8 VEHICLES · basic structure by Dec 20', cls:'dev', sum_es:'Estructura básica: 3D y jugabilidad', sum_en:'Basic structure: 3D and gameplay', tasks:[
+   {key:'eb_lujo', rt:0}, {key:'eb_carguero', rt:1}, {key:'eb_business', rt:2}, {key:'eb_jumbo', rt:3}, {key:'eb_3y2', rt:4},
+   {key:'eb_sub', rt:5}, {key:'eb_nave', rt:6}, {key:'eb_basico', rt:7}, {key:'eb_misiones', rt:8},
+ ]},
+ {kind:'bars', es:'ENERO A MARZO · se decide el 22 Dic', en:'JANUARY TO MARCH · decided Dec 22', cls:'dev', tasks:[
+   {key:'eb_pulido', s:'2027-01-04', e:'2027-03-30', grad:'prod', es:'Pulido hasta el lanzamiento', en:'Polish until launch'},
+ ]},
+];
+
+// Calendario archivado: el plan por modos, tal como estaba hasta el 4 Dic
+const GROUPS_ARCH=[
  {kind:'mile', es:'MILESTONES', en:'MILESTONES', tasks:[
    {d:'2026-11-06', icon:'🎮', es:'Update demo', en:'Demo update', sub_es:'vie 6 Nov', sub_en:'Fri Nov 6', note_es:'No incluye el botón de tirar máscaras.', note_en:'Does not include the mask drop button.', goal_es:['Opciones de pilotaje','Botones que activan alarmas, carteles y música','Botón para hablar por altoparlante','Botón de hablar con la torre de control (las frases se cambian después)','Limpiaparabrisas','Agarrar pasajeros y llevarlos a otro lado o tirarlos','3 bananas = 3 jeringas','Actualización de la encuesta: dúos con Sushi, Burgers, Clogged toilet, Fat passengers, Being a monkey, Ability to skate, Slime, Weapons, Farts, Slapping, Ghosts, Octopus'], goal_en:['Piloting options','Buttons that trigger alarms, signs and music','Button to speak over the PA','Button to talk to the control tower (the lines change later)','Windshield wipers','Grab passengers and carry them elsewhere or throw them','3 bananas = 3 syringes','Survey update: duos with Sushi, Burgers, Clogged toilet, Fat passengers, Being a monkey, Ability to skate, Slime, Weapons, Farts, Slapping, Ghosts, Octopus']},
    {d:'2026-11-12', time:'16:00', icon:'👥', side:'l', es:'Playtest 1 · comunidad', en:'Playtest 1 · community', sub_es:'jue 12 Nov · 16:00', sub_en:'Thu Nov 12 · 4 pm'},
@@ -1023,6 +1096,10 @@ const GROUPS=[
 ];
 
 const NOTES=[
+ {cls:'risk', es:['PRIORIDAD: ESTRUCTURA BÁSICA AL 20 DIC','Lo prioritario es tener los 8 vehículos con su look jugable y la estructura del juego funcionando. Después se va puliendo.','Germán (3 Dic): tener el esqueleto del juego entero jugable, con lo estructural bajado, y después agregarle detalle a cada cosa. No hacer muy bien una sola cosa y olvidarse de los otros aviones.','Vie 18 Dic: test de las 8 rutas. Sáb 19 y dom 20: margen. Mar 22 Dic: con la estructura testeada, se decide el plan de enero a marzo hasta el lanzamiento.','El detalle por día de cada vehículo está en «Rutas al 20 Dic».'],
+  en:['PRIORITY: BASIC STRUCTURE BY DEC 20','The priority is having the 8 vehicles with their playable look and the game structure working. Polish comes after.','Germán (Dec 3): have the whole game skeleton playable, with the structure in place, then add detail to each thing. Don’t make one thing great and forget the other planes.','Fri Dec 18: test of the 8 routes. Sat 19 and Sun 20: buffer. Tue Dec 22: with the structure tested, the January-to-March plan to launch is decided.','Each vehicle’s day-by-day detail is in «Routes by Dec 20».']},
+];
+const NOTES_ARCH=[
  {cls:'urgent', es:['CICLO DE TESTEO (el proceso)','Layout: bases jugables de los 4 modos en paralelo (lun 2 → vie 13 Nov).','👥 Playtest 1 con comunidad: 1 día (jue 12 Nov) para recopilar feedback.','💡 Regroup + brainstorm (lun 16 Nov): qué mecánicas desarrollar según el feedback.','Implementación: 2 semanas de mecánicas (16–29 Nov). El Playtest 2 con comunidad del 30 Nov se canceló porque cambió el plan.','Variantes: 💡 2º regroup + brainstorm (mar 1 Dic, después de la partida larga) → variaciones hasta 2 h 50 por modo. Premisa: testear → incluir lo que funciona → re-testear → mantener vivo.'],
   en:['TESTING CYCLE (the process)','Layout: the 4 modes\' playable bases in parallel (Mon Nov 2 → Fri Nov 13).','👥 Playtest 1 with community: 1 day (Thu Nov 12) to gather feedback.','💡 Regroup + brainstorm (Mon Nov 16): which mechanics to build based on feedback.','Implementation: 2 weeks of mechanics (Nov 16–29). The Nov 30 community Playtest 2 was cancelled because the plan changed.','Variants: 💡 2nd regroup + brainstorm (Tue Dec 1, after the long match) → variations up to 2 h 50 per mode. Premise: test → include what works → re-test → keep it alive.']},
  {cls:'', es:['MECÁNICAS CLAVE (de la reunión)','Cada nivel con principio–desarrollo–fin (ej. la nave despega/aterriza; a los pasajeros se los sirve recién tras despegar).','Nave: antigravedad, rebotes y giro + esquivar asteroides/escombros que rompen motores y vidrio.','Submarino: llenado de agua, escotilla, bajar nadando, fondo marino, tubo/escuba y salvavidas.','Reusar catástrofes existentes (incendio, motor roto) antes de crear nuevas.'],
@@ -1037,7 +1114,7 @@ const NOTES=[
 
 // Reuniones (agenda por fecha): temática + horario, asistentes (imprescindibles/opcionales) y temas a debatir
 // la agenda del chequeo del build sale de la misma lista que la tarjeta Update demo de Resumen
-const DEMO_UPDATE=GROUPS.filter(g=>g.kind==='mile').flatMap(g=>g.tasks).find(t=>t.d==='2026-11-06'&&t.es==='Update demo');
+const DEMO_UPDATE=GROUPS_ARCH.filter(g=>g.kind==='mile').flatMap(g=>g.tasks).find(t=>t.d==='2026-11-06'&&t.es==='Update demo');
 // ajustes de pilotaje pedidos el 5 Nov: van en lo decidido ese día y en la agenda del chequeo del build
 const PILOTING_ASKS={es:['Collider: agrandarlo en todos los botones.','Tablero: al ir al tablero siempre se agarra un botón. Si estás mirando uno y no hay otro objeto para agarrar, el clic lo aprieta.','Palanca: que se pueda usar con clic, además del teclado.','Botones de arriba: cuatro del mismo tamaño y más bien grandes.','Botones de adelante: más inclinados o frontales para que se vea el ícono, con el tablero un poco más parado.','Texto al apretar: un textito chico que diga qué activaste, por ejemplo "Everything is okay activated", sin el emoji.','Cartel "Everything is okay": fijo arriba de la puerta de la cabina, para los pasajeros. Puede titilar y cambiar de frase, sin moverse como marquesina.','Cinturones: sumar el botón para que se los pongan.','Máscaras: ocultar el botón; todo lo demás queda.','Sin definir: si para mañana se suma un botón de alerta más violento.'],
   en:['Collider: make it bigger on all buttons.','Console: going to the console always grabs a button. If you\'re looking at one and there\'s nothing else to grab, the click presses it.','Lever: usable with a click, as well as the keyboard.','Top buttons: four of the same size, fairly large.','Front buttons: more tilted or facing forward so the icon is visible, with the console standing a bit more upright.','Text on press: small text saying what you activated, for example "Everything is okay activated", without the emoji.','"Everything is okay" sign: fixed above the cockpit door, for passengers. It can blink and change phrases, without scrolling like a marquee.','Seat belts: add the button that tells passengers to put them on.','Masks: hide the button; everything else stays.','Undecided: whether a more violent alert button is added for tomorrow.']};
@@ -1529,7 +1606,7 @@ const col=(w)=>`${w+1}`; // week w -> grid column index
 const DOW={es:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']};
 const MO3={es:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'], en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
 const START=new Date(2026,9,26); // lunes 26 Oct 2026
-const HOLIDAYS={'2026-12-25':{es:'Navidad',en:'Christmas'}, '2027-01-01':{es:'Año Nuevo',en:'New Year'}};
+const HOLIDAYS={'2026-12-08':{es:'Feriado',en:'Holiday'}, '2026-12-25':{es:'Navidad',en:'Christmas'}, '2027-01-01':{es:'Año Nuevo',en:'New Year'}};
 const iso=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function weekDays(w){ const a=[]; const b=new Date(START); b.setDate(b.getDate()+(w-1)*7); for(let i=0;i<7;i++){ const d=new Date(b); d.setDate(d.getDate()+i); a.push(d);} return a; }
 // ---- day-precise positioning with per-week horizontal expansion ----
@@ -1571,13 +1648,18 @@ const PROD='linear-gradient(90deg,#7e8796,#aab2bf)';
 const PHASES=[{k:'vfx',cls:'def',es:'Implementación (mecánicas + feedback)',en:'Implementation (mechanics + feedback)',grad:COLOR.def},{k:'snd',cls:'snd',es:'Variantes (ajustes 2º playtest + 2 h 50)',en:'Variants (2nd-playtest fixes + 2 h 50)',grad:SND}];
 let expandedLv=new Set();
 let collapsedGrp=new Set();
+let calArch=false; // true = calendario archivado (por modos)
+const calGroups=()=>calArch?GROUPS_ARCH:GROUPS, grpKey=gi=>(calArch?'a':'n')+gi;
 const STAGEDEF=[{k:'exp',es:'Layout',en:'Layout',cls:'dev'},{k:'vfx',es:'Implementación',en:'Implementation',cls:'def'},{k:'snd',es:'Variantes',en:'Variants',cls:'snd'}];
 let visibleStages=new Set(STAGEDEF.map(s=>s.k));
 function renderFilter(){
+  const es=lang==='es', fb0=$('#filterbar'), arch=`<button class="fchip all" data-arch="1">${calArch?(es?'← Volver al calendario actual':'← Back to the current calendar'):(es?'📦 Ver calendario archivado (por modos)':'📦 See archived calendar (by modes)')}</button>`;
+  if(!calArch){ if(fb0) fb0.innerHTML=`<span class="flabel"><span class="sw art"></span> ${es?'3D y ajustes':'3D and fixes'}</span><span class="flabel"><span class="sw dev"></span> ${es?'Jugabilidad':'Gameplay'}</span><span class="flabel"><span class="sw mkt"></span> ${es?'Ajustes después del test':'Fixes after the test'}</span><span class="flabel"><span class="sw" style="background:${PROD}"></span> ${es?'A decidir el 22 Dic':'To decide on Dec 22'}</span>`+arch; return; }
   const allOn=visibleStages.size===STAGEDEF.length;
   let h=`<span class="flabel">${lang==='es'?'Ver etapas:':'Show stages:'}</span>`;
   STAGEDEF.forEach(s=>{ const on=visibleStages.has(s.k); h+=`<button class="fchip ${on?'on':'off'}" data-stage="${s.k}"><span class="sw ${s.cls}"></span>${on?'👁':'🚫'} ${lang==='es'?s.es:s.en}</button>`; });
   h+=`<button class="fchip all ${allOn?'on':''}" data-stage="__all">${lang==='es'?'Ver todo':'Show all'}</button>`;
+  h+=`<span class="flabel">${es?'📦 Calendario archivado: el plan por modos, como estaba hasta el 4 Dic.':'📦 Archived calendar: the plan by modes, as it was until Dec 4.'}</span>`+arch;
   const fb=$('#filterbar'); if(fb) fb.innerHTML=h;
 }
 function applyExpanded(){
@@ -1832,8 +1914,8 @@ function render(){
 
   // rows
   let html='';
-  GROUPS.forEach((g,gi)=>{
-    const collapsed=collapsedGrp.has(gi);
+  calGroups().forEach((g,gi)=>{
+    const collapsed=collapsedGrp.has(grpKey(gi));
     html+=`<div class="grid24"><div class="grpTitle" data-grp="${gi}"><span class="gt"><span class="gcaret">${collapsed?'▸':'▾'}</span>${lang==='es'?g.es:g.en}</span></div></div>`;
     if(collapsed) return;
     if(g.kind==='mile'){
@@ -1888,7 +1970,8 @@ function render(){
         if(t.pending){ // fila sin barra (pendiente, sin tiempo de desarrollo)
           html+=`<div class="grid24 row"><div class="name" style="color:var(--muted)" title="${label}">⏸ ${label}</div></div>`; return;
         }
-        html+=`<div class="grid24 row">`+drawBar(`${gi}_${ti}`, (t.sw-1)*7, (t.ew-1)*7+6, COLOR[t.cls||g.cls], label, null)+`<div class="name ${t.warn?'warn':''}" title="${label}">${label}</div></div>`;
+        if(t.segs){ html+=`<div class="grid24 row">`+t.segs.map((sg,si)=>drawBar(t.key+'_'+si, sg.ds, sg.de, sg.grad, lang==='es'?sg.es:sg.en, null, true)).join('')+`<div class="name" title="${label}">${label}</div></div>`; return; }
+        html+=`<div class="grid24 row">`+drawBar(t.key||`${gi}_${ti}`, t.s?dOff(t.s):(t.sw-1)*7, t.e?dOff(t.e):(t.ew-1)*7+6, t.grad==='prod'?PROD:COLOR[t.cls||g.cls], label, null)+`<div class="name ${t.warn?'warn':''}" title="${label}">${label}</div></div>`;
       });
     }
   });
@@ -1907,7 +1990,7 @@ function render(){
   $('#rows').innerHTML=html;
 
   // notes
-  $('#notes').innerHTML=NOTES.map(n=>{
+  $('#notes').innerHTML=(calArch?NOTES_ARCH:NOTES).map(n=>{
     const arr=lang==='es'?n.es:n.en;
     return `<div class="card ${n.cls}"><h3>${arr[0]}</h3><ul>${arr.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   }).join('');
@@ -1918,18 +2001,123 @@ function render(){
   $('#langBtn').textContent = lang==='es'?'EN':'ES';
 
   renderFilter();
+  renderRutas();
   applyExpanded();
   updateCountdown();
   updateMileAlert();
 }
 
-$('#filterbar').addEventListener('click',(e)=>{ const b=e.target.closest('.fchip'); if(!b) return; const s=b.dataset.stage;
+$('#filterbar').addEventListener('click',(e)=>{ const b=e.target.closest('.fchip'); if(!b) return; if(b.dataset.arch){ calArch=!calArch; calInit(); render(); return; } const s=b.dataset.stage;
   if(s==='__all') visibleStages=new Set(STAGEDEF.map(x=>x.k));
   else { visibleStages.has(s)?visibleStages.delete(s):visibleStages.add(s); if(visibleStages.size===0) visibleStages=new Set(STAGEDEF.map(x=>x.k)); }
   renderFilter(); applyExpanded();
 });
 // imagen de referencia plegable: se abre al hacer clic en "Ver referencia"
 const refImg=(src)=>src?`<details class="mref"><summary>${lang==='es'?'Ver referencia de lo que se quiere':'See reference of what we want'}</summary><img src="${src}" alt="${lang==='es'?'Referencia del interior de la nave':'Ship interior reference'}" loading="lazy"></details>`:'';
+// Rutas al 20 Dic: cuándo se hace el 3D y la jugabilidad de cada vehículo (sin responsables, pedido de Lu el 4 dic).
+// Barras y rombos en días: x entero = desde el inicio de ese día; «hasta» entero = hasta el final de ese día; decimales = parte del día.
+const RT_DAYS=[['2026-12-04','Vie','Fri',4],['2026-12-07','Lun','Mon',7],['2026-12-08','Mar','Tue',8,'fer'],['2026-12-09','Mié','Wed',9],['2026-12-10','Jue','Thu',10],['2026-12-11','Vie','Fri',11],['2026-12-14','Lun','Mon',14,'wk'],['2026-12-15','Mar','Tue',15],['2026-12-16','Mié','Wed',16],['2026-12-17','Jue','Thu',17],['2026-12-18','Vie','Fri',18],['2026-12-19','Sáb','Sat',19,'we'],['2026-12-20','Dom','Sun',20,'we']];
+// detalle de «Ajustes del 3 Dic» de De lujo: la lista de tareas del 3 dic (sin lo tachado; los cajones van en el Básico)
+const RT_LUJO={
+  es:[['En general',['Piden sushi.','Piden copitas que se llenan en un dispenser (espumante).','Antifaz: el pasajero lo pide, se lo llevás y se duerme. Si no, se enoja y se impacienta.','Pasajero con gases: se infla y hay que llevarlo a un sector flatulento. Si no, explota y muere.','Pasajeros que roncan: llevarlos a un sector de depósito y despertarlos con un toquecito.']],
+    ['Jacuzzi',['Piden subir o bajar la temperatura con un botón. Si te pasás, se hierven y flotan las patas.','Piden patitos de hule para jugar.']],
+    ['Pista de baile',['Sumar cabina de DJ.','Cambiar la música desde la cabina de DJ. Si no, se aburren, se pelean o explotan. Botón para animar a la gente.']],
+    ['Barra',['Sumar jeringas que se cargan con líquidos de colores.']],
+    ['Roturas',['La fuga de combustible se arregla con cinta.']],
+    ['Biomas',['Botón en cabina para que caigan las máscaras en el volcán (con calor, sed; con frío, mantas).']],
+    ['Jumbito',['Separar los asientos enfrentados y sacar los de atrás de la máquina de la barra, para que no estorben.','Que no haya puerta a la nada.']],
+    ['Para todos los aviones',['Quitar la posibilidad de pegar: el pasajero enojado es el que ataca, no los jugadores primero. Sumar gestos amistosos: palmadita, manos en los hombros, palmadita en la espalda y pulgar arriba.','Cambiar el lanzallamas por uno con forma de mochila, para no confundirlo con el matafuegos.','A revisar: vibración cuando llevás cajas.','Recarga del arma.']]],
+  en:[['General',['They ask for sushi.','They ask for glasses filled from a dispenser (sparkling wine).','Sleep mask: the passenger asks for it, you bring it and they fall asleep. If not, they get angry and impatient.','Gassy passenger: they inflate and you must take them to a flatulence area. If not, they explode and die.','Snoring passengers: take them to a storage area and wake them with a little tap.']],
+    ['Jacuzzi',['They ask to raise or lower the temperature with a button. Overdo it and they boil, feet floating.','They ask for rubber ducks to play with.']],
+    ['Dance floor',['Add a DJ booth.','Change the music from the DJ booth. If not, they get bored, fight or explode. Button to hype the crowd.']],
+    ['Bar',['Add syringes filled with colored liquids.']],
+    ['Breakdowns',['The fuel leak is fixed with tape.']],
+    ['Biomes',['Cockpit button to drop the masks in the volcano (heat: thirst; cold: blankets).']],
+    ['Jumbito',['Split the facing seats and remove the ones behind the bar machine so they don’t get in the way.','No door to nowhere.']],
+    ['For every plane',['Remove hitting: the angry passenger attacks, not the players first. Add friendly gestures: pat, hands on shoulders, pat on the back and thumbs up.','Make the flamethrower backpack-shaped so it isn’t confused with the fire extinguisher.','To check: vibration when carrying boxes.','Weapon reloading.']]],
+};
+const RT_ROWS=[
+  {es:'De lujo (Jumbito)',en:'Deluxe (Jumbito)',bars:[
+    {c:'d3',a:0,b:1,es:'Ajustes del 3 Dic',en:'Dec 3 changes',tip:{es:'Lo que se pidió en la reunión del 3 Dic',en:'What was asked in the Dec 3 meeting',list:RT_LUJO}},
+    {c:'fix',a:4,b:5,es:'Ajustes del test',en:'Test fixes',tip:{es:'Ajustes del test',en:'Test fixes',p:{es:'Lo que salga del test del miércoles 9 a las 11:00.',en:'Whatever comes out of the Wednesday 9, 11:00 test.'}}}],
+   dia:[{x:3,es:'Test 11:00',en:'Test 11:00',tip:{es:'Mié 9 · 11:00 · Test',en:'Wed 9 · 11:00 · Test',p:{es:'Se prueban los ajustes de 3D y jugabilidad del de lujo y los cambios para todos los aviones.',en:'Testing the deluxe 3D and gameplay changes and the changes for every plane.'}}}]},
+  {es:'Carguero',en:'Cargo plane',bars:[
+    {c:'jug',a:5,b:7.4,es:'Jugabilidad nueva',en:'New gameplay',tip:{es:'Jugabilidad nueva del carguero',en:'New cargo-plane gameplay',p:{es:'El carguero está hecho, pero hoy solo se cargan cajas. No hay pasajeros: hay que sumar algo para que el vuelo sea divertido. Sale de la reunión de ideas del jueves 10.',en:'The cargo plane is built, but today you only load boxes. There are no passengers: it needs something that makes the flight fun. Comes from the Thursday 10 ideas meeting.'}}}],
+   dia:[{x:4,es:'Reunión 15:00',en:'Meeting 15:00',tip:{es:'Jue 10 · 15:00 · Reunión de ideas',en:'Thu 10 · 15:00 · Ideas meeting',p:{es:'Bajar ideas de lo que puede pasar en la jugabilidad del carguero, que no tiene pasajeros.',en:'Brainstorm what can happen in the cargo plane’s gameplay, with no passengers.'}}},
+        {x:7.8,es:'Test 16:00',en:'Test 16:00',tip:{es:'Mar 15 · 16:00 · Test del carguero',en:'Tue 15 · 16:00 · Cargo plane test'}}]},
+  {es:'Básico con business',en:'Basic with business',bars:[
+    {c:'d3',a:3,b:4,es:'3D desde el básico',en:'3D from the basic',tip:{es:'3D',en:'3D',p:{es:'Este avión todavía no existe: se arma desde el básico, con la parte de adelante como business.',en:'This plane doesn’t exist yet: it’s built from the basic, with business class at the front.'}}},
+    {c:'jug',a:5,b:5,es:'Jugabilidad economy y business',en:'Economy & business gameplay',tip:{es:'Jugabilidad economy y business',en:'Economy and business gameplay',p:{es:'Sumar cosas diferenciales del de lujo para que pidan en business y que pasen con los pasajeros. La semana cierra con el 3D y los pedidos aplicados.',en:'Add standout things from the deluxe plane for business passengers to ask for and to happen with them. The week ends with the 3D and the requests in.'}}}]},
+  {es:'Jumbo Family Size',en:'Jumbo Family Size',bars:[
+    {c:'d3',a:4,b:5,es:'Ajustes de 3D',en:'3D fixes',tip:{es:'Ajustes de 3D',en:'3D fixes',list:{es:[['Qué hay que arreglar',['Problemas en la geometría de las ventanas.','Elementos mal ubicados, como la mesa del café.']]],en:[['What needs fixing',['Problems in the window geometry.','Misplaced elements, like the coffee table.']]]}}},
+    {c:'jug',a:6,b:7,es:'Jugabilidad 1ª clase',en:'1st class gameplay',tip:{es:'Jugabilidad de primera clase',en:'First class gameplay',p:{es:'Cosas del de lujo que pasan en primera clase:',en:'Deluxe-plane things that happen in first class:'},list:{es:[['Pedidos',['Piden sushi.','Piden bebidas en copitas.','Piden máscaras para dormir.']],['Pasajeros',['Algunos roncan.']]],en:[['Requests',['They ask for sushi.','They ask for drinks in glasses.','They ask for sleep masks.']],['Passengers',['Some of them snore.']]]}}}]},
+  {es:'Básico 3 y 2 filas',en:'Basic 3 and 2 rows',bars:[
+    {c:'d3',a:6,b:6,es:'3D',en:'3D',tip:{es:'3D',en:'3D',p:{es:'Todavía no existe: se arma a partir del básico.',en:'Doesn’t exist yet: built from the basic.'}}},
+    {c:'jug',a:7,b:8,es:'Ajustes 3D y aplicar jugabilidad',en:'3D fixes and gameplay',tip:{es:'Ajustes de 3D y jugabilidad',en:'3D fixes and gameplay',p:{es:'La jugabilidad es igual que la del básico.',en:'Same gameplay as the basic.'}}}]},
+  {es:'Submarino',en:'Submarine',bars:[
+    {c:'d3',a:4,b:4,es:'Más luz',en:'More light',tip:{es:'Más luz',en:'More light',p:{es:'Está demasiado oscuro adentro. Tiene que estar listo para la reunión del viernes 11.',en:'It’s too dark inside. Must be ready for the Friday 11 meeting.'}}},
+    {c:'jug',a:6,b:7,es:'Ajustes de jugabilidad',en:'Gameplay fixes',tip:{es:'Ajustes de jugabilidad',en:'Gameplay fixes',p:{es:'Aplicar lo que se decida en la reunión del viernes 11.',en:'Apply what’s decided in the Friday 11 meeting.'}}}],
+   dia:[{x:5,es:'Reunión',en:'Meeting',tip:{es:'Vie 11 · Reunión de jugabilidad',en:'Fri 11 · Gameplay meeting',p:{es:'Probar el submarino, ya con más luz, y debatir qué queda, qué se agrega y qué se quita.',en:'Play the submarine, with the extra light, and discuss what stays, what’s added and what’s removed.'}}}]},
+  {es:'Nave espacial',en:'Spaceship',bars:[
+    {c:'jug',a:7,b:8,es:'Ajustes de jugabilidad',en:'Gameplay fixes',tip:{es:'Ajustes de jugabilidad',en:'Gameplay fixes',p:{es:'Aplicar lo que se decida en la reunión del lunes 14.',en:'Apply what’s decided in the Monday 14 meeting.'}}}],
+   dia:[{x:6,es:'Reunión',en:'Meeting',tip:{es:'Lun 14 · Reunión de jugabilidad',en:'Mon 14 · Gameplay meeting',p:{es:'Revisar la jugabilidad: todavía no está claro qué hay que ajustar.',en:'Review the gameplay: it’s not clear yet what needs fixing.'}}}]},
+  {es:'Básico',en:'Basic',bars:[
+    {c:'d3',a:0,b:1,es:'3D: cajones de la bodega',en:'3D: hold drawers',tip:{es:'Cajones de la bodega',en:'Hold drawers',p:{es:'Bodega del avión clásico: cajones que se abren, con lanzallamas, jetpack y armas adentro.',en:'Classic plane hold: drawers that open, with flamethrowers, jetpacks and weapons inside.'}}}],
+   dia:[{x:3,es:'Test 11:00',en:'Test 11:00',tip:{es:'Mié 9 · 11:00 · Test',en:'Wed 9 · 11:00 · Test'}}]},
+  {es:'Misiones de la ruta',en:'Route missions',bars:[
+    {c:'jug',a:6.45,b:8,es:'Implementar misiones',en:'Build missions',tip:{es:'Implementar misiones',en:'Build missions',p:{es:'Lo que se defina en la reunión del lunes 14.',en:'What’s defined in the Monday 14 meeting.'}}},
+    {c:'fix',a:10,b:10,es:'Ajustes',en:'Fixes',tip:{es:'Ajustes de misiones',en:'Mission fixes',p:{es:'Margen para ajustar lo que salga del test del jueves 17.',en:'Room to fix what comes out of the Thursday 17 test.'}}}],
+   dia:[{x:6.22,es:'Reunión',en:'Meeting',tip:{es:'Lun 14 · Reunión de misiones',en:'Mon 14 · Missions meeting',p:{es:'Con la jugabilidad de los vehículos definida: qué misiones puede haber y cómo interfieren en la jugabilidad de la ruta.',en:'With every vehicle’s gameplay defined: which missions there can be and how they affect the route’s gameplay.'}}},
+        {x:9,es:'Test',en:'Test',tip:{es:'Jue 17 · Test de misiones',en:'Thu 17 · Missions test'}}]},
+  {es:'Todas las rutas',en:'All routes',bars:[
+    {c:'mar',a:11,b:12,es:'Margen',en:'Buffer'}],
+   dia:[{x:10,es:'Test 11:00',en:'Test 11:00',tip:{es:'Vie 18 · 11:00 · Test de las 8 rutas',en:'Fri 18 · 11:00 · Test of the 8 routes',p:{es:'Toda la jugabilidad y la estructura del juego, completa y básica.',en:'All the gameplay and game structure, complete and basic.'}}}]},
+];
+const RT_KEY={es:[['Mié 9 · 11:00','test del de lujo y del básico'],['Jue 10 · 15:00','reunión de ideas del carguero'],['Vie 11','reunión para debatir la jugabilidad del submarino, jugándolo (con la luz ya arreglada)'],['Lun 14','reunión de revisión de jugabilidad de la nave espacial'],['Lun 14','reunión de misiones: qué misiones hay y cómo cambian la jugabilidad de cada ruta'],['Mar 15 · 16:00','test del carguero'],['Jue 17','test de las misiones (vie 18 queda para ajustarlas)'],['Vie 18 · 11:00','test de las 8 rutas']],
+  en:[['Wed 9 · 11:00','deluxe and basic test'],['Thu 10 · 15:00','cargo plane ideas meeting'],['Fri 11','meeting to discuss the submarine’s gameplay, playing it (with the light already fixed)'],['Mon 14','spaceship gameplay review meeting'],['Mon 14','missions meeting: which missions there are and how they change each route’s gameplay'],['Tue 15 · 16:00','cargo plane test'],['Thu 17','missions test (Fri 18 is left to fix them)'],['Fri 18 · 11:00','test of the 8 routes']]};
+function renderRutas(){
+  const body=document.getElementById('rtBody'); if(!body) return;
+  const es=lang==='es', L=o=>es?o.es:o.en, N=RT_DAYS.length;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const d=new Date(), today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const pct=x=>(x/N*100)+'%';
+  const cols=()=>RT_DAYS.map(x=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}"></div>`).join('');
+  RT_TIPS.length=0;
+  const tipAttr=t=>{ if(!t) return ''; RT_TIPS.push(t); return ` data-tip="${RT_TIPS.length-1}" tabindex="0"`; };
+  let h=`<p class="rtsub">${es?'Cuándo se hace la jugabilidad y los ajustes de cada vehículo para tener la estructura del juego completa y básica.':'When each vehicle’s gameplay and fixes get done, to have the game structure complete and basic.'}</p><div class="rtscroll"><div class="rtg">`;
+  h+=`<div class="rtrow rthead"><div class="rtname">${es?'Diciembre':'December'}</div><div class="rttrack">${RT_DAYS.map(x=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}">${es?x[1]:x[2]}<b>${x[3]}</b>${x[4]==='fer'?(es?'feriado':'holiday'):''}</div>`).join('')}</div></div>`;
+  RT_ROWS.forEach(r=>{
+    h+=`<div class="rtrow"><div class="rtname">${esc(L(r))}</div><div class="rttrack">${cols()}`;
+    r.bars.forEach(b=>{ const end=(b.b%1)?b.b:b.b+1; h+=`<div class="rtbar ${b.c}${end-b.a<=1?' nar':''}" style="left:calc(${pct(b.a)} + 4px);width:calc(${pct(end-b.a)} - 8px)"${tipAttr(b.tip)}>${esc(L(b))}</div>`; });
+    (r.dia||[]).forEach(m=>{ const x=(m.x%1)?m.x:m.x+.5; h+=`<div class="rtdia" style="left:${pct(x)}"${tipAttr(m.tip)}><i></i><span>${esc(L(m))}</span></div>`; });
+    h+=`</div></div>`;
+  });
+  h+=`</div></div>`;
+  h+=`<div class="rtleg"><span><i class="rtbar d3" style="position:static;height:12px;padding:0;box-shadow:none"></i>${es?'3D y ajustes':'3D and fixes'}</span><span><i class="rtbar jug" style="position:static;height:12px;padding:0;box-shadow:none"></i>${es?'Jugabilidad':'Gameplay'}</span><span><i class="rtbar fix" style="position:static;height:12px;padding:0;box-shadow:none"></i>${es?'Ajustes después del test':'Fixes after the test'}</span><span><i class="dm"></i>${es?'Test o reunión':'Test or meeting'}</span><span><i style="background:var(--gridStrong)"></i>${es?'Margen':'Buffer'}</span><span><i style="background:repeating-linear-gradient(45deg,transparent,transparent 3px,var(--gridStrong) 3px,var(--gridStrong) 6px)"></i>${es?'Feriado':'Holiday'}</span><span><i style="background:var(--today);border:1px solid var(--todayLine)"></i>${es?'Hoy':'Today'}</span></div>`;
+  h+=`<p class="rthint">${es?'Pasá el cursor por una barra con ⓘ o por un rombo para ver el detalle.':'Hover a bar with ⓘ or a diamond to see the details.'}</p>`;
+  h+=`<div class="rtkey">${L(RT_KEY).map(([a,b])=>`<div><b>◆ ${a}</b> ${b}</div>`).join('')}</div>`;
+  body.innerHTML=h;
+}
+const RT_TIPS=[];
+(function(){
+  const tip=document.createElement('div'); tip.id='rtTip'; tip.hidden=true; document.body.appendChild(tip);
+  const html=t=>{ const es=lang==='es', L=o=>es?o.es:o.en;
+    let s=`<div class="tt">${L(t)}</div>`;
+    if(t.p) s+=`<p>${L(t.p)}</p>`;
+    if(t.list) s+=L(t.list).map(([sec,items])=>`<div class="ts">${sec}</div><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`).join('');
+    return s; };
+  const show=el=>{ const t=RT_TIPS[+el.dataset.tip]; if(!t) return; tip.innerHTML=html(t); tip.hidden=false;
+    const r=el.getBoundingClientRect(), w=tip.offsetWidth, hh=tip.offsetHeight;
+    let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8), y=r.bottom+8;
+    if(y+hh>innerHeight-8) y=Math.max(8,r.top-hh-8);
+    tip.style.left=x+'px'; tip.style.top=y+'px'; };
+  const hide=()=>{ tip.hidden=true; };
+  document.addEventListener('mouseover',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); else hide(); });
+  document.addEventListener('focusin',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); });
+  document.addEventListener('focusout',hide);
+  document.addEventListener('click',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); else hide(); });
+  window.addEventListener('scroll',hide,true);
+})();
 function renderMeetings(){
   const body=$('#meetBody'); if(!body) return;
   const optLbl=lang==='es'?'Opcionales (no imprescindible)':'Optional (not required)';
@@ -2007,6 +2195,8 @@ function renderSummary(){
     t.ph.forEach((win,i)=>stages.push({k:PHASES[i].k+'_'+t.key,lbl:es?PHASES[i].es:PHASES[i].en,ds:(win[0]-1)*7,de:(win[1]-1)*7+4}));
     stages.forEach(st=>{ const [a,b]=curOff(st.k,st.ds,st.de); if(a<=todayOff&&todayOff<=b){ const id=st.lbl+b; (byStage[id]=byStage[id]||{lbl:st.lbl,end:b,modes:[]}).modes.push(es?t.es:t.en); } });
   }));
+  GROUPS.filter(g=>g.kind==='bars'&&g.sum_es).forEach(g=>g.tasks.forEach(t=>{ if(!t.s||t.nosum) return;
+    const [a,b]=curOff(t.key,dOff(t.s),dOff(t.e)); if(a<=todayOff&&todayOff<=b){ const lbl=es?g.sum_es:g.sum_en, id=lbl+b; (byStage[id]=byStage[id]||{lbl,end:b,modes:[]}).modes.push(es?t.es:t.en); } }));
   const running=Object.values(byStage).map(x=>`<div class="sumstage"><span class="sumwhen run">${until(x.end)}</span><span class="sumtitle">${x.lbl}</span><span class="modes">${x.modes.join(', ')}</span></div>`).join('');
   const todayLbl=now.toLocaleDateString(es?'es-AR':'en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const grid=(list,empty)=>list.length?`<div class="sumgrid">${list.map(card).join('')}</div>`:`<div class="sumtoday">${empty}</div>`;
@@ -3093,6 +3283,7 @@ function showView(v){ if(/^bio-/.test(v)) sbIdeas(true);
   else if(v.startsWith('bio-')) renderBiome(v.slice(4));
   else if(v==='guion') renderScript();
   else if(v==='calendar') applyExpanded();
+  else if(v==='rutas') renderRutas();
   else if(v==='galeria') loadGallery();
 }
 // Galería de ítems: página aparte en galeria/ (en el archivo local, la carpeta del repo); se carga la primera vez que se abre
@@ -3127,7 +3318,7 @@ if(EDITABLE && $('#pubBtn')){ $('#pubBtn').style.display=''; $('#sidebar').class
 $('#weeks').addEventListener('click',(e)=>{ const c=e.target.closest('.cell.wk'); if(!c) return; const w=+c.dataset.w; expandedWk.has(w)?expandedWk.delete(w):expandedWk.add(w); render(); });
 $('#rows').addEventListener('click',(e)=>{
   const gt=e.target.closest('.grpTitle');
-  if(gt){ const gi=+gt.dataset.grp; collapsedGrp.has(gi)?collapsedGrp.delete(gi):collapsedGrp.add(gi); render(); return; }
+  if(gt){ const gk=grpKey(+gt.dataset.grp); collapsedGrp.has(gk)?collapsedGrp.delete(gk):collapsedGrp.add(gk); render(); return; }
   const n=e.target.closest('.lvlname');
   if(n){ const k=n.dataset.lvl; expandedLv.has(k)?expandedLv.delete(k):expandedLv.add(k); applyExpanded(); }
 });
@@ -3153,19 +3344,30 @@ $('#themeBtn').onclick=()=>{
   $('#themeBtn').textContent = lang==='es'?$('#themeBtn').dataset.es:$('#themeBtn').dataset.en;
   const gf=$('#galFrame'); if(gf.src && gf.contentWindow) gf.contentWindow.postMessage({bananaTheme:d?'dark':'light'},'*');
 };
+// barras de los 8 vehículos: segmentos y rango desde «Rutas al 20 Dic» (días enteros)
+GROUPS.forEach(g=>g.tasks.forEach(t=>{ if(t.rt==null) return; const r=RT_ROWS[t.rt], day=x=>dOff(RT_DAYS[Math.floor(x)][0]);
+  t.es=r.es; t.en=r.en;
+  t.segs=r.bars.filter(b=>b.c!=='mar').map(b=>({ds:day(b.a), de:day(b.b), grad:{d3:COLOR.art,jug:COLOR.dev,fix:COLOR.mkt}[b.c], es:b.es, en:b.en}));
+  t.s=offToIso(Math.min(...t.segs.map(x=>x.ds))); t.e=offToIso(Math.max(...t.segs.map(x=>x.de))); }));
 // (prueba) arrancar con todos los modos desplegados en sus 4 fases
-GROUPS.forEach(g=>{ if(g.kind==='levels') g.tasks.forEach(t=>{ if(!t.blocked) expandedLv.add(t.key); }); });
-// por defecto, desplegar (mostrar días) las semanas con milestones o tareas de modos — se pueden colapsar con un clic
+GROUPS_ARCH.forEach(g=>{ if(g.kind==='levels') g.tasks.forEach(t=>{ if(!t.blocked) expandedLv.add(t.key); }); });
+// por defecto, desplegar (mostrar días) las semanas con milestones o tareas — se pueden colapsar con un clic
 const wkOf=(iso)=>Math.floor(dOff(iso)/7)+1;
-GROUPS.forEach(g=>{
-  if(g.kind==='mile') g.tasks.forEach(t=>{ if(t.d) expandedWk.add(wkOf(t.d)); });
-  if(g.kind==='levels') g.tasks.forEach(t=>{
-    if(t.aStart){ for(let w=wkOf(t.aStart); w<=wkOf(t.aEnd); w++) expandedWk.add(w); }
-    if(t.ph) t.ph.forEach(win=>{ for(let w=win[0]; w<=win[1]; w++) expandedWk.add(w); });
+function calInit(){
+  expandedWk=new Set();
+  calGroups().forEach(g=>{
+    if(g.kind==='mile') g.tasks.forEach(t=>{ if(t.d) expandedWk.add(wkOf(t.d)); });
+    if(g.kind==='bars') g.tasks.forEach(t=>{ if(t.segs){ for(let w=wkOf(t.s); w<=wkOf(t.e); w++) expandedWk.add(w); } });
+    if(g.kind==='levels') g.tasks.forEach(t=>{
+      if(t.aStart){ for(let w=wkOf(t.aStart); w<=wkOf(t.aEnd); w++) expandedWk.add(w); }
+      if(t.ph) t.ph.forEach(win=>{ for(let w=win[0]; w<=win[1]; w++) expandedWk.add(w); });
+    });
   });
-});
+}
+calInit();
 // grupos colapsados por defecto (se abren con un clic)
-GROUPS.forEach((g,gi)=>{ if(g.collapsed) collapsedGrp.add(gi); });
+GROUPS.forEach((g,gi)=>{ if(g.collapsed) collapsedGrp.add('n'+gi); });
+GROUPS_ARCH.forEach((g,gi)=>{ if(g.collapsed) collapsedGrp.add('a'+gi); });
 loadState().then(()=>{ render(); renderTasks(); renderSummary(); renderScript();
   // la Estructura tenía cambios locales más nuevos que lo guardado: se suben
   if(EDITABLE && scriptState && scriptState.ts && remote.base && (!lastPublished || scriptState.ts>lastPublished) && J(scriptState)!==J(remote.base.script)){ markDirty(); return; }
