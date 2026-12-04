@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04T19:36:46.014Z",
+  "updated": "2026-12-04T19:37:13.278Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -357,7 +357,8 @@
       "done": true
     },
     "tgtfdhb": {
-      "who": "AGEZMA"
+      "who": "AGEZMA",
+      "del": true
     },
     "t5k7611": {
       "done": false
