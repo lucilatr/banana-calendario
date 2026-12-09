@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T15:49:25.309Z",
+  "updated": "2026-12-09T15:50:05.263Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -390,46 +390,70 @@
       "tested": true
     },
     "t640d16": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "tetc9ik": {
       "done": true
     },
     "t1kg47s9": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "ts3uvz3": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t1e9ykr4": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t3bb46z": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "ton2n8i": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t1m71w9p": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "ts03t87": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "tzdyfge": {
       "done": true
     },
     "t1toen78": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t14nh2rx": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t3kszra": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "tgd9wxj": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t126udix": {
       "done": true,
@@ -445,16 +469,30 @@
       "testedAt": "2026-12-09"
     },
     "t1ku1cxn": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t1wvsj7d": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
     },
     "t1mpbskv": {
       "done": true
     },
     "twjvko8": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-09"
+    },
+    "t1m9w27h": {
+      "tested": true,
+      "testedAt": "2026-12-09"
+    },
+    "tfcck0p": {
+      "tested": true,
+      "testedAt": "2026-12-09"
     }
   },
   "script": {
