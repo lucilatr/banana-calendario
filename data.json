@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:04:48.896Z",
+  "updated": "2026-12-09T20:05:26.858Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2489,6 +2489,15 @@
       "6d0": {
         "xp": 8.25,
         "row": 6
+      },
+      "nmxgk59fk": {
+        "nu": "bar",
+        "row": 1,
+        "c": "fix",
+        "a": 10,
+        "e": 11,
+        "es": "Ajustes",
+        "en": ""
       }
     }
   }
