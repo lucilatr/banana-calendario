@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T16:11:23.295Z",
+  "updated": "2026-12-09T16:11:48.460Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -552,7 +552,29 @@
     "t1f02hv7": {
       "txt": {
         "es": "Zona de abajo del avión de lujo: bajar el piso para ganar altura"
-      }
+      },
+      "ord": 6
+    },
+    "t1q22o2h": {
+      "ord": 0
+    },
+    "t1384jxd": {
+      "ord": 1
+    },
+    "t1lx8jqv": {
+      "ord": 2
+    },
+    "tzcy5ud": {
+      "ord": 3
+    },
+    "tpwkjfk": {
+      "ord": 4
+    },
+    "txckuti": {
+      "ord": 5
+    },
+    "t4fcrvf": {
+      "ord": 7
     }
   },
   "script": {
