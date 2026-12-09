@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T16:08:06.685Z",
+  "updated": "2026-12-09T16:08:13.336Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -510,7 +510,8 @@
       "who": "VALEN"
     },
     "t7j0dio": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "ord": 0
     },
     "t1f42vvy": {
       "prio": false
@@ -522,13 +523,16 @@
       "prio": false
     },
     "t1k3yho": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "ord": 1
     },
     "t16jiyr1": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "ord": 2
     },
     "t127i5qj": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "ord": 3
     }
   },
   "script": {
