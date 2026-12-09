@@ -368,6 +368,8 @@
   .sumwhen.now{background:var(--todayLine);color:#1d2330;}
   .sumwhen.run{background:var(--c-dev-a);}
   .sumtitle{font-weight:700;font-size:15px;line-height:1.35;}
+  .sumremind{margin:14px 0 4px;padding:12px 16px;border:1px solid var(--grid);border-left:4px solid #f59e0b;border-radius:10px;background:rgba(245,158,11,.08);}
+  .sumremind ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;}
   .sumcard ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5;}
   .sumsub{margin-top:-8px;font-size:13px;color:var(--muted);}
   .sumnote{padding-left:10px;border-left:3px solid var(--grid);font-size:13px;line-height:1.45;color:var(--muted);}
@@ -1175,10 +1177,11 @@ const TASKS={
   prio:[
     // reunión del 9 Dic: ordenar el avión de lujo (también en el Calendar, antes del 18)
     {es:"Ordenar el avión de lujo (9 Dic)", en:"Sort out the deluxe plane (Dec 9)", test:true, items:[
-      ["Armar el sector de cocina con toda la comida. Suma los antifaces y las mantas.", "Set up the kitchen area with all the food. It also holds the sleep masks and blankets.", "9 Dic"],
-      ["Armar el sector de herramientas, en el que se resalte la que necesitás.", "Set up the tools area, highlighting the one you need.", "9 Dic"],
-      ["Barra: que haya solo tragos. Quitar todo lo que sea comida y los antifaces.", "Bar: drinks only. Remove all the food and the sleep masks.", "9 Dic"],
-      ["Limpiar y sintetizar los mensajes y alertas en pantalla.", "Clean up and condense the on-screen messages and alerts.", "9 Dic"]]},
+      ["Sector de cocina: abajo adelante (la parte que es como una bodega vacía), un lugar cerrado. Adentro: sushi, cafeteras, bebidas y champagne, más los antifaces y las mantas.", "Kitchen area: downstairs at the front (the part that is like an empty hold), an enclosed space. Inside: sushi, coffee makers, drinks and champagne, plus the sleep masks and blankets.", "9 Dic", "VALEN"],
+      ["Sector de herramientas: abajo atrás, con la máquina de comprar. La que necesitás se resalta solo cuando hace falta (por ejemplo, la cinta en una fuga).", "Tools area: downstairs at the back, with the shop machine. The one you need is highlighted only when it's needed (e.g. the tape for a leak).", "9 Dic", "VALEN"],
+      ["Barra de arriba: solo tragos y champagne. Sacar la comida, los antifaces y el dispenser de espumante (hace ruido).", "Upstairs bar: drinks and champagne only. Remove the food, the sleep masks and the sparkling wine dispenser (it's noisy).", "9 Dic", "VALEN"],
+      ["Volcar los textos del repo en una planilla (Banana_textos_en_pantalla_09-12.xlsx).", "Dump the repo texts into a sheet (Banana_textos_en_pantalla_09-12.xlsx).", "9 Dic", "VALEN", 1, "notest"],
+      ["Mensajes y alertas en pantalla: limpiar y sintetizar. Esperar la revisión de Germán de la planilla de textos.", "On-screen messages and alerts: clean up and condense. Wait for Germán's review of the text sheet.", "9 Dic", "VALEN"]]},
     // lista de Lu, 3 Dic: lo que están haciendo Valentín y Agustín (capturas de su lista). Lo tachado ya está hecho y va a «Para testear»
     {es:"En curso: en general (3 Dic)", en:"In progress: general (Dec 3)", test:true, items:[
       ["Piden sushi.", "They ask for sushi.", "3 Dic", "VALEN"],
@@ -1254,7 +1257,7 @@ const TASKS={
       ["Sacar el drop shadow de los carteles y probar un trazo más oscuro para que se lean mejor.", "Remove the drop shadow from the signs and try a darker stroke so they read better.", "9 Dic"],
       ["Jumbito: que subir la escalera al techo sea más rápido; ahora es muy lento.", "Jumbito: make climbing the ladder to the roof faster; it's very slow now.", "9 Dic"],
       ["Quitar todas las puertas que dicen «locked» y no se van a usar (las que van a la nada).", "Remove all the doors that say \"locked\" and won't be used (the ones leading nowhere).", "9 Dic", "VALEN"],
-      ["Que quede la puerta de abordaje, y poner adelante una puerta de emergencia roja que se pueda abrir según la misión que tengas.", "Keep the boarding door, and put a red emergency door at the front that can be opened depending on your mission.", "9 Dic"],
+      ["Que quede la puerta de abordaje, y poner adelante una puerta de emergencia roja (por ahora sin función).", "Keep the boarding door, and put a red emergency door at the front (no function for now).", "9 Dic", "VALEN"],
       ["Cosméticos: base de cosméticos estándar y la interfaz, con un botón de cosméticos a la derecha de Start new flight y Join by code, en el flujo actual.", "Cosmetics: a base of standard cosmetics and the interface, with a cosmetics button to the right of Start new flight and Join by code, in the current flow.", "9 Dic", "VALEN"],
       ["Hacer el avión clásico más ancho, de 3 a 10 y 2.", "Make the classic plane wider, from 3 to 10 and 2.", "9 Dic", "VALEN"],
       ["Otro avión clásico dividido solo en business y economy, con el mismo ancho de siempre.", "Another classic plane split only into business and economy, with the usual width.", "9 Dic", "VALEN"]]},
@@ -1350,11 +1353,13 @@ const TASKS={
       ["Arreglar la baranda blanca de la escalera, que queda muy bodoque.", "Fix the white stair railing, which looks very clunky.", "9 Dic"],
       ["Asientos de first class adelante y de business después, para tener variación.", "First class seats in front and business after, for variety.", "9 Dic"],
       ["Mejorar la iluminación de la barra: el elemento que está arriba de la barra.", "Improve the bar lighting: the element above the bar.", "9 Dic"],
-      ["Íconos más sintéticos. El de sushi, que sea un roll legible.", "Simpler icons. The sushi one should be a readable roll.", "9 Dic"],
-      ["Bodega del avión clásico: que los cajones tengan la misma estética que antes, poner ahí los objetos que ahora se agarran desde ahí y mover la máquina de comprar para que no interfiera al abrir los cajones.", "Classic plane hold: drawers with the same look as before, put the grabbable objects in them, and move the shop machine so it doesn't get in the way of opening the drawers.", "9 Dic"],
+      ["Ícono del sushi: que sea un roll legible (solo ese ícono).", "Sushi icon: make it a readable roll (only that icon).", "9 Dic", "VALEN"],
+      ["Bodega del avión clásico: cajones con la estética de antes, con los objetos adentro, y más chiquitos para que la máquina de comprar no moleste al abrirlos.", "Classic plane hold: drawers with the previous look, with the objects inside, and smaller so the shop machine doesn't get in the way when opening them.", "9 Dic", "VALEN"],
       ["Máscaras de oxígeno: trabajar el modelo y la animación de la caída.", "Oxygen masks: work on the model and the drop animation.", "9 Dic"],
-      ["El que lleva al bebé: animación con el bracito quieto (hoy camina y el bebé va volando).", "The passenger carrying the baby: animation with the arm held still (today they walk and the baby flies around).", "9 Dic", "VALEN"],
-      ["Recordar pedir a animación: animaciones de baile con diferencias entre pasajeros.", "Remember to ask the animation team: dance animations that differ between passengers.", "9 Dic"]]},
+      ["Luces del Jumbito: las lámparas (arriba de la barra y en otros lugares) no iluminan la barra ni el piso; que iluminen de verdad.", "Jumbito lights: the lamps (above the bar and elsewhere) don't light the bar or the floor; make them actually light.", "9 Dic", "VALEN"],
+      ["Fiesta: que no bailen todos igual (cada uno con otro ritmo y otra fase).", "Party: not everyone dancing the same (each with a different rhythm and phase).", "9 Dic", "VALEN"],
+      ["Pedorro desgasándose afuera: que pose como la ficha de la encuesta (de 3/4, cabeza a cámara con sonrisa de dientes, nube verde grande con espirales y plumas). Ficha: https://pub-1fd1ac33889d4659b8b9205ef2b41f91.r2.dev/comandas.html#/c/261106-30qq", "Gassy passenger deflating outside: pose like the survey card (3/4 view, head to camera with a toothy grin, big green cloud with spirals and feathers). Card: https://pub-1fd1ac33889d4659b8b9205ef2b41f91.r2.dev/comandas.html#/c/261106-30qq", "9 Dic", "VALEN"],
+      ["El que lleva al bebé: animación con el bracito quieto (hoy camina y el bebé va volando).", "The passenger carrying the baby: animation with the arm held still (today they walk and the baby flies around).", "9 Dic", "VALEN"]]},
     {es:'Todos los modos', en:'All modes', items:[
       ['Pasajeros gordos: hacer la textura sin abdominales.','Fat passengers: make the texture without abs.','10 Nov']]},
     {es:'Nave espacial', en:'Spaceship', items:[...stepItems('nave',0,11)]},
@@ -2261,6 +2266,10 @@ function renderMeetings(){
 }
 // ===== resumen: sale de MEETINGS y GROUPS (con las fechas arrastradas), se recalcula con la fecha de hoy =====
 // tareas que solo van en el resumen (no aparecen en el Gantt)
+// recordatorios para Lu: se ven arriba de todo en Resumen hasta que se borren de acá
+const SUM_REMINDERS=[
+  {es:'Pedir a animación: animaciones de baile con diferencias entre pasajeros (reunión del 9 Dic).', en:'Ask the animation team: dance animations that differ between passengers (Dec 9 meeting).'},
+];
 const SUM_TASKS=[
   {d:'2026-11-06', es:'Anuncio update demo', en:'Demo update announcement', subtitle_es:'(anuncio Steam y Discord)', subtitle_en:'(Steam and Discord announcement)',
     goal_es:['Opciones de pilotaje','Botones que activan alarmas, carteles y música','Botón para hablar por altoparlante','Limpiaparabrisas','Agarrar pasajeros y llevarlos a otro lado o tirarlos','3 bananas = 3 jeringas','Mejoras en la performance','Menús en chino arreglados','Radiación balanceada: easy 2 infectados / medium 4','Modo no shake','Agarrar y tirar partes de los cuerpos de los pasajeros con E'],
@@ -2300,7 +2309,8 @@ function renderSummary(){
   const running=Object.values(byStage).map(x=>`<div class="sumstage"><span class="sumwhen run">${until(x.end)}</span><span class="sumtitle">${x.lbl}</span><span class="modes">${x.modes.join(', ')}</span></div>`).join('');
   const todayLbl=now.toLocaleDateString(es?'es-AR':'en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const grid=(list,empty)=>list.length?`<div class="sumgrid">${list.map(card).join('')}</div>`:`<div class="sumtoday">${empty}</div>`;
-  body.innerHTML=`<div class="sumtoday">${todayLbl.charAt(0).toUpperCase()+todayLbl.slice(1)}</div>`
+  const remind=SUM_REMINDERS.length?`<div class="sumremind"><span class="sumtitle">📌 ${es?'Recordatorios':'Reminders'}</span><ul>${SUM_REMINDERS.map(r=>`<li>${es?r.es:r.en}</li>`).join('')}</ul></div>`:'';
+  body.innerHTML=`<div class="sumtoday">${todayLbl.charAt(0).toUpperCase()+todayLbl.slice(1)}</div>`+remind
     +`<h2 class="sumh">${es?'En qué tenemos que estar trabajando':'What we should be working on'}</h2>`
     +running
     +grid(week,es?'No hay reuniones ni hitos esta semana.':'No meetings or milestones this week.')
@@ -2364,7 +2374,7 @@ function renderTasks(){
     +`<button type="button" class="tksrcbtn" data-src>${tkShowSrc?(es?'Ocultar fechas':'Hide dates'):(es?'Ver fechas':'Show dates')}</button></div>`;
   b.classList.toggle('showsrc',tkShowSrc);
   // para testear en el próximo build: lo que ya está hecho en los grupos marcados con test
-  const tst=['prio','dev','art'].flatMap(h=>TASKS[h].filter(g=>g.test).flatMap(g=>g.items.filter(it=>isDone(it)&&mine(it))));
+  const tst=['prio','dev','art'].flatMap(h=>TASKS[h].filter(g=>g.test).flatMap(g=>g.items.filter(it=>isDone(it)&&mine(it)&&it[5]!=='notest')));
   // cada una se tilda cuando ya se probó en el build (taskState[id].tested, testedAt): sale de la ventanita y queda archivada en «Testeados en build», al final
   const tOk=it=>!!st(it).tested, tpend=tst.filter(it=>!tOk(it)), tdone=tst.filter(tOk);
   const tItem=(it,ok)=>{ const id=taskId(it[0]);
