@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:02:31.901Z",
+  "updated": "2026-12-09T20:03:06.086Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2454,7 +2454,10 @@
       },
       "2b1": {
         "a": 9,
-        "e": 10
+        "e": 10.5,
+        "es": "Jugabilidad economy y business - implementar",
+        "en": "Economy & business gameplay",
+        "c": "jug"
       },
       "2b0": {
         "a": 4,
