@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:01:54.777Z",
+  "updated": "2026-12-09T20:02:31.901Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2462,7 +2462,10 @@
       },
       "4b0": {
         "a": 4,
-        "e": 9
+        "e": 9,
+        "es": "3D desde el básico",
+        "en": "3D",
+        "c": "d3"
       }
     }
   }
