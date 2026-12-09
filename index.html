@@ -1040,6 +1040,11 @@ const GROUPS=[
    {key:'eb_lujo', rt:0}, {key:'eb_carguero', rt:1}, {key:'eb_business', rt:2}, {key:'eb_jumbo', rt:3}, {key:'eb_3y2', rt:4},
    {key:'eb_sub', rt:5}, {key:'eb_nave', rt:6}, {key:'eb_basico', rt:7}, {key:'eb_misiones', rt:8},
  ]},
+ // reunión del 9 Dic: el avión de lujo tiene demasiados eventos a la vez; primero se ordena en sectores y después se vuelve a probar
+ {kind:'bars', es:'AVIÓN DE LUJO · ordenar antes del 18 Dic', en:'DELUXE PLANE · sort out before Dec 18', cls:'dev', sum_es:'Ordenar el avión de lujo', sum_en:'Sort out the deluxe plane', tasks:[
+   {key:'lujo_sectores', s:'2026-12-10', e:'2026-12-15', es:'Armar los sectores: cocina, herramientas y barra (solo tragos)', en:'Set up the areas: kitchen, tools and bar (drinks only)'},
+   {key:'lujo_retest', s:'2026-12-16', e:'2026-12-16', cls:'mkt', es:'Probar de nuevo: ¿siguen siendo demasiados eventos? Qué limpiar según el vehículo', en:'Test again: still too many events? What to clean up per vehicle'},
+ ]},
  {kind:'bars', es:'ENERO A MARZO · se decide el 22 Dic', en:'JANUARY TO MARCH · decided Dec 22', cls:'dev', tasks:[
    {key:'eb_pulido', s:'2027-01-04', e:'2027-03-30', grad:'prod', es:'Pulido hasta el lanzamiento', en:'Polish until launch'},
  ]},
@@ -1168,6 +1173,12 @@ const NAVE_VALEN_REF='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXh
 const TASKS={
   // prioridad absoluta de los devs ahora (13 Nov): nave de Valen. Va arriba de todo en Tareas.
   prio:[
+    // reunión del 9 Dic: ordenar el avión de lujo (también en el Calendar, antes del 18)
+    {es:"Ordenar el avión de lujo (9 Dic)", en:"Sort out the deluxe plane (Dec 9)", test:true, items:[
+      ["Armar el sector de cocina con toda la comida. Suma los antifaces y las mantas.", "Set up the kitchen area with all the food. It also holds the sleep masks and blankets.", "9 Dic"],
+      ["Armar el sector de herramientas, en el que se resalte la que necesitás.", "Set up the tools area, highlighting the one you need.", "9 Dic"],
+      ["Barra: que haya solo tragos. Quitar todo lo que sea comida y los antifaces.", "Bar: drinks only. Remove all the food and the sleep masks.", "9 Dic"],
+      ["Limpiar y sintetizar los mensajes y alertas en pantalla.", "Clean up and condense the on-screen messages and alerts.", "9 Dic"]]},
     // lista de Lu, 3 Dic: lo que están haciendo Valentín y Agustín (capturas de su lista). Lo tachado ya está hecho y va a «Para testear»
     {es:"En curso: en general (3 Dic)", en:"In progress: general (Dec 3)", test:true, items:[
       ["Piden sushi.", "They ask for sushi.", "3 Dic", "VALEN"],
@@ -1236,6 +1247,14 @@ const TASKS={
       ['Sin definir: menos ventanas (una sola sección) y pasajeros en dos filas con espacio para moverse.','Undecided: fewer windows (a single section) and passengers in two rows with room to move.','13 Nov']]},
   ],
   dev:[
+    // feedback de la reunión del 9 Dic
+    {es:"Avión de lujo: feedback del 9 Dic", en:"Deluxe plane: Dec 9 feedback", test:true, prio:true, items:[
+      ["Ronquidos: quedan como están. Limpiar las onomatopeyas de los que se enojan y las Z de los que roncan.", "Snoring: stays as it is. Clean up the angry passengers' sound-effect symbols and the snorers' Zs.", "9 Dic"],
+      ["Que los pedos sean más estáticos y queden cerca del pasajero.", "Make the farts more static, staying near the passenger.", "9 Dic"],
+      ["Sacar el drop shadow de los carteles y probar un trazo más oscuro para que se lean mejor.", "Remove the drop shadow from the signs and try a darker stroke so they read better.", "9 Dic"],
+      ["Jumbito: que subir la escalera al techo sea más rápido; ahora es muy lento.", "Jumbito: make climbing the ladder to the roof faster; it's very slow now.", "9 Dic"],
+      ["Quitar todas las puertas que dicen «locked» y no se van a usar (las que van a la nada).", "Remove all the doors that say \"locked\" and won't be used (the ones leading nowhere).", "9 Dic", "VALEN"],
+      ["Que quede la puerta de abordaje, y poner adelante una puerta de emergencia roja que se pueda abrir según la misión que tengas.", "Keep the boarding door, and put a red emergency door at the front that can be opened depending on your mission.", "9 Dic"]]},
     // sync 20 Nov (recap de Santi); salió de Prioridad el 30 Nov porque cambió el plan
     {es:"Space (sync 20 Nov)", en:"Space (20 Nov sync)", items:[
       ["Vuelo con inercia total: si acelerás va cada vez más rápido; para frenar hay que compensar (y hasta podés ir para atrás).", "Full-inertia flight: accelerating keeps speeding up; to stop you must counter-thrust (you can even go backwards).", "20 Nov", "VALEN"],
@@ -1321,6 +1340,16 @@ const TASKS={
     {es:'Avión de lujo', en:'Luxury jet', items:stepItems('lujo',1)},
   ],
   art:[
+    // feedback de la reunión del 9 Dic
+    {es:"Avión de lujo y clásico: feedback del 9 Dic", en:"Deluxe and classic plane: Dec 9 feedback", test:true, prio:true, items:[
+      ["Zona de abajo del avión de lujo: bajar el piso para ganar altura y agregar luz.", "Deluxe plane downstairs: lower the floor to gain height and add light.", "9 Dic"],
+      ["Darle detalle al techo, que está muy plano y básico.", "Add detail to the ceiling, which is very flat and basic.", "9 Dic"],
+      ["Arreglar la baranda blanca de la escalera, que queda muy bodoque.", "Fix the white stair railing, which looks very clunky.", "9 Dic"],
+      ["Asientos de first class adelante y de business después, para tener variación.", "First class seats in front and business after, for variety.", "9 Dic"],
+      ["Mejorar la iluminación de la barra: el elemento que está arriba de la barra.", "Improve the bar lighting: the element above the bar.", "9 Dic"],
+      ["Íconos más sintéticos. El de sushi, que sea un roll legible.", "Simpler icons. The sushi one should be a readable roll.", "9 Dic"],
+      ["Bodega del avión clásico: que los cajones tengan la misma estética que antes, poner ahí los objetos que ahora se agarran desde ahí y mover la máquina de comprar para que no interfiera al abrir los cajones.", "Classic plane hold: drawers with the same look as before, put the grabbable objects in them, and move the shop machine so it doesn't get in the way of opening the drawers.", "9 Dic"],
+      ["Máscaras de oxígeno: trabajar el modelo y la animación de la caída.", "Oxygen masks: work on the model and the drop animation.", "9 Dic"]]},
     {es:'Todos los modos', en:'All modes', items:[
       ['Pasajeros gordos: hacer la textura sin abdominales.','Fat passengers: make the texture without abs.','10 Nov']]},
     {es:'Nave espacial', en:'Spaceship', items:[...stepItems('nave',0,11)]},
@@ -1618,20 +1647,49 @@ const MEETINGS=[
       {t:"Toward the end: test the new build.", fold:true, sub:["What's done from the Dec 1 match fixes (see «To test» in Tasks): 5 inventory slots on the big plane, softer drop shadow behind the health bar, and lights on attacking planes at night.","Plane adjustments Valentín has been making."]}]},
  ]},
  {date:'2026-12-09', dlabel_es:'Miércoles 9 de diciembre', dlabel_en:'Wednesday, December 9', items:[
-   {time:'11:00', es:'Testeo y progreso', en:'Playtest and progress', req:[], opt:[],
-    goal_es:["Jugar lo charlado el 3 Dic y ver el progreso."],
-    goal_en:["Play what was discussed on Dec 3 and see progress."],
+   {time:'11:00', es:'Testeo y progreso', en:'Playtest and progress', req:['Germán Heller','Valentín Frare','Jorge Tereso','Federico Carlini','Fernando Maldonado'], opt:[],
+    // goal: en Resumen, lo principal que salió de la reunión (transcript del 9 Dic)
+    goal_es:["Gustó mucho lo nuevo, pero hay demasiados eventos a la vez: ahora toca ordenar, simplificar y balancear el avión de lujo.","Tres sectores: comida (cocina), herramientas y tragos en la barra.","Limpiar y sintetizar los textos y alertas en pantalla.","Mañana 15:00: brainstorming del avión de carga."],
+    goal_en:["The new stuff went over well, but there are too many events at once: now it's about ordering, simplifying and balancing the deluxe plane.","Three areas: food (kitchen), tools, and drinks at the bar.","Clean up and condense the on-screen texts and alerts.","Tomorrow 3 pm: cargo plane brainstorm."],
+    decided_es:[
+     {t:"Lo que se probó y gustó", sub:["Cabina de DJ: cambiar la música y el botón de fiesta, con los pasajeros saltando y confeti.","Pasajero con gases: llevarlo al ala para que se desinfle es un acierto.","La tablita para cortar el sushi.","Lanzallamas con mochila: bien violento, con su animación.","La escalera para subir al techo.","Que caigan las máscaras de oxígeno suma narrativamente.","Federico: el avión roto de afuera, mucho mejor que el normal."]},
+     {t:"Ordenar y simplificar el avión de lujo (lo principal)", sub:["Gustó todo, pero hay demasiadas cosas a la vez: muchos eventos, alertas confusas y una lista de pedidos eterna. Federico se agobió y se mareó.","Ahora el trabajo es sintetizar, simplificar y balancear, para que todo lo agregado se entienda y fluya.","Tres lugares para buscar cosas: toda la comida en un sector de cocina, las herramientas en otro y la barra solo con tragos.","Cocina: con el cartel de sushi más grande y que no quede a oscuras al lado de la barra. Puede ir abajo, atrás, donde está la máquina de comprar (hoy esa zona está pelada).","Herramientas: un sector propio, así sabés dónde ir y ves resaltada la que necesitás (por ejemplo la cinta para la fuga de combustible).","Antifaces y mantas: cerca de la cocina y las herramientas, no en la barra.","Después de ordenar, probar si los elementos siguen siendo demasiados.","Sin definir: repartir pedidos y eventos entre distintos vuelos en vez de tener todo en el mismo (propuesta de Federico)."]},
+     {t:"Duración del vuelo", sub:["El vuelo duró unos 8 minutos porque se congelaron los alerones y no se podía girar.","Que el avión corra riesgo de caerse, pero que no se estire la partida: o ganás o perdés.","Los alerones congelados no se entendieron: no quedaba claro qué estaba pasando."]},
+     {t:"Textos y mensajes en pantalla", sub:["Limpiar y sintetizar los mensajes: hoy aparece de todo todo el tiempo. El de abajo es muy placeholder.","Lu arma una planilla o un volcado desde el repo con todos los textos que aparecen en pantalla. Germán se ofreció a revisarlos.","Sacar los drop shadows de los carteles, que manchan la pantalla. Probar con un trazo fino más oscuro alrededor del texto.","Íconos más sintéticos y lindos. El del sushi tiene que ser un sushi legible (un rol o tres)."]},
+     {t:"Look del avión de lujo", sub:["El techo se ve muy plano, como un sólido: darle algo de detalle.","La baranda de la escalera de afuera es un bloque blanco que rompe la vibra.","Abajo el techo queda muy bajo: bajar un poco el piso para ganar altura.","La zona de abajo (martillo y máquina de jeringas) está pelada y oscura: darle identidad y luz. El techo tiene luz pero no ilumina abajo.","Asientos: first adelante, business después, con variaciones para que no sean todos iguales.","La zona de adelante (escalera, mesa y asientos) no se siente premium.","La iluminación de la barra (el redondel de arriba) puede ser más copada.","Animaciones de baile con diferencias entre pasajeros.","Revisar un sonido constante de «tun tun».","Jorge: la escalera al techo es un poco lenta.","Más adelante, un brainstorming de detalles de lujo."]},
+     {t:"Puertas", sub:["Sacar las puertas que dicen «locked»: no suman y dan sensación de puerta, puerta, puerta y nada.","Dejar la de abordaje, que se abre solo con la escalera.","La de adelante: con look de puerta de emergencia (rojo), que no hay que abrir pero se puede, por ejemplo para tirar algo o un bebé en una misión.","Las de las alas: que se vea claro que se pueden abrir."]},
+     {t:"Pasajeros", sub:["Ronquidos: por ahora como construcción de mundo, sin mecánica. Roncan y los de al lado se enojan un poco; después se modera.","Las Z de los ronquidos compiten con los otros símbolos, salen muy juntas y parecen insultos.","Gases: que los pedos sean más estáticos, que se queden cerca del pasajero.","El que lleva al bebé: animación con el bracito quieto (hoy camina y el bebé va volando).","Fotógrafo: te saca fotos y te flashea al pasar; la idea es que moleste.","Sin definir: qué pasa si no calmás al bebé. Hoy solo gatea resaltado y se ignora; se charla más adelante."]},
+     {t:"Avión clásico", sub:["Bodega: los cajones con lanzallamas, jetpack y armas tienen otra estética que las puertas y cajones de antes (los cubos de metal típicos de avión).","La máquina de comprar está muy adelante.","Antes del polish, una pasada de look para mantener la unidad visual."]},
+     {t:"Máscaras de oxígeno", sub:["Hoy caen como placeholder arriba de los personajes, para probar la animación de respiración. Visualmente hay que mejorarlas.","Primero entender la jugabilidad y que funcione.","Sin definir: en qué vuelos y sectores. La idea es activarlas al pasar por la zona volcánica, con ceniza."]},
+     {t:"Cosméticos", sub:["Valen dejó la documentación para que las máquinas del workflow generen cosméticos: 10 combinables por partes, y uno para el fotógrafo.","Primero una base de cosméticos estándar y la interfaz; después variantes más locas.","En paralelo: no hace falta verlo mañana, la prioridad es la jugabilidad.","Botón de cosméticos a la derecha de Start new flight y Join by code, en el flujo actual."]},
+     {t:"Plan", sub:["Hoy: consolidar este feedback para acercar el avión de lujo a estar equilibrado.","Mañana jueves 10 a las 15:00: brainstorming inicial del avión de carga.","La semana que viene es clave: estructura, misiones y los aviones que faltan (clásico de 3 filas y clásico con economy y business), para ver todo más o menos equilibrado.","Misiones: al empezar un vuelo tiene que quedar claro cuál es tu misión. La misión no es el núcleo, es una pincelada sobre la base: que el avión llegue y no mueran los pasajeros.","Submarino y nave espacial: una reunión como la de hoy para ordenar lo que ya tienen.","War Fighter (soldados y paracaídas): después de cerrar la base completa, en enero."]},
+     {t:"Marketing y consolas", sub:["El trailer salió en Game Trailers, todavía con pocas vistas. En IGN todavía no.","Está el contrato para recibir el dev kit de Xbox. El port a Xbox se hace haya publisher o no.","No hay que empezar ningún porteo ahora. Después: PlayStation (fundamental) y más adelante Switch.","Epic Store: cualquier porteo puede servir, primero las plataformas centrales."]}],
+    decided_en:[
+     {t:"What was tested and liked", sub:["DJ booth: change the music and the party button, with passengers jumping and confetti.","Gassy passenger: carrying them to the wing to deflate is a hit.","The cutting board for the sushi.","Backpack flamethrower: really violent, with its animation.","The ladder up to the roof.","The oxygen masks dropping adds to the story.","Federico: the broken plane outside, much better than the normal one."]},
+     {t:"Order and simplify the deluxe plane (the main point)", sub:["Everyone liked it, but there's too much at once: many events, confusing alerts and an endless request list. Federico felt overwhelmed and dizzy.","Now the work is to condense, simplify and balance, so everything added is understood and flows.","Three places to get things: all the food in a kitchen area, tools in another, and the bar with drinks only.","Kitchen: with a bigger sushi sign, not left in the dark next to the bar. It can go downstairs at the back, where the shop machine is (that area is bare today).","Tools: their own area, so you know where to go and see the one you need highlighted (e.g. the tape for the fuel leak).","Sleep masks and blankets: near the kitchen and tools, not at the bar.","After ordering, test whether there are still too many elements.","Undecided: spreading requests and events across different flights instead of having everything in one (Federico's proposal)."]},
+     {t:"Flight length", sub:["The flight lasted about 8 minutes because the ailerons froze and you couldn't turn.","The plane should risk crashing, but the match shouldn't drag on: you win or you lose.","The frozen ailerons weren't understood: it wasn't clear what was happening."]},
+     {t:"On-screen texts and messages", sub:["Clean up and condense the messages: everything shows up all the time today. The one at the bottom is very placeholder.","Lu puts together a sheet or a dump from the repo with every on-screen text. Germán offered to review them.","Remove the drop shadows on the signs, which smudge the screen. Try a thin darker stroke around the text.","Simpler, nicer icons. The sushi one has to be a readable sushi (one roll or three)."]},
+     {t:"Deluxe plane look", sub:["The ceiling looks very flat, like a solid: give it some detail.","The outside stair railing is a white block that breaks the vibe.","Downstairs the ceiling is too low: lower the floor a bit to gain height.","The downstairs area (hammer and syringe machine) is bare and dark: give it identity and light. The ceiling has lights but doesn't light it.","Seats: first in front, then business, with variations so they aren't all the same.","The front area (stairs, table and seats) doesn't feel premium.","The bar lighting (the round thing above) could be cooler.","Different dance animations between passengers.","Check a constant \"thump thump\" sound.","Jorge: the ladder to the roof is a bit slow.","Later on, a brainstorm of luxury details."]},
+     {t:"Doors", sub:["Remove the doors that say \"locked\": they add nothing and feel like door, door, door and nothing.","Keep the boarding door, which only opens with the stairs.","The front one: an emergency-door look (red), not meant to be opened but it can be, e.g. to throw something or a baby in a mission.","The wing doors: make it clear they can be opened."]},
+     {t:"Passengers", sub:["Snoring: for now as world-building, with no mechanic. They snore and the ones next to them get a bit annoyed; it can be tuned later.","The snoring Zs compete with the other symbols, come out too close together and look like insults.","Gas: the farts should be more static, staying near the passenger.","The one carrying the baby: animation with the arm held still (today they walk and the baby flies around).","Photographer: takes photos and flashes you as you pass; the idea is that it's annoying.","Undecided: what happens if you don't calm the baby. Today it just crawls highlighted and gets ignored; to be discussed later."]},
+     {t:"Classic plane", sub:["Hold: the drawers with flamethrower, jetpack and guns look different from the previous doors and drawers (the typical metal airplane boxes).","The shop machine sits too far forward.","Before the polish, a look pass to keep visual unity."]},
+     {t:"Oxygen masks", sub:["Today they drop as a placeholder above the characters, to test the breathing animation. They need visual work.","First understand the gameplay and make it work.","Undecided: which flights and areas. The idea is to trigger them when flying through the volcanic zone, with ash."]},
+     {t:"Cosmetics", sub:["Valen left the documentation so the workflow machines can generate cosmetics: 10 combinable by parts, and one for the photographer.","First a base of standard cosmetics and the interface; crazier variants afterwards.","In parallel: no need to see it tomorrow, gameplay comes first.","A cosmetics button to the right of Start new flight and Join by code, in the current flow."]},
+     {t:"Plan", sub:["Today: consolidate this feedback to get the deluxe plane closer to balanced.","Tomorrow, Thursday 10 at 3 pm: initial cargo plane brainstorm.","Next week is key: structure, missions and the missing planes (classic with 3 rows and classic with economy and business), to see everything roughly balanced.","Missions: when a flight starts it has to be clear what your mission is. The mission isn't the core, it's a touch on top of the base: the plane arrives and the passengers don't die.","Submarine and spaceship: a meeting like today's to order what they already have.","War Fighter (soldiers and parachutes): after closing the full base, in January."]},
+     {t:"Marketing and consoles", sub:["The trailer is out on Game Trailers, still with few views. Not on IGN yet.","The contract to receive the Xbox dev kit is in. The Xbox port happens with or without a publisher.","No porting work starts now. Later: PlayStation (essential) and Switch further down the line.","Epic Store: any port can help, the core platforms first."]}],
     note_es:"De 11:00 a 12:00. Acordada en la reunión del 3 Dic.",
     note_en:"11:00 to 12:00. Agreed in the Dec 3 meeting.",
     agenda_es:[], agenda_en:[]},
  ]},
  {date:'2026-12-10', dlabel_es:'Jueves 10 de diciembre', dlabel_en:'Thursday, December 10', items:[
    {time:'15:00', es:'Avión de carga', en:'Cargo plane', req:[], opt:[],
-    goal_es:["Profundizar el avión de carga y algún otro."],
-    goal_en:["Dig into the cargo plane and maybe another one."],
+    goal_es:["Brainstorming inicial del avión de carga: qué jugabilidad hay adentro y sus misiones."],
+    goal_en:["Initial cargo plane brainstorm: what gameplay happens inside and its missions."],
     note_es:"De 15:00 a 16:00. Acordada en la reunión del 3 Dic.",
     note_en:"3:00 to 4:00 pm. Agreed in the Dec 3 meeting.",
-    agenda_es:[], agenda_en:[]},
+    // recordatorio: lo que quedó sin definir en la reunión del 9 Dic
+    agenda_es:[{t:"Recordatorio: lo que quedó sin definir el 9 Dic.", fold:true, sub:["Qué pasa si no calmás al bebé (hoy solo gatea resaltado y se ignora).","Repartir pedidos y eventos entre distintos vuelos en vez de tener todo en el mismo (propuesta de Federico).","Máscaras de oxígeno: en qué vuelos y sectores caen. La idea es activarlas al pasar por la zona volcánica, con ceniza."]}],
+    agenda_en:[{t:"Reminder: what was left undecided on Dec 9.", fold:true, sub:["What happens if you don't calm the baby (today it just crawls highlighted and gets ignored).","Spreading requests and events across different flights instead of having everything in one (Federico's proposal).","Oxygen masks: which flights and areas they drop in. The idea is to trigger them when flying through the volcanic zone, with ash."]}]},
  ]},
 ];
 
@@ -2264,7 +2322,9 @@ function renderTasks(){
   const txtOf=(it)=>{ const o=st(it).txt; return (o&&o[lang])||it[L]; };
   const isDone=(it)=>{ const x=st(it); return 'done' in x ? !!x.done : !!it[4]; };
   // prioridad: las de TASKS.prio arrancan marcadas; cualquier tarea se marca o desmarca con 🔥 (taskState[id].prio)
-  const isPrio=(home,it)=>{ const x=st(it); return 'prio' in x ? x.prio : home==='prio'; };
+  // los grupos de DEV o ARTE con prio:true arrancan en Prioridad sin perder su área (9 Dic)
+  const prioDef=new Set(['dev','art'].flatMap(h=>TASKS[h].filter(g=>g.prio).flatMap(g=>g.items.map(it=>taskId(it[0])))));
+  const isPrio=(home,it)=>{ const x=st(it); return 'prio' in x ? x.prio : (home==='prio'||prioDef.has(taskId(it[0]))); };
   // en edición se ven todos los nombres para elegir; en la vista del equipo, solo el asignado
   const whoBtns=(home,id,who)=>{ const ks=home==='prio'?'dev':home, list=EDITABLE?TASK_WHO[home]:TASK_WHO[home].filter(w=>w===who);
     return list.length?`<span class="tkwho ${ks}">${list.map(w=>`<button type="button" data-who="${w}" data-tid="${id}" class="${w===who?'on':''}" ${EDITABLE?'':'disabled'}>${w}</button>`).join('')}</span>`:''; };
