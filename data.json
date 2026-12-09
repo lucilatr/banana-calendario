@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:09:02.892Z",
+  "updated": "2026-12-09T20:09:10.948Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2511,8 +2511,8 @@
         "nu": "bar",
         "row": 6,
         "c": "jug",
-        "a": 8,
-        "e": 9,
+        "a": 8.5,
+        "e": 9.75,
         "es": "Jugabilidad",
         "en": ""
       }
