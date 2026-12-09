@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T19:52:46.403Z",
+  "updated": "2026-12-09T19:53:01.383Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2439,7 +2439,7 @@
         "c": "fix",
         "a": 4,
         "e": 5,
-        "es": "Ajustes",
+        "es": "Ajustes en bodega",
         "en": ""
       }
     }
