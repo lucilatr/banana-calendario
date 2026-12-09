@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T16:00:22.857Z",
+  "updated": "2026-12-09T16:00:38.000Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -361,16 +361,20 @@
       "del": true
     },
     "t5k7611": {
-      "done": false
+      "done": false,
+      "prio": false
     },
     "t1eniczr": {
-      "done": false
+      "done": false,
+      "prio": false
     },
     "tm7efgf": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "prio": false
     },
     "tuwtb7u": {
-      "who": "VALEN"
+      "who": "VALEN",
+      "prio": false
     },
     "t169mvk8": {
       "done": true,
@@ -509,6 +513,12 @@
       "who": "VALEN"
     },
     "t1f42vvy": {
+      "prio": false
+    },
+    "t1xnmfl1": {
+      "prio": false
+    },
+    "t13cntiy": {
       "prio": false
     }
   },
