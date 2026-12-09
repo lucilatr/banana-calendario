@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T16:13:11.704Z",
+  "updated": "2026-12-09T16:13:52.724Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -576,7 +576,8 @@
       "who": "VALEN"
     },
     "txckuti": {
-      "ord": 5
+      "ord": 5,
+      "who": "VALEN"
     },
     "t4fcrvf": {
       "ord": 7
