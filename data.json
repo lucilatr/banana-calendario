@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T16:08:13.336Z",
+  "updated": "2026-12-09T16:08:37.155Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -533,6 +533,9 @@
     "t127i5qj": {
       "who": "VALEN",
       "ord": 3
+    },
+    "t1qwx31a": {
+      "who": "AGEZMA"
     }
   },
   "script": {
