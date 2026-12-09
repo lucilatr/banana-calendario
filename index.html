@@ -846,7 +846,7 @@
   .rtrow{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--grid);}
   .rtrow:first-child{border-top:0;}
   .rtname{display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:14px;background:var(--panel);border-right:1px solid var(--grid);}
-  .rttrack{position:relative;height:60px;display:grid;grid-template-columns:repeat(13,1fr);}
+  .rttrack{position:relative;height:60px;display:grid;grid-template-columns:repeat(15,1fr);}
   .rthead .rttrack{height:auto;}
   .rthead .rtname{font-weight:600;font-size:12px;color:var(--muted);}
   .rtday{border-left:1px solid var(--grid);}
@@ -2216,7 +2216,9 @@ $('#filterbar').addEventListener('click',(e)=>{ const b=e.target.closest('.fchip
 const refImg=(src)=>src?`<details class="mref"><summary>${lang==='es'?'Ver referencia de lo que se quiere':'See reference of what we want'}</summary><img src="${src}" alt="${lang==='es'?'Referencia del interior de la nave':'Ship interior reference'}" loading="lazy"></details>`:'';
 // Rutas al 20 Dic: cuándo se hace el 3D y la jugabilidad de cada vehículo (sin responsables, pedido de Lu el 4 dic).
 // Barras y rombos en días: x entero = desde el inicio de ese día; «hasta» entero = hasta el final de ese día; decimales = parte del día.
-const RT_DAYS=[['2026-12-04','Vie','Fri',4],['2026-12-07','Lun','Mon',7],['2026-12-08','Mar','Tue',8,'fer'],['2026-12-09','Mié','Wed',9],['2026-12-10','Jue','Thu',10],['2026-12-11','Vie','Fri',11],['2026-12-14','Lun','Mon',14,'wk'],['2026-12-15','Mar','Tue',15],['2026-12-16','Mié','Wed',16],['2026-12-17','Jue','Thu',17],['2026-12-18','Vie','Fri',18],['2026-12-19','Sáb','Sat',19,'we'],['2026-12-20','Dom','Sun',20,'we']];
+// índices de días que usan las barras (a, b) y los rombos (x); la vista arranca en RT_FROM (9 Dic, pedido de Lu: sin vie 4, lun 7 ni mar 8, con el fin de semana 12-13, hasta el 23)
+const RT_DAYS=[['2026-12-04','Vie','Fri',4],['2026-12-07','Lun','Mon',7],['2026-12-08','Mar','Tue',8,'fer'],['2026-12-09','Mié','Wed',9],['2026-12-10','Jue','Thu',10],['2026-12-11','Vie','Fri',11],['2026-12-12','Sáb','Sat',12,'we'],['2026-12-13','Dom','Sun',13,'we'],['2026-12-14','Lun','Mon',14,'wk'],['2026-12-15','Mar','Tue',15],['2026-12-16','Mié','Wed',16],['2026-12-17','Jue','Thu',17],['2026-12-18','Vie','Fri',18],['2026-12-19','Sáb','Sat',19,'we'],['2026-12-20','Dom','Sun',20,'we'],['2026-12-21','Lun','Mon',21,'wk'],['2026-12-22','Mar','Tue',22],['2026-12-23','Mié','Wed',23]];
+const RT_FROM=3;
 // detalle de «Ajustes del 3 Dic» de De lujo: la lista de tareas del 3 dic (sin lo tachado; los cajones van en el Básico)
 const RT_LUJO={
   es:[['En general',['Piden sushi.','Piden copitas que se llenan en un dispenser (espumante).','Antifaz: el pasajero lo pide, se lo llevás y se duerme. Si no, se enoja y se impacienta.','Pasajero con gases: se infla y hay que llevarlo a un sector flatulento. Si no, explota y muere.','Pasajeros que roncan: llevarlos a un sector de depósito y despertarlos con un toquecito.']],
@@ -2242,36 +2244,36 @@ const RT_ROWS=[
     {c:'fix',a:4,b:5,es:'Ajustes del test',en:'Test fixes',tip:{es:'Ajustes del test',en:'Test fixes',p:{es:'Lo que salga del test del miércoles 9 a las 11:00.',en:'Whatever comes out of the Wednesday 9, 11:00 test.'}}}],
    dia:[{x:3,d:{es:'Test del de lujo y del básico',en:'Deluxe and basic test'},es:'Test 11:00',en:'Test 11:00',tip:{es:'Mié 9 · 11:00 · Test',en:'Wed 9 · 11:00 · Test',p:{es:'Se prueban los ajustes de 3D y jugabilidad del de lujo y los cambios para todos los aviones.',en:'Testing the deluxe 3D and gameplay changes and the changes for every plane.'}}}]},
   {es:'Carguero',en:'Cargo plane',bars:[
-    {c:'jug',a:5,b:7.4,es:'Jugabilidad nueva',en:'New gameplay',tip:{es:'Jugabilidad nueva del carguero',en:'New cargo-plane gameplay',p:{es:'El carguero está hecho, pero hoy solo se cargan cajas. No hay pasajeros: hay que sumar algo para que el vuelo sea divertido. Sale de la reunión de ideas del jueves 10.',en:'The cargo plane is built, but today you only load boxes. There are no passengers: it needs something that makes the flight fun. Comes from the Thursday 10 ideas meeting.'}}}],
+    {c:'jug',a:5,b:9.4,es:'Jugabilidad nueva',en:'New gameplay',tip:{es:'Jugabilidad nueva del carguero',en:'New cargo-plane gameplay',p:{es:'El carguero está hecho, pero hoy solo se cargan cajas. No hay pasajeros: hay que sumar algo para que el vuelo sea divertido. Sale de la reunión de ideas del jueves 10.',en:'The cargo plane is built, but today you only load boxes. There are no passengers: it needs something that makes the flight fun. Comes from the Thursday 10 ideas meeting.'}}}],
    dia:[{x:4,d:{es:'Ideas del carguero',en:'Cargo plane ideas'},es:'Reunión 15:00',en:'Meeting 15:00',tip:{es:'Jue 10 · 15:00 · Reunión de ideas',en:'Thu 10 · 15:00 · Ideas meeting',p:{es:'Bajar ideas de lo que puede pasar en la jugabilidad del carguero, que no tiene pasajeros.',en:'Brainstorm what can happen in the cargo plane’s gameplay, with no passengers.'}}},
-        {x:7.8,d:{es:'Test del carguero',en:'Cargo plane test'},es:'Test 16:00',en:'Test 16:00',tip:{es:'Mar 15 · 16:00 · Test del carguero',en:'Tue 15 · 16:00 · Cargo plane test'}}]},
+        {x:9.8,d:{es:'Test del carguero',en:'Cargo plane test'},es:'Test 16:00',en:'Test 16:00',tip:{es:'Mar 15 · 16:00 · Test del carguero',en:'Tue 15 · 16:00 · Cargo plane test'}}]},
   {es:'Básico con business',en:'Basic with business',bars:[
     {c:'d3',a:3,b:4,es:'3D desde el básico',en:'3D from the basic',tip:{es:'3D',en:'3D',p:{es:'Este avión todavía no existe: se arma desde el básico, con la parte de adelante como business.',en:'This plane doesn’t exist yet: it’s built from the basic, with business class at the front.'}}},
     {c:'jug',a:5,b:5,es:'Jugabilidad economy y business',en:'Economy & business gameplay',tip:{es:'Jugabilidad economy y business',en:'Economy and business gameplay',p:{es:'Sumar cosas diferenciales del de lujo para que pidan en business y que pasen con los pasajeros. La semana cierra con el 3D y los pedidos aplicados.',en:'Add standout things from the deluxe plane for business passengers to ask for and to happen with them. The week ends with the 3D and the requests in.'}}}]},
   {es:'Jumbo Family Size',en:'Jumbo Family Size',bars:[
     {c:'d3',a:4,b:5,es:'Ajustes de 3D',en:'3D fixes',tip:{es:'Ajustes de 3D',en:'3D fixes',list:{es:[['Qué hay que arreglar',['Problemas en la geometría de las ventanas.','Elementos mal ubicados, como la mesa del café.']]],en:[['What needs fixing',['Problems in the window geometry.','Misplaced elements, like the coffee table.']]]}}},
-    {c:'jug',a:6,b:7,es:'Jugabilidad 1ª clase',en:'1st class gameplay',tip:{es:'Jugabilidad de primera clase',en:'First class gameplay',p:{es:'Cosas del de lujo que pasan en primera clase:',en:'Deluxe-plane things that happen in first class:'},list:{es:[['Pedidos',['Piden sushi.','Piden bebidas en copitas.','Piden máscaras para dormir.']],['Pasajeros',['Algunos roncan.']]],en:[['Requests',['They ask for sushi.','They ask for drinks in glasses.','They ask for sleep masks.']],['Passengers',['Some of them snore.']]]}}}]},
+    {c:'jug',a:8,b:9,es:'Jugabilidad 1ª clase',en:'1st class gameplay',tip:{es:'Jugabilidad de primera clase',en:'First class gameplay',p:{es:'Cosas del de lujo que pasan en primera clase:',en:'Deluxe-plane things that happen in first class:'},list:{es:[['Pedidos',['Piden sushi.','Piden bebidas en copitas.','Piden máscaras para dormir.']],['Pasajeros',['Algunos roncan.']]],en:[['Requests',['They ask for sushi.','They ask for drinks in glasses.','They ask for sleep masks.']],['Passengers',['Some of them snore.']]]}}}]},
   {es:'Básico 3 y 2 filas',en:'Basic 3 and 2 rows',bars:[
-    {c:'d3',a:6,b:6,es:'3D',en:'3D',tip:{es:'3D',en:'3D',p:{es:'Todavía no existe: se arma a partir del básico.',en:'Doesn’t exist yet: built from the basic.'}}},
-    {c:'jug',a:7,b:8,es:'Ajustes 3D y aplicar jugabilidad',en:'3D fixes and gameplay',tip:{es:'Ajustes de 3D y jugabilidad',en:'3D fixes and gameplay',p:{es:'La jugabilidad es igual que la del básico.',en:'Same gameplay as the basic.'}}}]},
+    {c:'d3',a:8,b:8,es:'3D',en:'3D',tip:{es:'3D',en:'3D',p:{es:'Todavía no existe: se arma a partir del básico.',en:'Doesn’t exist yet: built from the basic.'}}},
+    {c:'jug',a:9,b:10,es:'Ajustes 3D y aplicar jugabilidad',en:'3D fixes and gameplay',tip:{es:'Ajustes de 3D y jugabilidad',en:'3D fixes and gameplay',p:{es:'La jugabilidad es igual que la del básico.',en:'Same gameplay as the basic.'}}}]},
   {es:'Submarino',en:'Submarine',bars:[
     {c:'d3',a:4,b:4,es:'Más luz',en:'More light',tip:{es:'Más luz',en:'More light',p:{es:'Está demasiado oscuro adentro. Tiene que estar listo para la reunión del viernes 11.',en:'It’s too dark inside. Must be ready for the Friday 11 meeting.'}}},
-    {c:'jug',a:6,b:7,es:'Ajustes de jugabilidad',en:'Gameplay fixes',tip:{es:'Ajustes de jugabilidad',en:'Gameplay fixes',p:{es:'Aplicar lo que se decida en la reunión del viernes 11.',en:'Apply what’s decided in the Friday 11 meeting.'}}}],
-   dia:[{x:5,d:{es:'Debatir jugabilidad, jugándolo',en:'Discuss gameplay, playing it'},es:'Reunión',en:'Meeting',tip:{es:'Vie 11 · Reunión de jugabilidad, junto con la nave espacial',en:'Fri 11 · Gameplay meeting, together with the spaceship',p:{es:'Jugar el submarino, ya con más luz, y debatir qué queda, qué se agrega y qué se quita.',en:'Play the submarine, with the extra light, and discuss what stays, what’s added and what’s removed.'}}},{x:8,d:{es:'Testear jugabilidad',en:'Test gameplay'},es:'Test',en:'Test',tip:{es:'Mié 16 · Test de jugabilidad',en:'Wed 16 · Gameplay test',p:{es:'Probar lo que se abrió en la reunión del viernes 11 sobre el submarino.',en:'Test what came out of the Friday 11 meeting about the submarine.'}}}]},
+    {c:'jug',a:8,b:9,es:'Ajustes de jugabilidad',en:'Gameplay fixes',tip:{es:'Ajustes de jugabilidad',en:'Gameplay fixes',p:{es:'Aplicar lo que se decida en la reunión del viernes 11.',en:'Apply what’s decided in the Friday 11 meeting.'}}}],
+   dia:[{x:5,d:{es:'Debatir jugabilidad, jugándolo',en:'Discuss gameplay, playing it'},es:'Reunión',en:'Meeting',tip:{es:'Vie 11 · Reunión de jugabilidad, junto con la nave espacial',en:'Fri 11 · Gameplay meeting, together with the spaceship',p:{es:'Jugar el submarino, ya con más luz, y debatir qué queda, qué se agrega y qué se quita.',en:'Play the submarine, with the extra light, and discuss what stays, what’s added and what’s removed.'}}},{x:10,d:{es:'Testear jugabilidad',en:'Test gameplay'},es:'Test',en:'Test',tip:{es:'Mié 16 · Test de jugabilidad',en:'Wed 16 · Gameplay test',p:{es:'Probar lo que se abrió en la reunión del viernes 11 sobre el submarino.',en:'Test what came out of the Friday 11 meeting about the submarine.'}}}]},
   {es:'Nave espacial',en:'Spaceship',bars:[
-    {c:'jug',a:6,b:7,es:'Ajustes de jugabilidad',en:'Gameplay fixes',tip:{es:'Ajustes de jugabilidad',en:'Gameplay fixes',p:{es:'Aplicar lo que se decida en la reunión del viernes 11.',en:'Apply what’s decided in the Friday 11 meeting.'}}}],
-   dia:[{x:5,d:{es:'Debatir jugabilidad, jugándola',en:'Discuss gameplay, playing it'},es:'Reunión',en:'Meeting',tip:{es:'Vie 11 · Reunión de jugabilidad, junto con el submarino',en:'Fri 11 · Gameplay meeting, together with the submarine',p:{es:'Jugar la nave espacial y debatir su jugabilidad: todavía no está claro qué hay que ajustar.',en:'Play the spaceship and discuss its gameplay: it’s not clear yet what needs fixing.'}}},{x:8,d:{es:'Testear jugabilidad',en:'Test gameplay'},es:'Test',en:'Test',tip:{es:'Mié 16 · Test de jugabilidad',en:'Wed 16 · Gameplay test',p:{es:'Probar lo que se abrió en la reunión del viernes 11 sobre la nave espacial.',en:'Test what came out of the Friday 11 meeting about the spaceship.'}}}]},
+    {c:'jug',a:8,b:9,es:'Ajustes de jugabilidad',en:'Gameplay fixes',tip:{es:'Ajustes de jugabilidad',en:'Gameplay fixes',p:{es:'Aplicar lo que se decida en la reunión del viernes 11.',en:'Apply what’s decided in the Friday 11 meeting.'}}}],
+   dia:[{x:5,d:{es:'Debatir jugabilidad, jugándola',en:'Discuss gameplay, playing it'},es:'Reunión',en:'Meeting',tip:{es:'Vie 11 · Reunión de jugabilidad, junto con el submarino',en:'Fri 11 · Gameplay meeting, together with the submarine',p:{es:'Jugar la nave espacial y debatir su jugabilidad: todavía no está claro qué hay que ajustar.',en:'Play the spaceship and discuss its gameplay: it’s not clear yet what needs fixing.'}}},{x:10,d:{es:'Testear jugabilidad',en:'Test gameplay'},es:'Test',en:'Test',tip:{es:'Mié 16 · Test de jugabilidad',en:'Wed 16 · Gameplay test',p:{es:'Probar lo que se abrió en la reunión del viernes 11 sobre la nave espacial.',en:'Test what came out of the Friday 11 meeting about the spaceship.'}}}]},
   {es:'Básico',en:'Basic',bars:[
     {c:'d3',a:0,b:1,es:'3D: cajones de la bodega',en:'3D: hold drawers',tip:{es:'Cajones de la bodega',en:'Hold drawers',p:{es:'Bodega del avión clásico: cajones que se abren, con lanzallamas, jetpack y armas adentro.',en:'Classic plane hold: drawers that open, with flamethrowers, jetpacks and weapons inside.'}}}],
    dia:[{x:3,d:{es:'Test del de lujo y del básico',en:'Deluxe and basic test'},es:'Test 11:00',en:'Test 11:00',tip:{es:'Mié 9 · 11:00 · Test',en:'Wed 9 · 11:00 · Test'}}]},
   {es:'Misiones de la ruta',en:'Route missions',bars:[
-    {c:'jug',a:6.45,b:8,es:'Implementar misiones',en:'Build missions',tip:{es:'Implementar misiones',en:'Build missions',p:{es:'Lo que se defina en la reunión del lunes 14.',en:'What’s defined in the Monday 14 meeting.'}}},
-    {c:'fix',a:10,b:10,es:'Ajustes',en:'Fixes',tip:{es:'Ajustes de misiones',en:'Mission fixes',p:{es:'Margen para ajustar lo que salga del test del jueves 17.',en:'Room to fix what comes out of the Thursday 17 test.'}}}],
-   dia:[{x:6.22,d:{es:'Qué misiones hay y cómo cambian cada ruta',en:'Which missions there are and how they change each route'},es:'Reunión',en:'Meeting',tip:{es:'Lun 14 · Reunión de misiones',en:'Mon 14 · Missions meeting',p:{es:'Con la jugabilidad de los vehículos definida: qué misiones puede haber y cómo interfieren en la jugabilidad de la ruta.',en:'With every vehicle’s gameplay defined: which missions there can be and how they affect the route’s gameplay.'}}},
-        {x:9,d:{es:'Test de las misiones',en:'Missions test'},es:'Test',en:'Test',tip:{es:'Jue 17 · Test de misiones',en:'Thu 17 · Missions test'}}]},
+    {c:'jug',a:8.45,b:10,es:'Implementar misiones',en:'Build missions',tip:{es:'Implementar misiones',en:'Build missions',p:{es:'Lo que se defina en la reunión del lunes 14.',en:'What’s defined in the Monday 14 meeting.'}}},
+    {c:'fix',a:12,b:12,es:'Ajustes',en:'Fixes',tip:{es:'Ajustes de misiones',en:'Mission fixes',p:{es:'Margen para ajustar lo que salga del test del jueves 17.',en:'Room to fix what comes out of the Thursday 17 test.'}}}],
+   dia:[{x:8.22,d:{es:'Qué misiones hay y cómo cambian cada ruta',en:'Which missions there are and how they change each route'},es:'Reunión',en:'Meeting',tip:{es:'Lun 14 · Reunión de misiones',en:'Mon 14 · Missions meeting',p:{es:'Con la jugabilidad de los vehículos definida: qué misiones puede haber y cómo interfieren en la jugabilidad de la ruta.',en:'With every vehicle’s gameplay defined: which missions there can be and how they affect the route’s gameplay.'}}},
+        {x:11,d:{es:'Test de las misiones',en:'Missions test'},es:'Test',en:'Test',tip:{es:'Jue 17 · Test de misiones',en:'Thu 17 · Missions test'}}]},
   {es:'Todas las rutas',en:'All routes',bars:[
-    {c:'mar',a:11,b:12,es:'Margen',en:'Buffer'}],
-   dia:[{x:10,d:{es:'Test de las 8 rutas',en:'Test of the 8 routes'},es:'Test 11:00',en:'Test 11:00',tip:{es:'Vie 18 · 11:00 · Test de las 8 rutas',en:'Fri 18 · 11:00 · Test of the 8 routes',p:{es:'Toda la jugabilidad y la estructura del juego, completa y básica.',en:'All the gameplay and game structure, complete and basic.'}}}]},
+    {c:'mar',a:13,b:14,es:'Margen',en:'Buffer'}],
+   dia:[{x:12,d:{es:'Test de las 8 rutas',en:'Test of the 8 routes'},es:'Test 11:00',en:'Test 11:00',tip:{es:'Vie 18 · 11:00 · Test de las 8 rutas',en:'Fri 18 · 11:00 · Test of the 8 routes',p:{es:'Toda la jugabilidad y la estructura del juego, completa y básica.',en:'All the gameplay and game structure, complete and basic.'}}}]},
 ];
 const RT_KEY={es:[['Mié 9 · 11:00','test del de lujo y del básico'],['Jue 10 · 15:00','reunión de ideas del carguero'],['Vie 11','reunión para debatir la jugabilidad del submarino (con la luz ya arreglada) y de la nave espacial, jugándolos'],['Lun 14','reunión de misiones: qué misiones hay y cómo cambian la jugabilidad de cada ruta'],['Mar 15 · 16:00','test del carguero'],['Mié 16','test de la jugabilidad del submarino y de la nave espacial: lo que se abrió el vie 11'],['Jue 17','test de las misiones (vie 18 queda para ajustarlas)'],['Vie 18 · 11:00','test de las 8 rutas']],
   en:[['Wed 9 · 11:00','deluxe and basic test'],['Thu 10 · 15:00','cargo plane ideas meeting'],['Fri 11','meeting to discuss the gameplay of the submarine (with the light already fixed) and the spaceship, playing them'],['Mon 14','missions meeting: which missions there are and how they change each route’s gameplay'],['Tue 15 · 16:00','cargo plane test'],['Wed 16','gameplay test of the submarine and the spaceship: what came out of Fri 11'],['Thu 17','missions test (Fri 18 is left to fix them)'],['Fri 18 · 11:00','test of the 8 routes']]};
@@ -2279,22 +2281,22 @@ const RT_KEY={es:[['Mié 9 · 11:00','test del de lujo y del básico'],['Jue 10 
 let rtOff=new Set();
 function renderRutas(){
   const body=document.getElementById('rtBody'); if(!body) return;
-  const es=lang==='es', L=o=>es?o.es:o.en, N=RT_DAYS.length;
+  const es=lang==='es', L=o=>es?o.es:o.en, DAYS=RT_DAYS.slice(RT_FROM), N=DAYS.length;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const d=new Date(), today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const pct=x=>(x/N*100)+'%';
-  const cols=()=>RT_DAYS.map(x=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}"></div>`).join('');
+  const pct=x=>(x/N*100)+'%', at=x=>pct(x-RT_FROM);
+  const cols=()=>DAYS.map(x=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}"></div>`).join('');
   RT_TIPS.length=0;
   const tipAttr=t=>{ if(!t) return ''; RT_TIPS.push(t); return ` data-tip="${RT_TIPS.length-1}" tabindex="0"`; };
   const onlyMeet=['d3','jug','fix'].every(c=>rtOff.has(c));
   body.classList.toggle('rtmeet',onlyMeet);
   const exp=new Date().toLocaleDateString(es?'es-AR':'en-US',{day:'numeric',month:'long',year:'numeric'});
   let h=`<p class="rtprinted">${es?'Exportado el':'Exported on'} ${exp}</p><p class="rtsub">${es?'Cuándo se hace la jugabilidad y los ajustes de cada vehículo para tener la estructura del juego completa y básica.':'When each vehicle’s gameplay and fixes get done, to have the game structure complete and basic.'}</p><div class="rtscroll"><div class="rtg">`;
-  h+=`<div class="rtrow rthead"><div class="rtname">${es?'Diciembre':'December'}</div><div class="rttrack">${RT_DAYS.map(x=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}">${es?x[1]:x[2]}<b>${x[3]}</b>${x[4]==='fer'?(es?'feriado':'holiday'):''}</div>`).join('')}</div></div>`;
+  h+=`<div class="rtrow rthead"><div class="rtname">${es?'Diciembre':'December'}</div><div class="rttrack">${DAYS.map(x=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}">${es?x[1]:x[2]}<b>${x[3]}</b>${x[4]==='fer'?(es?'feriado':'holiday'):''}</div>`).join('')}</div></div>`;
   RT_ROWS.forEach(r=>{
     h+=`<div class="rtrow"><div class="rtname">${esc(L(r))}</div><div class="rttrack">${cols()}`;
-    r.bars.filter(b=>!rtOff.has(b.c)).forEach(b=>{ const end=(b.b%1)?b.b:b.b+1; h+=`<div class="rtbar ${b.c}${end-b.a<=1?' nar':''}" style="left:calc(${pct(b.a)} + 4px);width:calc(${pct(end-b.a)} - 8px)"${tipAttr(b.tip)}>${esc(L(b))}</div>`; });
-    (r.dia||[]).forEach(m=>{ const x=(m.x%1)?m.x:m.x+.5; h+=`<div class="rtdia" style="left:${pct(x)}"${tipAttr(m.tip)}><i></i><span>${esc(L(m))}</span>${m.d?`<em>${esc(L(m.d))}</em>`:''}</div>`; });
+    r.bars.filter(b=>!rtOff.has(b.c)).forEach(b=>{ const end=(b.b%1)?b.b:b.b+1, a=Math.max(b.a,RT_FROM); if(end<=RT_FROM) return; h+=`<div class="rtbar ${b.c}${end-a<=1?' nar':''}" style="left:calc(${at(a)} + 4px);width:calc(${pct(end-a)} - 8px)"${tipAttr(b.tip)}>${esc(L(b))}</div>`; });
+    (r.dia||[]).forEach(m=>{ const x=(m.x%1)?m.x:m.x+.5; if(x<RT_FROM) return; h+=`<div class="rtdia" style="left:${at(x)}"${tipAttr(m.tip)}><i></i><span>${esc(L(m))}</span>${m.d?`<em>${esc(L(m.d))}</em>`:''}</div>`; });
     h+=`</div></div>`;
   });
   h+=`</div></div>`;
@@ -2302,7 +2304,7 @@ function renderRutas(){
   const ib=c=>`<i class="rtbar ${c}" style="position:static;height:12px;padding:0;box-shadow:none"></i>`;
   h+=`<div class="rtleg">`+sw('d3',es?'3D y ajustes':'3D and fixes',ib('d3'))+sw('jug',es?'Jugabilidad':'Gameplay',ib('jug'))+sw('fix',es?'Ajustes después del test':'Fixes after the test',ib('fix'))+sw('mar',es?'Margen':'Buffer','<i style="background:var(--gridStrong)"></i>')
     +`<button type="button" class="rtsw rtonly${onlyMeet?' on':''}" data-rt="__meet">${onlyMeet?(es?'Ver todo':'Show everything'):(es?'Ver solo reuniones y tests':'Show only meetings and tests')}</button>`
-    +`<span><i class="dm"></i>${es?'Test o reunión':'Test or meeting'}</span><span><i style="background:repeating-linear-gradient(45deg,transparent,transparent 3px,var(--gridStrong) 3px,var(--gridStrong) 6px)"></i>${es?'Feriado':'Holiday'}</span><span><i style="background:var(--today);border:1px solid var(--todayLine)"></i>${es?'Hoy':'Today'}</span></div>`;
+    +`<span><i class="dm"></i>${es?'Test o reunión':'Test or meeting'}</span>${DAYS.some(x=>x[4]==='fer')?`<span><i style="background:repeating-linear-gradient(45deg,transparent,transparent 3px,var(--gridStrong) 3px,var(--gridStrong) 6px)"></i>${es?'Feriado':'Holiday'}</span>`:''}<span><i style="background:var(--today);border:1px solid var(--todayLine)"></i>${es?'Hoy':'Today'}</span></div>`;
   h+=`<p class="rthint">${es?'Pasá el cursor por una barra con ⓘ o por un rombo para ver el detalle.':'Hover a bar with ⓘ or a diamond to see the details.'}</p>`;
   h+=`<div class="rtkey">${L(RT_KEY).map(([a,b])=>`<div><b>◆ ${a}</b> ${b}</div>`).join('')}</div>`;
   body.innerHTML=h;
@@ -2348,15 +2350,18 @@ const TEAM_DEFAULT={rows:[
   {id:'carlini', name:'Federico Carlini', role:'Arte', status:'ok', h:4, days:tmAll, months:tmFull, note:'Medio tiempo'},
   {id:'fer', name:'Fernando Maldonado', role:'Dirección y apoyo de animación', status:'ok', h:2, days:tmAll, months:tmFull, note:'Algunos momentos durante el día'},
   {id:'abril', name:'Abril (AT · Álvarez Thomas)', role:'Coordinación y referencias de animación', status:'ask', h:4, days:tmAll, months:tmFull, note:'Averiguar cuántas horas.'},
-  {id:'ailen', name:'Ailén (AT · Álvarez Thomas)', role:'Animación con AI', status:'ask', h:4, days:tmAll, months:tmFull, note:'Averiguar cuántas horas.'},
+  {id:'ailen', name:'Aylen (AT · Álvarez Thomas)', role:'Animación con AI', status:'ask', h:4, days:tmAll, months:tmFull, note:'Averiguar cuántas horas.'},
   {id:'sfx', name:'Santiago Tereso', role:'Sound effects: pulir el sonido', status:'ok', h:4, days:tmAll, months:tmQ1, note:''},
   {id:'lu', name:'Lucila Trobbiani', role:'Producción', status:'ok', h:8, days:tmAll, months:tmFull, note:''},
   {id:'3d', name:'A definir', role:'3D: pulir el look de los vehículos', status:'maybe', h:4, days:tmAll, months:tmQ1, note:''}]};
 const tmState=()=>teamState||TEAM_DEFAULT;
-// 9 Dic: la fila del equipo Álvarez Thomas pasa a ser dos personas (Abril y Ailén), con las mismas semanas, días y horas
-function tmMigrate(t){ if(!t||!t.rows) return t; const i=t.rows.findIndex(r=>r.id==='alvarez'); if(i<0) return t;
+// 9 Dic: la fila del equipo Álvarez Thomas pasa a ser dos personas (Abril y Aylen), con las mismas semanas, días y horas
+function tmMigrate(t){ if(!t||!t.rows) return t;
+  // se escribe Aylen
+  if(t.rows.some(r=>r.id==='ailen'&&/^Ailén/.test(r.name))) t={...t, rows:t.rows.map(r=>r.id==='ailen'?{...r, name:r.name.replace(/^Ailén/,'Aylen')}:r)};
+  const i=t.rows.findIndex(r=>r.id==='alvarez'); if(i<0) return t;
   const o=t.rows[i], base={status:o.status, h:o.h, days:o.days, months:o.months, ...(o.weeks?{weeks:o.weeks}:{}), note:'Averiguar cuántas horas.'};
-  const rows=[...t.rows]; rows.splice(i,1,{...base, id:'abril', name:'Abril (AT · Álvarez Thomas)', role:'Coordinación y referencias de animación'},{...base, id:'ailen', name:'Ailén (AT · Álvarez Thomas)', role:'Animación con AI'});
+  const rows=[...t.rows]; rows.splice(i,1,{...base, id:'abril', name:'Abril (AT · Álvarez Thomas)', role:'Coordinación y referencias de animación'},{...base, id:'ailen', name:'Aylen (AT · Álvarez Thomas)', role:'Animación con AI'});
   return {...t, rows}; }
 function saveTeam(){ markDirty(); renderTeam(); }
 // días hábiles de un mes dentro del período, según los días de la semana tildados
