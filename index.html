@@ -964,6 +964,19 @@
     body.print-rutas #rtBody.rtmeet .rtrow:not(.rthead) .rttrack{height:58px;}
     body.print-rutas .rtkey{line-height:1.5;margin-top:10px;}
   }
+  .rtmrow .rttrack{height:auto;min-height:60px;}
+  .rtmrow .rtday{padding:6px 3px;display:flex;flex-direction:column;gap:4px;}
+  .rtm{font-size:10.5px;line-height:1.2;font-weight:600;color:var(--text);background:var(--bg);border:1px solid var(--grid);border-left:3px solid var(--c-port-a);border-radius:5px;padding:3px 4px;cursor:help;}
+  .rtm b{display:block;color:var(--c-sys-a);font-size:10px;}
+  .rtm{border-left-color:var(--c-sys-a);background:rgba(37,99,201,.07);}
+  .rtm.test{border-left-color:var(--c-port-a);background:rgba(210,59,90,.07);}
+  .rtm.test b{color:var(--c-port-a);}
+  .rtg2{margin-top:12px;}
+  .rtkey b.meet{color:var(--c-sys-a);}
+  .rtmrow .rtday{background-color:var(--panel);}
+  .rtdia.meet i{background:var(--c-sys-a);}
+  .rtdia.meet span{color:var(--c-sys-a);}
+  .rtleg i.dm.meet{background:var(--c-sys-a);}
   #rtBody.rtedit [data-rowname]{cursor:text;}
   #rtBody.rtedit [data-rowname]:hover{color:var(--c-dev-a);text-decoration:underline dotted;}
   #rtBody.rtedit .rtbar, #rtBody.rtedit .rtdia{cursor:grab;touch-action:none;user-select:none;}
@@ -2308,6 +2321,9 @@ const RT_KEY={es:[['Mié 9 · 11:00','test del de lujo y del básico'],['Jue 10 
 // procesos apagados en «Rutas al 20 Dic» (clic en la leyenda); con 3D, jugabilidad y ajustes apagados se ven solo reuniones y tests, con su detalle (d)
 let rtOff=new Set();
 // rombo principal de cada línea de RT_KEY: si se mueve, la línea toma su día nuevo
+// nombre corto de cada línea de RT_KEY, para la fila «Reuniones y tests»
+const RT_KEY_SHORT={es:['Test de lujo y básico','Ideas del carguero','Sync: test de los ajustes del de lujo','Debatir jugabilidad: submarino y nave','Reunión de misiones','Test del carguero','Test de jugabilidad: submarino y nave','Test de misiones','Test de las 8 rutas'],
+  en:['Deluxe and basic test','Cargo plane ideas','Sync: deluxe fixes test','Discuss gameplay: submarine and spaceship','Missions meeting','Cargo plane test','Gameplay test: submarine and spaceship','Missions test','Test of the 8 routes']};
 const RT_KEY_AT=['0d0','1d0','0d1','5d0','8d0','1d1','5d1','8d1','9d0'];
 // Rutas editable (?edit): rutasState.it[id] guarda los cambios de cada barra o rombo (a/e o xp, fila, textos, del);
 // los nuevos llevan nu:'bar'|'dia'. id = fila + b|d + índice en RT_ROWS, o 'n…' si es nuevo
@@ -2323,6 +2339,8 @@ function rtItems(){ const S=(rutasState&&rutasState.it)||{}, out=[];
     return y; }).filter(Boolean); }
 // nombre de cada fila (vehículo), editable: rutasState.rows[i]={es,en}
 const rtRow=ri=>({...RT_ROWS[ri], ...(((rutasState&&rutasState.rows)||{})[ri]||{})});
+// un rombo es test si su nombre dice «Test»; si no, es reunión (se pinta distinto)
+const rtIsTest=m=>/(^|[^a-z])test/i.test(m.es||'');
 const rtDayLbl=(xp,es)=>{ const d=RT_DAYS[Math.max(0,Math.min(RT_DAYS.length-1,Math.floor(xp)))]; return (es?d[1]:d[2])+' '+d[3]; };
 let rtUndo=[];
 function rtSave(id,patch){ rtUndo.push(J(rutasState)); if(rtUndo.length>100) rtUndo.shift();
@@ -2347,10 +2365,19 @@ function renderRutas(){
   // el título del detalle de un rombo arranca con su día: si se movió, se actualiza
   const diaTip=m=>{ if(!m.tip) return null; const t={...m.tip}; ['es','en'].forEach(k=>{ const dl=rtDayLbl(m.xp,k==='es'); t[k]=dayRx.test(t[k]||'')?t[k].replace(dayRx,dl):dl+' · '+(t[k]||m[k]); }); return t; };
   body.classList.toggle('rtedit',EDITABLE);
+  // referencias: las de RT_KEY siguen a su rombo; los rombos nuevos suman la suya
+  const tm=lbl=>(String(lbl).match(/\d{1,2}:\d{2}/)||[''])[0], noTm=lbl=>String(lbl).replace(/\s*\d{1,2}:\d{2}\s*/,' ').trim()||lbl;
+  const keys=RT_KEY_AT.map((id,i)=>{ const m=items.find(x=>x.id===id); if(!m) return null; const [pre,txt]=L(RT_KEY)[i], t=pre.split(' · ').slice(1).join(' · ');
+      return {xp:m.xp, t, test:rtIsTest(m), n:(o=>o.d_es!=null&&m.d?L(m.d):o.es!=null?noTm(L(m)):L(RT_KEY_SHORT)[i])(((rutasState&&rutasState.it)||{})[id]||{}), tip:m.tip, a:rtDayLbl(m.xp,es)+(t?' · '+t:''), b:txt}; }).filter(Boolean)
+    .concat(items.filter(m=>m.kind==='dia'&&m.nu).map(m=>({xp:m.xp, test:rtIsTest(m), t:tm(L(m)), n:m.d?L(m.d):noTm(L(m)), a:rtDayLbl(m.xp,es)+(tm(L(m))?' · '+tm(L(m)):''), b:m.d?L(m.d):L(m)})))
+    .filter(k=>k.xp>=RT_FROM).sort((x,y)=>x.xp-y.xp);
+  // fila de arriba: las reuniones y tests de cada día, como los milestones del Calendar
+  h+=`<div class="rtrow rtmrow"><div class="rtname">${es?'Reuniones y tests':'Meetings and tests'}</div><div class="rttrack">${DAYS.map((x,i)=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}">${keys.filter(k=>Math.floor(k.xp)===RT_FROM+i).sort((x,y)=>(x.t?0:1)-(y.t?0:1)||x.t.localeCompare(y.t,undefined,{numeric:true})||x.xp-y.xp).map(k=>`<div class="rtm${k.test?' test':''}"${tipAttr({es:k.a,en:k.a,p:{es:k.b,en:k.b}})}>${k.t?`<b>${esc(k.t)}</b>`:''}${esc(k.n)}</div>`).join('')}</div>`).join('')}</div></div>`;
+  h+=`</div><div class="rtg rtg2">`;
   RT_ROWS.forEach((r,ri)=>{
     h+=`<div class="rtrow" data-row="${ri}"><div class="rtname"${EDITABLE?` data-rowname="${ri}" title="${es?'Clic para cambiar el nombre':'Click to rename'}"`:''}>${esc(L(rtRow(ri)))}</div><div class="rttrack">${cols()}`;
     items.filter(b=>b.kind==='bar'&&b.row===ri&&!rtOff.has(b.c)).forEach(b=>{ const end=b.e, a=Math.max(b.a,RT_FROM); if(end<=RT_FROM) return; h+=`<div class="rtbar ${b.c}${end-a<=1?' nar':''}" data-id="${b.id}" style="left:calc(${at(a)} + 4px);width:calc(${pct(end-a)} - 8px)"${tipAttr(b.tip&&(b.tip.p||b.tip.list)?b.tip:null)}>${esc(L(b))}${EDITABLE?'<s class="rth l"></s><s class="rth r"></s>':''}</div>`; });
-    items.filter(m=>m.kind==='dia'&&m.row===ri).forEach(m=>{ if(m.xp<RT_FROM) return; h+=`<div class="rtdia" data-id="${m.id}" style="left:${at(m.xp)}"${tipAttr(diaTip(m))}><i></i><span>${esc(L(m))}</span>${m.d?`<em>${esc(L(m.d))}</em>`:''}</div>`; });
+    items.filter(m=>m.kind==='dia'&&m.row===ri).forEach(m=>{ if(m.xp<RT_FROM) return; h+=`<div class="rtdia${rtIsTest(m)?'':' meet'}" data-id="${m.id}" style="left:${at(m.xp)}"${tipAttr(diaTip(m))}><i></i><span>${esc(L(m))}</span>${m.d?`<em>${esc(L(m.d))}</em>`:''}</div>`; });
     h+=`</div></div>`;
   });
   h+=`</div></div>`;
@@ -2358,16 +2385,10 @@ function renderRutas(){
   const ib=c=>`<i class="rtbar ${c}" style="position:static;height:12px;padding:0;box-shadow:none"></i>`;
   h+=`<div class="rtleg">`+sw('d3',es?'3D y ajustes':'3D and fixes',ib('d3'))+sw('jug',es?'Jugabilidad':'Gameplay',ib('jug'))+sw('fix',es?'Ajustes después del test':'Fixes after the test',ib('fix'))+sw('mar',es?'Margen':'Buffer','<i style="background:var(--gridStrong)"></i>')
     +`<button type="button" class="rtsw rtonly${onlyMeet?' on':''}" data-rt="__meet">${onlyMeet?(es?'Ver todo':'Show everything'):(es?'Ver solo reuniones y tests':'Show only meetings and tests')}</button>`
-    +`<span><i class="dm"></i>${es?'Test o reunión':'Test or meeting'}</span>${DAYS.some(x=>x[4]==='fer')?`<span><i style="background:repeating-linear-gradient(45deg,transparent,transparent 3px,var(--gridStrong) 3px,var(--gridStrong) 6px)"></i>${es?'Feriado':'Holiday'}</span>`:''}<span><i style="background:var(--today);border:1px solid var(--todayLine)"></i>${es?'Hoy':'Today'}</span></div>`;
+    +`<span><i class="dm meet"></i>${es?'Reunión':'Meeting'}</span><span><i class="dm"></i>Test</span>${DAYS.some(x=>x[4]==='fer')?`<span><i style="background:repeating-linear-gradient(45deg,transparent,transparent 3px,var(--gridStrong) 3px,var(--gridStrong) 6px)"></i>${es?'Feriado':'Holiday'}</span>`:''}<span><i style="background:var(--today);border:1px solid var(--todayLine)"></i>${es?'Hoy':'Today'}</span></div>`;
   h+=`<p class="rthint">${es?'Pasá el cursor por una barra con ⓘ o por un rombo para ver el detalle.':'Hover a bar with ⓘ or a diamond to see the details.'}</p>`;
   if(EDITABLE) h+=`<div class="rtedbar"><span>✏️ ${es?'Arrastrá los rombos (también a otra fila) y las barras; estirá una barra desde sus bordes. Clic para editar o borrar. Doble clic en un lugar vacío para agregar una reunión o un proceso.':'Drag the diamonds (also to another row) and the bars; stretch a bar from its edges. Click to edit or delete. Double-click an empty spot to add a meeting or a process.'}</span><button type="button" class="tmbtn ghost" data-rtundo${rtUndo.length?'':' disabled'}>↶ ${es?'Deshacer':'Undo'}</button>${rutasState&&(Object.keys(rutasState.it||{}).length||Object.keys(rutasState.rows||{}).length)?`<button type="button" class="tmbtn ghost" data-rtreset>${es?'Volver todo a como estaba':'Reset everything'}</button>`:''}</div>`;
-  // referencias: las de RT_KEY siguen a su rombo; los rombos nuevos suman la suya
-  const tm=lbl=>(String(lbl).match(/\d{1,2}:\d{2}/)||[''])[0];
-  const keys=RT_KEY_AT.map((id,i)=>{ const m=items.find(x=>x.id===id); if(!m) return null; const [pre,txt]=L(RT_KEY)[i], t=pre.split(' · ').slice(1).join(' · ');
-      return {xp:m.xp, a:rtDayLbl(m.xp,es)+(t?' · '+t:''), b:txt}; }).filter(Boolean)
-    .concat(items.filter(m=>m.kind==='dia'&&m.nu).map(m=>({xp:m.xp, a:rtDayLbl(m.xp,es)+(tm(L(m))?' · '+tm(L(m)):''), b:m.d?L(m.d):L(m)})))
-    .filter(k=>k.xp>=RT_FROM).sort((x,y)=>x.xp-y.xp);
-  h+=`<div class="rtkey">${keys.map(k=>`<div><b>◆ ${esc(k.a)}</b> ${esc(k.b)}</div>`).join('')}</div>`;
+  h+=`<div class="rtkey">${keys.map(k=>`<div><b${k.test?'':' class="meet"'}>◆ ${esc(k.a)}</b> ${esc(k.b)}</div>`).join('')}</div>`;
   body.innerHTML=h;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('#rtBody .rtsw'); if(!b) return; const c=b.dataset.rt;
