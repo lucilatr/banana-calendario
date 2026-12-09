@@ -333,6 +333,11 @@
     .sbfoot #pubBtn{width:auto;}
   }
   .main{flex:1;min-width:0;}
+  body.sbhide .sidebar{display:none;}
+  #sbShow{display:none;}
+  body.sbhide #sbShow{display:flex;align-items:center;justify-content:center;position:fixed;top:12px;left:12px;z-index:150;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#1b150d;color:#f6c445;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+  body.sbhide .main .vhead{padding-left:62px;}
+  @media print{ #sbShow{display:none!important;} }
   .view{display:none;}
   .view.active{display:block;}
   .view .wrap{max-width:100%;}
@@ -3795,6 +3800,10 @@ window.addEventListener('hashchange',viewFromHash); viewFromHash();
 $('#sbToggle').onclick=()=>{ $('#sidebar').classList.toggle('collapsed'); };
 // al abrir directo en la Estructura, el menú lateral arranca plegado para dejarle lugar a la tabla
 if(location.hash.replace('#','').split(/[?&]/)[0]==='guion' && innerWidth>900) $('#sidebar').classList.add('collapsed');
+// si se abre directo en Rutas (#rutas), el menú arranca oculto del todo; el botón ☰ lo vuelve a mostrar
+(function(){ const b=document.createElement('button'); b.type='button'; b.id='sbShow'; b.title='Menú'; b.setAttribute('aria-label','Menú'); b.textContent='☰'; document.body.appendChild(b);
+  b.onclick=()=>document.body.classList.remove('sbhide');
+  if(location.hash.replace('#','').split(/[?&]/)[0]==='rutas') document.body.classList.add('sbhide'); })();
 $('#shotsCollapse').onclick=()=>{ $('#shotsCollapse').classList.toggle('closed'); $('#shotsBody').classList.toggle('hiddenc'); };
 $('#shotsBody').addEventListener('click',(e)=>{
   const cb=e.target.closest('input[type=checkbox]');
