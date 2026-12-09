@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T18:18:50.659Z",
+  "updated": "2026-12-09T19:49:07.506Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2335,7 +2335,7 @@
         },
         "note": "Averiguar cuántas horas.",
         "id": "ailen",
-        "name": "Ailén (AT · Álvarez Thomas)",
+        "name": "Aylen (AT · Álvarez Thomas)",
         "role": "Animación con AI"
       },
       {
@@ -2426,5 +2426,13 @@
         }
       }
     ]
+  },
+  "rutas": {
+    "it": {
+      "0d1": {
+        "es": "Sync 11:00 + playtest fixes",
+        "en": "Sync 11:00"
+      }
+    }
   }
 }
