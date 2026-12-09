@@ -2259,6 +2259,8 @@ const refImg=(src)=>src?`<details class="mref"><summary>${lang==='es'?'Ver refer
 // índices de días que usan las barras (a, b) y los rombos (x); la vista arranca en RT_FROM (9 Dic, pedido de Lu: sin vie 4, lun 7 ni mar 8, con el fin de semana 12-13, hasta el 23)
 const RT_DAYS=[['2026-12-04','Vie','Fri',4],['2026-12-07','Lun','Mon',7],['2026-12-08','Mar','Tue',8,'fer'],['2026-12-09','Mié','Wed',9],['2026-12-10','Jue','Thu',10],['2026-12-11','Vie','Fri',11],['2026-12-12','Sáb','Sat',12,'we'],['2026-12-13','Dom','Sun',13,'we'],['2026-12-14','Lun','Mon',14,'wk'],['2026-12-15','Mar','Tue',15],['2026-12-16','Mié','Wed',16],['2026-12-17','Jue','Thu',17],['2026-12-18','Vie','Fri',18],['2026-12-19','Sáb','Sat',19,'we'],['2026-12-20','Dom','Sun',20,'we'],['2026-12-21','Lun','Mon',21,'wk'],['2026-12-22','Mar','Tue',22],['2026-12-23','Mié','Wed',23]];
 const RT_FROM=3;
+// desde esta fila de RT_ROWS (Misiones de la ruta) van las filas de rutas, separadas de los vehículos
+const RT_ROUTES_FROM=8;
 // detalle de «Ajustes del 3 Dic» de De lujo: la lista de tareas del 3 dic (sin lo tachado; los cajones van en el Básico)
 const RT_LUJO={
   es:[['En general',['Piden sushi.','Piden copitas que se llenan en un dispenser (espumante).','Antifaz: el pasajero lo pide, se lo llevás y se duerme. Si no, se enoja y se impacienta.','Pasajero con gases: se infla y hay que llevarlo a un sector flatulento. Si no, explota y muere.','Pasajeros que roncan: llevarlos a un sector de depósito y despertarlos con un toquecito.']],
@@ -2375,6 +2377,7 @@ function renderRutas(){
   h+=`<div class="rtrow rtmrow"><div class="rtname">${es?'Reuniones y tests':'Meetings and tests'}</div><div class="rttrack">${DAYS.map((x,i)=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}">${keys.filter(k=>Math.floor(k.xp)===RT_FROM+i).sort((x,y)=>(x.t?0:1)-(y.t?0:1)||x.t.localeCompare(y.t,undefined,{numeric:true})||x.xp-y.xp).map(k=>`<div class="rtm${k.test?' test':''}"${tipAttr({es:k.a,en:k.a,p:{es:k.b,en:k.b}})}>${k.t?`<b>${esc(k.t)}</b>`:''}${esc(k.n)}</div>`).join('')}</div>`).join('')}</div></div>`;
   h+=`</div><div class="rtg rtg2">`;
   RT_ROWS.forEach((r,ri)=>{
+    if(ri===RT_ROUTES_FROM) h+=`</div><div class="rtg rtg2">`; // misiones y todas las rutas: bloque aparte de los aviones
     h+=`<div class="rtrow" data-row="${ri}"><div class="rtname"${EDITABLE?` data-rowname="${ri}" title="${es?'Clic para cambiar el nombre':'Click to rename'}"`:''}>${esc(L(rtRow(ri)))}</div><div class="rttrack">${cols()}`;
     items.filter(b=>b.kind==='bar'&&b.row===ri&&!rtOff.has(b.c)).forEach(b=>{ const end=b.e, a=Math.max(b.a,RT_FROM); if(end<=RT_FROM) return; h+=`<div class="rtbar ${b.c}${end-a<=1?' nar':''}" data-id="${b.id}" style="left:calc(${at(a)} + 4px);width:calc(${pct(end-a)} - 8px)"${tipAttr(b.tip&&(b.tip.p||b.tip.list)?b.tip:null)}>${esc(L(b))}${EDITABLE?'<s class="rth l"></s><s class="rth r"></s>':''}</div>`; });
     items.filter(m=>m.kind==='dia'&&m.row===ri).forEach(m=>{ if(m.xp<RT_FROM) return; h+=`<div class="rtdia${rtIsTest(m)?'':' meet'}" data-id="${m.id}" style="left:${at(m.xp)}"${tipAttr(diaTip(m))}><i></i><span>${esc(L(m))}</span>${m.d?`<em>${esc(L(m.d))}</em>`:''}</div>`; });
