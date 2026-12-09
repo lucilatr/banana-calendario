@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:10:39.345Z",
+  "updated": "2026-12-09T20:10:46.351Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2524,7 +2524,9 @@
       },
       "5d1": {
         "xp": 11.75,
-        "row": 5
+        "row": 5,
+        "es": "Test 16:00",
+        "en": "Test"
       },
       "nmxgkaitb": {
         "nu": "bar",
