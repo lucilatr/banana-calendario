@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T17:45:39.587Z",
+  "updated": "2026-12-09T17:50:15.612Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2265,10 +2265,7 @@
         "note": "Algunos momentos durante el día"
       },
       {
-        "id": "alvarez",
-        "name": "Equipo Álvarez Tomas (coordina Abril)",
-        "role": "Animaciones con AI",
-        "status": "ask",
+        "status": "ok",
         "h": 4,
         "days": [
           1,
@@ -2285,7 +2282,6 @@
           "2027-02": 1,
           "2027-03": 1
         },
-        "note": "Todas las animaciones nuevas salen de ellos. Averiguar quiénes son y cuántas horas.",
         "weeks": {
           "2026-12-07": 1,
           "2026-12-14": 1,
@@ -2299,7 +2295,48 @@
           "2027-02-08": 1,
           "2027-02-15": 1,
           "2027-02-22": 1
-        }
+        },
+        "note": "Averiguar cuántas horas.",
+        "id": "abril",
+        "name": "Abril (AT · Álvarez Thomas)",
+        "role": "Coordinación y referencias de animación"
+      },
+      {
+        "status": "ok",
+        "h": 4,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "weeks": {
+          "2026-12-07": 1,
+          "2026-12-14": 1,
+          "2026-12-21": 1,
+          "2026-12-28": 1,
+          "2027-01-04": 1,
+          "2027-01-11": 1,
+          "2027-01-18": 1,
+          "2027-01-25": 1,
+          "2027-02-01": 1,
+          "2027-02-08": 1,
+          "2027-02-15": 1,
+          "2027-02-22": 1
+        },
+        "note": "Averiguar cuántas horas.",
+        "id": "ailen",
+        "name": "Ailén (AT · Álvarez Thomas)",
+        "role": "Animación con AI"
       },
       {
         "id": "sfx",
