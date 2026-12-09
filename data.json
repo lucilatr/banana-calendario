@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T16:12:00.341Z",
+  "updated": "2026-12-09T16:12:18.343Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -560,7 +560,8 @@
       "who": "VALEN"
     },
     "t1384jxd": {
-      "ord": 1
+      "ord": 1,
+      "who": "VALEN"
     },
     "t1lx8jqv": {
       "ord": 2
