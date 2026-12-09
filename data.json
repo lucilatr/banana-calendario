@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:36:16.526Z",
+  "updated": "2026-12-09T21:08:37.289Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2473,25 +2473,30 @@
         "c": "d3"
       },
       "8b0": {
-        "a": 10.2,
-        "e": 11,
-        "del": true
+        "a": 9,
+        "e": 16
       },
       "8d0": {
-        "xp": 15.47,
-        "row": 8
+        "xp": 8.35,
+        "row": 8,
+        "es": "Reunión 11:00",
+        "en": "Meeting 11:00"
       },
       "5b0": {
-        "a": 5.5,
-        "e": 6
+        "a": 10.5,
+        "e": 11
       },
       "5d0": {
-        "xp": 8.25,
-        "row": 5
+        "xp": 11.65,
+        "row": 5,
+        "es": "Reunión 16:00",
+        "en": "Meeting 16:00"
       },
       "6d0": {
-        "xp": 8.25,
-        "row": 6
+        "xp": 11.65,
+        "row": 6,
+        "es": "Reunión 16:00",
+        "en": "Meeting 16:00"
       },
       "nmxgk59fk": {
         "nu": "bar",
@@ -2510,47 +2515,35 @@
         "en": "3D fixes and gameplay",
         "c": "jug"
       },
-      "nmxgk9w4p": {
-        "nu": "bar",
-        "row": 6,
-        "c": "jug",
-        "a": 8.25,
-        "e": 11.75,
-        "es": "Jugabilidad",
-        "en": ""
-      },
       "6d1": {
         "xp": 11.75,
         "row": 6,
         "es": "Test 16:00",
-        "en": "Test"
+        "en": "Test",
+        "del": true
       },
       "5d1": {
         "xp": 11.75,
         "row": 5,
         "es": "Test 16:00",
-        "en": "Test"
-      },
-      "nmxgkaitb": {
-        "nu": "bar",
-        "row": 5,
-        "c": "jug",
-        "a": 8.25,
-        "e": 11.75,
-        "es": "Jugabilidad",
-        "en": ""
+        "en": "Test",
+        "del": true
       },
       "1b0": {
         "a": 5,
         "e": 9.65
       },
       "8b1": {
-        "del": true
+        "a": 16,
+        "e": 17
       },
       "0b1": {
         "a": 3.5,
         "e": 5.55
       }
+    },
+    "mig": {
+      "german9dic": 1
     }
   }
 }
