@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T16:34:44.226Z",
+  "updated": "2026-12-09T17:45:08.884Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2169,5 +2169,207 @@
         "pend": "idea"
       }
     }
+  },
+  "team": {
+    "rows": [
+      {
+        "id": "valen",
+        "name": "Valentín Frare",
+        "role": "Dev",
+        "status": "ok",
+        "h": 8,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": ""
+      },
+      {
+        "id": "agus",
+        "name": "Agustín (Agezma)",
+        "role": "Dev",
+        "status": "ok",
+        "h": 8,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": ""
+      },
+      {
+        "id": "carlini",
+        "name": "Federico Carlini",
+        "role": "Arte",
+        "status": "ok",
+        "h": 4,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": "Medio tiempo"
+      },
+      {
+        "id": "fer",
+        "name": "Fernando Maldonado",
+        "role": "Dirección y apoyo de animación",
+        "status": "ok",
+        "h": 2,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": "Algunos momentos durante el día"
+      },
+      {
+        "id": "alvarez",
+        "name": "Equipo Álvarez Tomas (coordina Abril)",
+        "role": "Animaciones con AI",
+        "status": "ask",
+        "h": 4,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": "Todas las animaciones nuevas salen de ellos. Averiguar quiénes son y cuántas horas.",
+        "weeks": {
+          "2026-12-07": 1,
+          "2026-12-14": 1,
+          "2026-12-21": 1,
+          "2026-12-28": 1,
+          "2027-01-04": 1,
+          "2027-01-11": 1,
+          "2027-01-18": 1,
+          "2027-01-25": 1,
+          "2027-02-01": 1,
+          "2027-02-08": 1,
+          "2027-02-15": 1,
+          "2027-02-22": 1
+        }
+      },
+      {
+        "id": "sfx",
+        "name": "Santiago Tereso",
+        "role": "Sound effects: pulir el sonido",
+        "status": "ok",
+        "h": 4,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 0,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": ""
+      },
+      {
+        "id": "lu",
+        "name": "Lucila Trobbiani",
+        "role": "Producción",
+        "status": "ok",
+        "h": 8,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": ""
+      },
+      {
+        "id": "3d",
+        "name": "A definir",
+        "role": "3D: pulir el look de los vehículos",
+        "status": "maybe",
+        "h": 4,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 0,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 1
+        },
+        "note": ""
+      }
+    ]
   }
 }
