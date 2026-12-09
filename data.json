@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:09:27.787Z",
+  "updated": "2026-12-09T20:09:32.253Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2523,6 +2523,15 @@
       "5d1": {
         "xp": 11.75,
         "row": 5
+      },
+      "nmxgkaitb": {
+        "nu": "bar",
+        "row": 5,
+        "c": "jug",
+        "a": 9,
+        "e": 10,
+        "es": "Jugabilidad",
+        "en": ""
       }
     }
   }
