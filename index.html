@@ -883,6 +883,60 @@
   .rtkey{margin-top:16px;font-size:14px;line-height:1.75;}
   .rtkey b{color:var(--c-port-a);}
   .rthint{margin-top:10px;font-size:13px;color:var(--muted);}
+  .tm{padding:8px 24px 28px;}
+  .tm .tmsub{color:var(--muted);font-size:14px;margin:2px 0 16px;max-width:900px;}
+  .tmscroll{overflow-x:auto;}
+  .tmt{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px;font-size:13.5px;border:1px solid var(--grid);border-radius:10px;overflow:hidden;background:var(--bg);}
+  .tmt th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);background:var(--panel);padding:9px 10px;border-bottom:1px solid var(--grid);white-space:nowrap;}
+  .tmt td{padding:5px 8px;border-top:1px solid var(--grid);vertical-align:middle;}
+  .tmt tbody tr:first-child td{border-top:0;}
+  .tmt .c{text-align:center;}
+  .tmin{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 7px;width:100%;min-width:120px;box-sizing:border-box;}
+  .tmin:not(:disabled):hover,.tmin:focus{border-color:var(--gridStrong);background:var(--panel);outline:none;}
+  .tmin.tmh{width:64px;min-width:0;text-align:center;font-variant-numeric:tabular-nums;}
+  .tmin.tmnote{min-width:170px;font-size:12.5px;color:var(--muted);resize:vertical;line-height:1.35;display:block;}
+  .tmwho{min-width:260px;}
+  .tmin.tmname{font-weight:700;padding-bottom:1px;}
+  .tmin.tmrolein{font-size:12.5px;color:var(--muted);padding-top:1px;}
+  .tmsel{font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 8px;border:1px solid var(--gridStrong);background:var(--panel);color:var(--text);}
+  .tmsel.s-ok{border-color:var(--c-dev-a);color:var(--c-dev-a);}
+  .tmsel.s-ask,.tmsel.s-maybe{border-color:#f59e0b;color:#b7791f;}
+  .tmsel.s-find{border-color:var(--c-port-a);color:var(--c-port-a);}
+  .tmdays{white-space:nowrap;}
+  .tmck{display:inline-flex;position:relative;margin:0 2px;cursor:pointer;}
+  .tmck input{position:absolute;opacity:0;pointer-events:none;}
+  .tmck span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;border:1px solid var(--gridStrong);font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);}
+  .tmck.we span{border-style:dashed;}
+  .tmck input:checked+span{background:var(--c-dev-a);border-color:var(--c-dev-a);color:#fff;}
+  .tmck.mo input:not(:checked)+span{color:transparent;}
+  .tmck input:focus-visible+span{outline:2px solid var(--c-port-a);outline-offset:1px;}
+  .tmck input:disabled+span{cursor:default;}
+  .tmact{white-space:nowrap;width:1%;}
+  .tmwho .tmin{min-width:0;}
+  .tmact button{font:inherit;font-size:12px;border:1px solid var(--grid);background:var(--bg);color:inherit;border-radius:6px;padding:2px 6px;margin-left:2px;cursor:pointer;}
+  .tmact button:disabled{opacity:.3;cursor:default;}
+  .tmbar{display:flex;gap:10px;margin-top:10px;}
+  .tmbtn{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:8px;border:1px solid var(--c-dev-a);background:var(--bg);color:var(--c-dev-a);cursor:pointer;}
+  .tmbtn.ghost{border-color:var(--grid);color:var(--muted);font-weight:600;}
+  .tmh2{font-size:16px;margin:28px 0 10px;}
+  .tmh2+.tmsub{margin-top:-4px;}
+  .tmwk{min-width:0;width:auto;}
+  .tmwk th.tmmh{color:var(--text);font-size:12.5px;border-left:2px solid var(--gridStrong);}
+  .tmwk th.tmwd{font-weight:600;padding:6px 4px;min-width:30px;}
+  .tmwk .first{border-left:2px solid var(--gridStrong);}
+  .tmwk td.tmwn{min-width:220px;padding:6px 10px;}
+  .tmwk .tmwn .tmrole{display:block;font-size:12px;color:var(--muted);}
+  .tmwk td.tmwc{padding:4px 3px;}
+  .tmwb{width:28px;height:26px;border-radius:6px;border:1px solid var(--gridStrong);background:var(--bg);cursor:pointer;padding:0;display:block;margin:0 auto;}
+  .tmwb.on{background:var(--c-dev-a);border-color:var(--c-dev-a);}
+  .tmwb:disabled{cursor:default;}
+  .tmwb:focus-visible{outline:2px solid var(--c-port-a);outline-offset:1px;}
+  .tmck.mo.part input:checked+span{background:transparent;color:var(--c-dev-a);font-size:10.5px;width:30px;}
+  .tmsum td{font-variant-numeric:tabular-nums;}
+  .tmsum td span{display:block;font-size:11.5px;color:var(--muted);}
+  .tmsum td .tmrole,.tmt tfoot .tmrole{display:block;font-size:12px;color:var(--muted);font-weight:400;}
+  .tmsum td.muted{color:var(--muted);}
+  .tmt tfoot td{background:var(--panel);border-top:2px solid var(--gridStrong);font-weight:700;}
   .rthd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
   .rtpdf{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:8px;border:1px solid var(--gridStrong);background:var(--panel);color:var(--text);cursor:pointer;}
   .rtpdf:hover{border-color:var(--c-port-a);}
@@ -932,6 +986,7 @@
       <div class="sbsec" data-es="Equipo" data-en="Team">Equipo</div>
       <button class="sbitem" data-view="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lb" data-es="Tareas" data-en="Tasks">Tareas</span></button>
       <button class="sbitem" data-view="meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lb" data-es="Reuniones" data-en="Meetings">Reuniones</span></button>
+      <button class="sbitem" data-view="equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M9 4v17M15 4v17"/></svg><span class="lb" data-es="Equipo al 31 Mar" data-en="Team to Mar 31">Equipo al 31 Mar</span></button>
       <button class="sbitem" data-view="workflows"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lb">Workflows</span></button>
       <div class="sbsec" data-es="Breakdown" data-en="Breakdown">Breakdown</div>
       <button class="sbitem" data-view="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="lb" data-es="Juego" data-en="Game">Juego</span></button>
@@ -1045,6 +1100,11 @@
       <div class="vhead"><h1 data-es="✅ Tareas" data-en="✅ Tasks">✅ Tareas</h1></div>
       <label class="tksearch"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input type="search" id="tkSearch" autocomplete="off"></label>
       <div class="tk" id="tkBody"></div>
+    </section>
+
+    <section class="view" id="view-equipo">
+      <div class="vhead"><h1 data-es="👥 Equipo hasta el 31 de marzo" data-en="👥 Team through March 31">👥 Equipo hasta el 31 de marzo</h1></div>
+      <div class="tm" id="tmBody"></div>
     </section>
 
     <section class="view" id="view-workflows">
@@ -1844,7 +1904,7 @@ const EDITABLE = location.protocol==='file:' || location.search.includes('edit')
 let barOverrides={}, lastPublished=null, undoStack=[], redoStack=[];
 function saveOverrides(){ try{ localStorage.setItem('banana_bars',JSON.stringify(barOverrides)); }catch(e){} markDirty(); }
 // ---- checklist de tomas/capturas para el trailer ----
-let shotState={}, taskState={}, scriptState=null;
+let shotState={}, taskState={}, scriptState=null, teamState=null;
 function saveTasks(){ try{ localStorage.setItem('banana_tasks',JSON.stringify(taskState)); }catch(e){} markDirty(); }
 function saveShots(){ try{ localStorage.setItem('banana_shots',JSON.stringify(shotState)); }catch(e){} markDirty(); }
 const SHOTS=[
@@ -1913,17 +1973,17 @@ function merge3(b,m,t){ if(J(m)===J(b)) return clone(t); if(J(t)===J(b)||J(t)===
   const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(isO(b)&&isO(m)&&isO(t)){ const o={}; new Set([...Object.keys(b),...Object.keys(m),...Object.keys(t)]).forEach(k=>{ const v=merge3(b[k],m[k],t[k]); if(v!==undefined) o[k]=v; }); return o; }
   return clone(m); }
-const curState=()=>({version:1, updated:lastPublished, barOverrides, shots:shotState, tasks:taskState, script:scriptState});
+const curState=()=>({version:1, updated:lastPublished, barOverrides, shots:shotState, tasks:taskState, script:scriptState, ...(teamState?{team:teamState}:{})});
 async function fetchRemote(cond){ const r=await fetch(API+`?ref=${GH.branch}`,{headers:ghHead(cond&&remote.etag?{'If-None-Match':remote.etag}:{}),cache:'no-store'});
   if(r.status===304) return null; if(!r.ok) throw new Error('api '+r.status);
   const j=await r.json(); return {data:JSON.parse(b64dec(j.content)), sha:j.sha, etag:r.headers.get('ETag')}; }
 function useRemote(x){ remote={base:clone(x.data), sha:x.sha, etag:x.etag||remote.etag}; }
 // pone en pantalla un estado (sin marcarlo como cambio propio)
-function applyState(d,keepLocalScript){ barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; lastPublished=(d&&d.updated)||null;
+function applyState(d,keepLocalScript){ barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; teamState=(d&&d.team)||null; lastPublished=(d&&d.updated)||null;
   if(!keepLocalScript){ try{ localStorage.removeItem('banana_script'); }catch(e){} }
   scriptState=pickScript(d&&d.script,lastPublished);
   try{ localStorage.setItem('banana_bars',J(barOverrides)); localStorage.setItem('banana_tasks',J(taskState)); localStorage.setItem('banana_shots',J(shotState)); if(d&&d.script) localStorage.setItem('banana_script',J(scriptState)); }catch(e){} }
-function rerenderAll(){ try{ render(); renderTasks(); renderSummary(); renderScript(); renderShots(); }catch(e){} }
+function rerenderAll(){ try{ render(); renderTeam(); renderTasks(); renderSummary(); renderScript(); renderShots(); }catch(e){} }
 async function loadState(){
   try{ const x=await fetchRemote(false); useRemote(x); applyState(x.data,true); return; }catch(e){}
   try{ const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const d=await r.json(); remote={base:clone(d),sha:null,etag:null}; applyState(d,true); return; } }catch(e){}
@@ -1950,7 +2010,7 @@ async function publish(auto,msg){
       const res=await fetch(API,{method:'PUT',headers:ghHead(),body:J({message:msg||(auto?'Guardado automático':'Publicar calendario'),content,sha:latest.sha,branch:GH.branch})});
       if(res.status===409||res.status===422){ continue; }
       if(!res.ok){ const e=await res.json().catch(()=>({})); if(res.status===401){ localStorage.removeItem('banana_gh_token'); } throw new Error(res.status+' '+(e.message||'')); }
-      const j=await res.json(); const changedByOthers=J(merged.script)!==J(mine.script)||J(merged.barOverrides)!==J(mine.barOverrides)||J(merged.tasks)!==J(mine.tasks)||J(merged.shots)!==J(mine.shots);
+      const j=await res.json(); const changedByOthers=J(merged.script)!==J(mine.script)||J(merged.barOverrides)!==J(mine.barOverrides)||J(merged.tasks)!==J(mine.tasks)||J(merged.shots)!==J(mine.shots)||J(merged.team)!==J(mine.team);
       remote={base:clone(merged), sha:j.content&&j.content.sha, etag:null}; lastPublished=merged.updated;
       if(changedByOthers&&!ptrDown){ applyState(merged); rerenderAll(); }
       dirty=false; saving=false; if(btn) btn.textContent=old;
@@ -2141,6 +2201,7 @@ function render(){
 
   renderFilter();
   renderRutas();
+  renderTeam();
   applyExpanded();
   updateCountdown();
   updateMileAlert();
@@ -2271,6 +2332,89 @@ const RT_TIPS=[];
   document.addEventListener('focusout',hide);
   document.addEventListener('click',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); else hide(); });
   window.addEventListener('scroll',hide,true);
+})();
+// ===== Equipo al 31 Mar: a quién se necesita, qué días y cuántas horas; abajo, el resumen por mes =====
+// lo que se toca en ?edit se guarda en data.json (clave team); si todavía no hay nada guardado se arranca de TEAM_DEFAULT
+const TEAM_FROM='2026-12-10', TEAM_TO='2027-03-31';
+const TEAM_MONTHS=[['2026-12','Dic','Dec'],['2027-01','Ene','Jan'],['2027-02','Feb','Feb'],['2027-03','Mar','Mar']];
+// feriados nacionales de Argentina en el período (no cuentan como días de trabajo)
+const TEAM_HOLIDAYS=['2026-12-08','2026-12-25','2027-01-01','2027-02-08','2027-02-09','2027-03-24','2027-03-26'];
+const TEAM_STATUS={ok:{es:'Confirmado',en:'Confirmed'}, ask:{es:'A averiguar',en:'To find out'}, find:{es:'A buscar',en:'To hire'}, maybe:{es:'Quizás',en:'Maybe'}};
+const TEAM_DAYS=[['L','M'],['M','T'],['X','W'],['J','T'],['V','F'],['S','S'],['D','S']];
+const tmAll=[1,1,1,1,1,0,0], tmQ1={'2026-12':0,'2027-01':1,'2027-02':1,'2027-03':1}, tmFull={'2026-12':1,'2027-01':1,'2027-02':1,'2027-03':1};
+const TEAM_DEFAULT={rows:[
+  {id:'valen', name:'Valentín Frare', role:'Dev', status:'ok', h:8, days:tmAll, months:tmFull, note:''},
+  {id:'agus', name:'Agustín (Agezma)', role:'Dev', status:'ok', h:8, days:tmAll, months:tmFull, note:''},
+  {id:'carlini', name:'Federico Carlini', role:'Arte', status:'ok', h:4, days:tmAll, months:tmFull, note:'Medio tiempo'},
+  {id:'fer', name:'Fernando Maldonado', role:'Dirección y apoyo de animación', status:'ok', h:2, days:tmAll, months:tmFull, note:'Algunos momentos durante el día'},
+  {id:'alvarez', name:'Equipo Álvarez Tomas (coordina Abril)', role:'Animaciones con AI', status:'ask', h:4, days:tmAll, months:tmFull, note:'Todas las animaciones nuevas salen de ellos. Averiguar quiénes son y cuántas horas.'},
+  {id:'sfx', name:'Santiago Tereso', role:'Sound effects: pulir el sonido', status:'ok', h:4, days:tmAll, months:tmQ1, note:''},
+  {id:'lu', name:'Lucila Trobbiani', role:'Producción', status:'ok', h:8, days:tmAll, months:tmFull, note:''},
+  {id:'3d', name:'A definir', role:'3D: pulir el look de los vehículos', status:'maybe', h:4, days:tmAll, months:tmQ1, note:''}]};
+const tmState=()=>teamState||TEAM_DEFAULT;
+function saveTeam(){ markDirty(); renderTeam(); }
+// días hábiles de un mes dentro del período, según los días de la semana tildados
+// semanas (de lunes) del período; cada semana es del mes en que cae su lunes
+const TEAM_WEEKS=(()=>{ const out=[], d=new Date(2026,11,7); while(iso(d)<=TEAM_TO){ out.push(iso(d)); d.setDate(d.getDate()+7); } return out; })();
+const tmMonday=i=>{ const d=new Date(i+'T12:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); };
+// las semanas marcadas de cada persona (r.weeks); si todavía no tiene, salen de los meses tildados
+const tmWeeks=r=>r.weeks||Object.fromEntries(TEAM_WEEKS.filter(w=>r.months&&r.months[w.slice(0,7)]).map(w=>[w,1]));
+function tmWorkdays(ym,days,weeks){ let n=0; const [y,m]=ym.split('-').map(Number), d=new Date(y,m-1,1);
+  while(d.getMonth()===m-1){ const i=iso(d), wd=(d.getDay()+6)%7; if(i>=TEAM_FROM&&i<=TEAM_TO&&days[wd]&&!TEAM_HOLIDAYS.includes(i)&&(!weeks||weeks[tmMonday(i)])) n++; d.setDate(d.getDate()+1); }
+  return n; }
+function renderTeam(){
+  const b=$('#tmBody'); if(!b) return;
+  const es=lang==='es', st=tmState(), dis=EDITABLE?'':'disabled', esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmtH=h=>(Math.round(h*10)/10).toLocaleString(es?'es-AR':'en-US');
+  const full=ym=>tmWorkdays(ym,tmAll)*8; // horas de una persona a tiempo completo ese mes
+  let h=`<p class="tmsub">${es?'Quiénes necesitamos de acá al lanzamiento, qué días y cuántas horas por día. Diciembre cuenta desde el 10. No se cuentan los feriados nacionales.':'Who we need from now to launch, which days and how many hours a day. December counts from the 10th. National holidays don’t count.'}${EDITABLE?'':` ${es?'Se edita desde el modo edición.':'Editable in edit mode.'}`}</p>`;
+  h+=`<div class="tmscroll"><table class="tmt"><thead><tr><th>${es?'Persona y rol':'Person and role'}</th><th>${es?'Estado':'Status'}</th><th>${es?'Horas/día':'Hours/day'}</th><th>${es?'Días de la semana':'Weekdays'}</th>${TEAM_MONTHS.map(m=>`<th class="c">${es?m[1]:m[2]}</th>`).join('')}<th>${es?'Notas':'Notes'}</th>${EDITABLE?'<th></th>':''}</tr></thead><tbody>`;
+  st.rows.forEach((r,ri)=>{
+    h+=`<tr data-r="${ri}"><td class="tmwho"><input class="tmin tmname" data-f="name" value="${esc(r.name)}" ${dis}><input class="tmin tmrolein" data-f="role" value="${esc(r.role)}" placeholder="${es?'Rol':'Role'}" ${dis}></td>`
+      +`<td><select class="tmsel s-${r.status}" data-f="status" ${dis}>${Object.entries(TEAM_STATUS).map(([k,v])=>`<option value="${k}" ${k===r.status?'selected':''}>${es?v.es:v.en}</option>`).join('')}</select></td>`
+      +`<td><input class="tmin tmh" type="number" min="0" max="12" step="0.5" data-f="h" value="${r.h}" ${dis}></td>`
+      +`<td class="tmdays">${TEAM_DAYS.map((d,i)=>`<label class="tmck${i>4?' we':''}"><input type="checkbox" data-day="${i}" ${r.days[i]?'checked':''} ${dis}><span>${es?d[0]:d[1]}</span></label>`).join('')}</td>`
+      +TEAM_MONTHS.map(m=>{ const ws=TEAM_WEEKS.filter(w=>w.startsWith(m[0])), wk=tmWeeks(r), n=ws.filter(w=>wk[w]).length; return `<td class="c"><label class="tmck mo${n&&n<ws.length?' part':''}" title="${n}/${ws.length} ${es?'semanas':'weeks'}"><input type="checkbox" data-mo="${m[0]}" ${n?'checked':''} ${dis}><span>${n&&n<ws.length?n+'/'+ws.length:'✓'}</span></label></td>`; }).join('')
+      +`<td><textarea class="tmin tmnote" data-f="note" rows="2" ${dis}>${esc(r.note)}</textarea></td>`
+      +(EDITABLE?`<td class="tmact"><button type="button" data-mv="-1" title="${es?'Subir':'Move up'}" ${ri===0?'disabled':''}>↑</button><button type="button" data-mv="1" title="${es?'Bajar':'Move down'}" ${ri===st.rows.length-1?'disabled':''}>↓</button><button type="button" data-del title="${es?'Quitar':'Remove'}">🗑</button></td>`:'')+`</tr>`;
+  });
+  h+=`</tbody></table></div>`;
+  if(EDITABLE) h+=`<div class="tmbar"><button type="button" class="tmbtn" data-add>+ ${es?'Agregar persona':'Add person'}</button>${teamState?`<button type="button" class="tmbtn ghost" data-reset>${es?'Volver a la lista inicial':'Back to the initial list'}</button>`:''}</div>`;
+  // resumen por mes
+  // cuadro de semanas: se marca a quién se necesita cada semana
+  const mHead=TEAM_MONTHS.map(m=>{ const n=TEAM_WEEKS.filter(w=>w.startsWith(m[0])).length; return `<th class="c tmmh" colspan="${n}">${es?m[1]:m[2]}</th>`; }).join('');
+  h+=`<h2 class="tmh2">${es?'Semanas':'Weeks'}</h2><p class="tmsub">${es?'Marcá en qué semanas necesitás a cada persona. Cada columna es la semana que empieza ese lunes. Tildar o destildar un mes arriba marca o desmarca todas sus semanas.':'Mark which weeks you need each person. Each column is the week starting that Monday. Checking or unchecking a month above marks or clears all its weeks.'}</p>`;
+  h+=`<div class="tmscroll"><table class="tmt tmwk"><thead><tr><th rowspan="2">${es?'Persona':'Person'}</th>${mHead}</tr><tr>${TEAM_WEEKS.map(w=>{ const d=new Date(w+'T12:00'); return `<th class="c tmwd${w.slice(5,7)!==TEAM_WEEKS[TEAM_WEEKS.indexOf(w)-1]?.slice(5,7)?' first':''}" title="${es?'Semana del lunes':'Week of Monday'} ${d.getDate()}">${d.getDate()}</th>`; }).join('')}</tr></thead><tbody>`;
+  st.rows.forEach((r,ri)=>{ const wk=tmWeeks(r);
+    h+=`<tr data-r="${ri}"><td class="tmwn"><b>${esc(r.name)}</b><span class="tmrole">${esc(r.role)}</span></td>`+TEAM_WEEKS.map((w,wi)=>`<td class="c tmwc${w.slice(5,7)!==TEAM_WEEKS[wi-1]?.slice(5,7)?' first':''}"><button type="button" class="tmwb${wk[w]?' on':''}" data-wk="${w}" aria-pressed="${!!wk[w]}" ${dis} title="${esc(r.name)} · ${es?'semana del':'week of'} ${new Date(w+'T12:00').getDate()}/${+w.slice(5,7)}"></button></td>`).join('')+`</tr>`; });
+  h+=`</tbody></table></div>`;
+  const cell=(r,ym)=>{ if(!r.h) return null; const d=tmWorkdays(ym,r.days,tmWeeks(r)); return d?{d,h:d*r.h}:null; };
+  h+=`<h2 class="tmh2">${es?'Resumen por mes':'Monthly summary'}</h2><div class="tmscroll"><table class="tmt tmsum"><thead><tr><th>${es?'Persona':'Person'}</th>${TEAM_MONTHS.map(m=>`<th class="c">${es?m[1]:m[2]}</th>`).join('')}<th class="c">${es?'Total':'Total'}</th></tr></thead><tbody>`;
+  const tot={}; let totAll=0;
+  st.rows.forEach(r=>{ let rt=0;
+    h+=`<tr><td><b>${esc(r.name)}</b><span class="tmrole">${esc(r.role)}${r.status!=='ok'?` · ${es?TEAM_STATUS[r.status].es:TEAM_STATUS[r.status].en}`:''}</span></td>`+TEAM_MONTHS.map(m=>{ const c=cell(r,m[0]); if(!c) return `<td class="c muted">—</td>`;
+      tot[m[0]]=(tot[m[0]]||0)+c.h; rt+=c.h; return `<td class="c"><b>${fmtH(c.h)} h</b><span>${c.d} ${es?(c.d===1?'día':'días'):(c.d===1?'day':'days')}</span></td>`; }).join('')
+      +`<td class="c"><b>${fmtH(rt)} h</b></td></tr>`; totAll+=rt; });
+  h+=`</tbody><tfoot><tr><td>${es?'Total de horas':'Total hours'}</td>${TEAM_MONTHS.map(m=>`<td class="c"><b>${fmtH(tot[m[0]]||0)} h</b></td>`).join('')}<td class="c"><b>${fmtH(totAll)} h</b></td></tr>`
+    +`<tr><td>${es?'Equivale a personas a tiempo completo':'Full-time equivalent people'}<span class="tmrole">${es?'8 h por día, de lunes a viernes':'8 h a day, Monday to Friday'}</span></td>${TEAM_MONTHS.map(m=>`<td class="c"><b>${fmtH((tot[m[0]]||0)/full(m[0]))}</b><span>${es?'de':'of'} ${fmtH(full(m[0]))} h</span></td>`).join('')}<td class="c"></td></tr></tfoot></table></div>`;
+  b.innerHTML=h;
+}
+// edición (solo en ?edit): cada cambio guarda una copia completa en teamState
+(function(){
+  const b=document.getElementById('tmBody'); if(!b) return;
+  const cur=()=>teamState||(teamState=clone(TEAM_DEFAULT));
+  b.addEventListener('change',e=>{ if(!EDITABLE) return; const tr=e.target.closest('tr[data-r]'); if(!tr) return; const r=cur().rows[+tr.dataset.r], t=e.target;
+    if(t.dataset.f) r[t.dataset.f]=t.dataset.f==='h'?Math.max(0,+t.value||0):t.value;
+    else if(t.dataset.day!=null){ r.days=[...r.days]; r.days[+t.dataset.day]=t.checked?1:0; }
+    else if(t.dataset.mo){ const wk={...tmWeeks(r)}; TEAM_WEEKS.filter(w=>w.startsWith(t.dataset.mo)).forEach(w=>{ if(t.checked) wk[w]=1; else delete wk[w]; }); r.weeks=wk; }
+    saveTeam(); });
+  b.addEventListener('click',e=>{ if(!EDITABLE) return; const bt=e.target.closest('button'); if(!bt) return; const es=lang==='es';
+    if(bt.dataset.add!=null){ cur().rows.push({id:'p'+Date.now().toString(36), name:es?'Nombre':'Name', role:'', status:'find', h:4, days:[...tmAll], months:{...tmFull}, note:''}); return saveTeam(); }
+    if(bt.dataset.reset!=null){ if(confirm(es?'¿Volver a la lista inicial? Se pierden los cambios de esta planilla.':'Go back to the initial list? Changes in this sheet will be lost.')){ teamState=clone(TEAM_DEFAULT); saveTeam(); } return; }
+    const tr=bt.closest('tr[data-r]'); if(!tr) return; const rows=cur().rows, i=+tr.dataset.r;
+    if(bt.dataset.wk){ const wk={...tmWeeks(rows[i])}; if(wk[bt.dataset.wk]) delete wk[bt.dataset.wk]; else wk[bt.dataset.wk]=1; rows[i].weeks=wk; return saveTeam(); }
+    if(bt.dataset.mv){ const j=i+(+bt.dataset.mv); if(j<0||j>=rows.length) return; [rows[i],rows[j]]=[rows[j],rows[i]]; return saveTeam(); }
+    if(bt.dataset.del!=null){ if(confirm((es?'¿Quitar a ':'Remove ')+rows[i].name+'?')){ rows.splice(i,1); saveTeam(); } } });
 })();
 function renderMeetings(){
   const body=$('#meetBody'); if(!body) return;
@@ -3460,6 +3604,7 @@ function showView(v){ if(/^bio-/.test(v)) sbIdeas(true);
   else if(v==='guion') renderScript();
   else if(v==='calendar') applyExpanded();
   else if(v==='rutas') renderRutas();
+  else if(v==='equipo') renderTeam();
   else if(v==='galeria') loadGallery();
 }
 // Galería de ítems: página aparte en galeria/ (en el archivo local, la carpeta del repo); se carga la primera vez que se abre
