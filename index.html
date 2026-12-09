@@ -949,7 +949,7 @@
     body.print-rutas #view-rutas, body.print-rutas #view-rutas *{visibility:visible;}
     body.print-rutas #view-rutas{display:block!important;position:absolute;left:0;top:0;width:100%;}
     body.print-rutas *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-    body.print-rutas .rtpdf, body.print-rutas .rthint, body.print-rutas #rtTip{display:none!important;}
+    body.print-rutas .rtpdf, body.print-rutas .rthint, body.print-rutas #rtTip, body.print-rutas .rtedbar, body.print-rutas #rtEd, body.print-rutas .rth{display:none!important;}
     body.print-rutas .rtprinted{display:block;}
     body.print-rutas .rtscroll{overflow:visible;}
     body.print-rutas .rtg{min-width:0;}
@@ -964,6 +964,27 @@
     body.print-rutas #rtBody.rtmeet .rtrow:not(.rthead) .rttrack{height:58px;}
     body.print-rutas .rtkey{line-height:1.5;margin-top:10px;}
   }
+  #rtBody.rtedit [data-rowname]{cursor:text;}
+  #rtBody.rtedit [data-rowname]:hover{color:var(--c-dev-a);text-decoration:underline dotted;}
+  #rtBody.rtedit .rtbar, #rtBody.rtedit .rtdia{cursor:grab;touch-action:none;user-select:none;}
+  #rtBody.rtdragging, #rtBody.rtdragging *{cursor:grabbing!important;}
+  #rtBody.rtdragging .rtbar, #rtBody.rtdragging .rtdia{transition:none;}
+  .rth{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize!important;z-index:3;}
+  .rth.l{left:0;} .rth.r{right:0;}
+  .rtbar:hover .rth{background:rgba(255,255,255,.28);}
+  .rtedbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 4px;padding:8px 12px;border:1px dashed var(--gridStrong);border-radius:8px;font-size:12.5px;color:var(--muted);}
+  .rtedbar span{flex:1 1 320px;}
+  .rtedbar .tmbtn{padding:4px 10px;font-size:12px;}
+  .rtedbar .tmbtn[disabled]{opacity:.4;cursor:default;}
+  #rtEd, #rtAdd{position:fixed;z-index:210;background:var(--bg);color:var(--text);border:1px solid var(--gridStrong);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:12px;font-size:12.5px;}
+  #rtEd{width:340px;} #rtEd[hidden]{display:none;}
+  #rtEd .edt, #rtAdd .edt{font-weight:800;font-size:13px;margin-bottom:8px;}
+  #rtEd label{display:block;font-weight:600;color:var(--muted);margin-bottom:8px;}
+  #rtEd input, #rtEd select{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--grid);border-radius:6px;padding:5px 7px;}
+  #rtEd .edb{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  #rtEd .tmbtn{padding:5px 10px;font-size:12px;} #rtEd .edel{margin-left:auto;color:var(--c-port-a);}
+  #rtAdd{width:230px;padding:8px;} #rtAdd button{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;}
+  #rtAdd button:hover{background:var(--panel);}
   #rtTip{position:fixed;z-index:200;max-width:430px;background:#2b3240;color:#fff;font-size:12.5px;line-height:1.4;padding:10px 13px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;}
   #rtTip[hidden]{display:none;}
   #rtTip .tt{font-weight:800;font-size:13px;margin-bottom:5px;}
@@ -1795,6 +1816,12 @@ const MEETINGS=[
     agenda_es:[{t:"Recordatorio: lo que quedó sin definir el 9 Dic.", fold:true, sub:["Qué pasa si no calmás al bebé (hoy solo gatea resaltado y se ignora).","Repartir pedidos y eventos entre distintos vuelos en vez de tener todo en el mismo (propuesta de Federico).","Máscaras de oxígeno: en qué vuelos y sectores caen. La idea es activarlas al pasar por la zona volcánica, con ceniza."]}],
     agenda_en:[{t:"Reminder: what was left undecided on Dec 9.", fold:true, sub:["What happens if you don't calm the baby (today it just crawls highlighted and gets ignored).","Spreading requests and events across different flights instead of having everything in one (Federico's proposal).","Oxygen masks: which flights and areas they drop in. The idea is to trigger them when flying through the volcanic zone, with ash."]}]},
  ]},
+ {date:'2026-12-11', dlabel_es:'Viernes 11 de diciembre', dlabel_en:'Friday, December 11', items:[
+   {time:'11:00', es:'Sync', en:'Sync', req:[], opt:[],
+    goal_es:['Testear los ajustes del avión de lujo pedidos en la reunión del mié 9 Dic.'], goal_en:['Test the deluxe plane fixes requested in the Wed Dec 9 meeting.'],
+    agenda_es:[{t:'Testeo de los ajustes del avión de lujo pedidos en la reunión del mié 9 Dic.'}],
+    agenda_en:[{t:'Test of the deluxe plane fixes requested in the Wed Dec 9 meeting.'}]},
+ ]},
 ];
 
 let lang='es';
@@ -1904,7 +1931,7 @@ const EDITABLE = location.protocol==='file:' || location.search.includes('edit')
 let barOverrides={}, lastPublished=null, undoStack=[], redoStack=[];
 function saveOverrides(){ try{ localStorage.setItem('banana_bars',JSON.stringify(barOverrides)); }catch(e){} markDirty(); }
 // ---- checklist de tomas/capturas para el trailer ----
-let shotState={}, taskState={}, scriptState=null, teamState=null;
+let shotState={}, taskState={}, scriptState=null, teamState=null, rutasState=null;
 function saveTasks(){ try{ localStorage.setItem('banana_tasks',JSON.stringify(taskState)); }catch(e){} markDirty(); }
 function saveShots(){ try{ localStorage.setItem('banana_shots',JSON.stringify(shotState)); }catch(e){} markDirty(); }
 const SHOTS=[
@@ -1973,17 +2000,17 @@ function merge3(b,m,t){ if(J(m)===J(b)) return clone(t); if(J(t)===J(b)||J(t)===
   const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(isO(b)&&isO(m)&&isO(t)){ const o={}; new Set([...Object.keys(b),...Object.keys(m),...Object.keys(t)]).forEach(k=>{ const v=merge3(b[k],m[k],t[k]); if(v!==undefined) o[k]=v; }); return o; }
   return clone(m); }
-const curState=()=>({version:1, updated:lastPublished, barOverrides, shots:shotState, tasks:taskState, script:scriptState, ...(teamState?{team:teamState}:{})});
+const curState=()=>({version:1, updated:lastPublished, barOverrides, shots:shotState, tasks:taskState, script:scriptState, ...(teamState?{team:teamState}:{}), ...(rutasState?{rutas:rutasState}:{})});
 async function fetchRemote(cond){ const r=await fetch(API+`?ref=${GH.branch}`,{headers:ghHead(cond&&remote.etag?{'If-None-Match':remote.etag}:{}),cache:'no-store'});
   if(r.status===304) return null; if(!r.ok) throw new Error('api '+r.status);
   const j=await r.json(); return {data:JSON.parse(b64dec(j.content)), sha:j.sha, etag:r.headers.get('ETag')}; }
 function useRemote(x){ remote={base:clone(x.data), sha:x.sha, etag:x.etag||remote.etag}; }
 // pone en pantalla un estado (sin marcarlo como cambio propio)
-function applyState(d,keepLocalScript){ barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; teamState=tmMigrate((d&&d.team)||null); lastPublished=(d&&d.updated)||null;
+function applyState(d,keepLocalScript){ barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; teamState=tmMigrate((d&&d.team)||null); rutasState=(d&&d.rutas)||null; rtSyncGantt(); lastPublished=(d&&d.updated)||null;
   if(!keepLocalScript){ try{ localStorage.removeItem('banana_script'); }catch(e){} }
   scriptState=pickScript(d&&d.script,lastPublished);
   try{ localStorage.setItem('banana_bars',J(barOverrides)); localStorage.setItem('banana_tasks',J(taskState)); localStorage.setItem('banana_shots',J(shotState)); if(d&&d.script) localStorage.setItem('banana_script',J(scriptState)); }catch(e){} }
-function rerenderAll(){ try{ render(); renderTeam(); renderTasks(); renderSummary(); renderScript(); renderShots(); }catch(e){} }
+function rerenderAll(){ try{ render(); renderTeam(); renderRutas(); renderTasks(); renderSummary(); renderScript(); renderShots(); }catch(e){} }
 async function loadState(){
   try{ const x=await fetchRemote(false); useRemote(x); applyState(x.data,true); return; }catch(e){}
   try{ const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const d=await r.json(); remote={base:clone(d),sha:null,etag:null}; applyState(d,true); return; } }catch(e){}
@@ -2010,7 +2037,7 @@ async function publish(auto,msg){
       const res=await fetch(API,{method:'PUT',headers:ghHead(),body:J({message:msg||(auto?'Guardado automático':'Publicar calendario'),content,sha:latest.sha,branch:GH.branch})});
       if(res.status===409||res.status===422){ continue; }
       if(!res.ok){ const e=await res.json().catch(()=>({})); if(res.status===401){ localStorage.removeItem('banana_gh_token'); } throw new Error(res.status+' '+(e.message||'')); }
-      const j=await res.json(); const changedByOthers=J(merged.script)!==J(mine.script)||J(merged.barOverrides)!==J(mine.barOverrides)||J(merged.tasks)!==J(mine.tasks)||J(merged.shots)!==J(mine.shots)||J(merged.team)!==J(mine.team);
+      const j=await res.json(); const changedByOthers=J(merged.script)!==J(mine.script)||J(merged.barOverrides)!==J(mine.barOverrides)||J(merged.tasks)!==J(mine.tasks)||J(merged.shots)!==J(mine.shots)||J(merged.team)!==J(mine.team)||J(merged.rutas)!==J(mine.rutas);
       remote={base:clone(merged), sha:j.content&&j.content.sha, etag:null}; lastPublished=merged.updated;
       if(changedByOthers&&!ptrDown){ applyState(merged); rerenderAll(); }
       dirty=false; saving=false; if(btn) btn.textContent=old;
@@ -2241,8 +2268,9 @@ const RT_LUJO={
 const RT_ROWS=[
   {es:'De lujo (Jumbito)',en:'Deluxe (Jumbito)',bars:[
     {c:'d3',a:0,b:1,es:'Ajustes del 3 Dic',en:'Dec 3 changes',tip:{es:'Lo que se pidió en la reunión del 3 Dic',en:'What was asked in the Dec 3 meeting',list:RT_LUJO}},
-    {c:'fix',a:4,b:5,es:'Ajustes del test',en:'Test fixes',tip:{es:'Ajustes del test',en:'Test fixes',p:{es:'Lo que salga del test del miércoles 9 a las 11:00.',en:'Whatever comes out of the Wednesday 9, 11:00 test.'}}}],
-   dia:[{x:3,d:{es:'Test del de lujo y del básico',en:'Deluxe and basic test'},es:'Test 11:00',en:'Test 11:00',tip:{es:'Mié 9 · 11:00 · Test',en:'Wed 9 · 11:00 · Test',p:{es:'Se prueban los ajustes de 3D y jugabilidad del de lujo y los cambios para todos los aviones.',en:'Testing the deluxe 3D and gameplay changes and the changes for every plane.'}}}]},
+    {c:'fix',a:4,b:5.3,es:'Ajustes del test',en:'Test fixes',tip:{es:'Ajustes del test',en:'Test fixes',p:{es:'Los ajustes pedidos en el test del miércoles 9. Ya están en Tareas.',en:'The fixes requested in the Wednesday 9 test. They’re already in Tasks.'}}}],
+   dia:[{x:3,d:{es:'Test del de lujo y del básico',en:'Deluxe and basic test'},es:'Test 11:00',en:'Test 11:00',tip:{es:'Mié 9 · 11:00 · Test',en:'Wed 9 · 11:00 · Test',p:{es:'Se prueban los ajustes de 3D y jugabilidad del de lujo y los cambios para todos los aviones.',en:'Testing the deluxe 3D and gameplay changes and the changes for every plane.'}}},
+        {x:5.65,d:{es:'Testear los ajustes del 9 Dic',en:'Test the Dec 9 fixes'},es:'Sync 11:00',en:'Sync 11:00',tip:{es:'Vie 11 · 11:00 · Sync',en:'Fri 11 · 11:00 · Sync',p:{es:'Testeo de los ajustes del avión de lujo pedidos en la reunión del mié 9 Dic.',en:'Test of the deluxe plane fixes requested in the Wed Dec 9 meeting.'}}}]},
   {es:'Carguero',en:'Cargo plane',bars:[
     {c:'jug',a:5,b:9.4,es:'Jugabilidad nueva',en:'New gameplay',tip:{es:'Jugabilidad nueva del carguero',en:'New cargo-plane gameplay',p:{es:'El carguero está hecho, pero hoy solo se cargan cajas. No hay pasajeros: hay que sumar algo para que el vuelo sea divertido. Sale de la reunión de ideas del jueves 10.',en:'The cargo plane is built, but today you only load boxes. There are no passengers: it needs something that makes the flight fun. Comes from the Thursday 10 ideas meeting.'}}}],
    dia:[{x:4,d:{es:'Ideas del carguero',en:'Cargo plane ideas'},es:'Reunión 15:00',en:'Meeting 15:00',tip:{es:'Jue 10 · 15:00 · Reunión de ideas',en:'Thu 10 · 15:00 · Ideas meeting',p:{es:'Bajar ideas de lo que puede pasar en la jugabilidad del carguero, que no tiene pasajeros.',en:'Brainstorm what can happen in the cargo plane’s gameplay, with no passengers.'}}},
@@ -2275,10 +2303,32 @@ const RT_ROWS=[
     {c:'mar',a:13,b:14,es:'Margen',en:'Buffer'}],
    dia:[{x:12,d:{es:'Test de las 8 rutas',en:'Test of the 8 routes'},es:'Test 11:00',en:'Test 11:00',tip:{es:'Vie 18 · 11:00 · Test de las 8 rutas',en:'Fri 18 · 11:00 · Test of the 8 routes',p:{es:'Toda la jugabilidad y la estructura del juego, completa y básica.',en:'All the gameplay and game structure, complete and basic.'}}}]},
 ];
-const RT_KEY={es:[['Mié 9 · 11:00','test del de lujo y del básico'],['Jue 10 · 15:00','reunión de ideas del carguero'],['Vie 11','reunión para debatir la jugabilidad del submarino (con la luz ya arreglada) y de la nave espacial, jugándolos'],['Lun 14','reunión de misiones: qué misiones hay y cómo cambian la jugabilidad de cada ruta'],['Mar 15 · 16:00','test del carguero'],['Mié 16','test de la jugabilidad del submarino y de la nave espacial: lo que se abrió el vie 11'],['Jue 17','test de las misiones (vie 18 queda para ajustarlas)'],['Vie 18 · 11:00','test de las 8 rutas']],
-  en:[['Wed 9 · 11:00','deluxe and basic test'],['Thu 10 · 15:00','cargo plane ideas meeting'],['Fri 11','meeting to discuss the gameplay of the submarine (with the light already fixed) and the spaceship, playing them'],['Mon 14','missions meeting: which missions there are and how they change each route’s gameplay'],['Tue 15 · 16:00','cargo plane test'],['Wed 16','gameplay test of the submarine and the spaceship: what came out of Fri 11'],['Thu 17','missions test (Fri 18 is left to fix them)'],['Fri 18 · 11:00','test of the 8 routes']]};
+const RT_KEY={es:[['Mié 9 · 11:00','test del de lujo y del básico'],['Jue 10 · 15:00','reunión de ideas del carguero'],['Vie 11 · 11:00','sync: testeo de los ajustes del avión de lujo pedidos el mié 9'],['Vie 11','reunión para debatir la jugabilidad del submarino (con la luz ya arreglada) y de la nave espacial, jugándolos'],['Lun 14','reunión de misiones: qué misiones hay y cómo cambian la jugabilidad de cada ruta'],['Mar 15 · 16:00','test del carguero'],['Mié 16','test de la jugabilidad del submarino y de la nave espacial: lo que se abrió el vie 11'],['Jue 17','test de las misiones (vie 18 queda para ajustarlas)'],['Vie 18 · 11:00','test de las 8 rutas']],
+  en:[['Wed 9 · 11:00','deluxe and basic test'],['Thu 10 · 15:00','cargo plane ideas meeting'],['Fri 11 · 11:00','sync: test of the deluxe plane fixes requested on Wed 9'],['Fri 11','meeting to discuss the gameplay of the submarine (with the light already fixed) and the spaceship, playing them'],['Mon 14','missions meeting: which missions there are and how they change each route’s gameplay'],['Tue 15 · 16:00','cargo plane test'],['Wed 16','gameplay test of the submarine and the spaceship: what came out of Fri 11'],['Thu 17','missions test (Fri 18 is left to fix them)'],['Fri 18 · 11:00','test of the 8 routes']]};
 // procesos apagados en «Rutas al 20 Dic» (clic en la leyenda); con 3D, jugabilidad y ajustes apagados se ven solo reuniones y tests, con su detalle (d)
 let rtOff=new Set();
+// rombo principal de cada línea de RT_KEY: si se mueve, la línea toma su día nuevo
+const RT_KEY_AT=['0d0','1d0','0d1','5d0','8d0','1d1','5d1','8d1','9d0'];
+// Rutas editable (?edit): rutasState.it[id] guarda los cambios de cada barra o rombo (a/e o xp, fila, textos, del);
+// los nuevos llevan nu:'bar'|'dia'. id = fila + b|d + índice en RT_ROWS, o 'n…' si es nuevo
+function rtItems(){ const S=(rutasState&&rutasState.it)||{}, out=[];
+  RT_ROWS.forEach((r,ri)=>{ r.bars.forEach((b,i)=>out.push({id:ri+'b'+i, kind:'bar', row:ri, c:b.c, a:b.a, e:(b.b%1)?b.b:b.b+1, es:b.es, en:b.en, tip:b.tip}));
+    (r.dia||[]).forEach((m,i)=>out.push({id:ri+'d'+i, kind:'dia', row:ri, xp:(m.x%1)?m.x:m.x+.5, es:m.es, en:m.en, d:m.d, tip:m.tip})); });
+  Object.keys(S).forEach(id=>{ const o=S[id]; if(o&&o.nu) out.push({id, kind:o.nu, nu:true, row:0, c:'jug', es:'', en:''}); });
+  return out.map(x=>{ const o=S[x.id]; if(!o) return x; if(o.del) return null; const y={...x};
+    ['a','e','xp','row','c','es','en'].forEach(k=>{ if(o[k]!=null&&o[k]!=='') y[k]=o[k]; }); if(!y.en) y.en=y.es;
+    if(o.d_es!=null) y.d=o.d_es?{es:o.d_es, en:o.d_en||o.d_es}:null;
+    if(o.p_es!=null) y.tip={...(y.tip||{es:y.es,en:y.en}), p:o.p_es?{es:o.p_es, en:o.p_en||o.p_es}:null};
+    else if(y.nu) y.tip={es:y.es, en:y.en};
+    return y; }).filter(Boolean); }
+// nombre de cada fila (vehículo), editable: rutasState.rows[i]={es,en}
+const rtRow=ri=>({...RT_ROWS[ri], ...(((rutasState&&rutasState.rows)||{})[ri]||{})});
+const rtDayLbl=(xp,es)=>{ const d=RT_DAYS[Math.max(0,Math.min(RT_DAYS.length-1,Math.floor(xp)))]; return (es?d[1]:d[2])+' '+d[3]; };
+let rtUndo=[];
+function rtSave(id,patch){ rtUndo.push(J(rutasState)); if(rtUndo.length>100) rtUndo.shift();
+  rutasState=clone(rutasState||{it:{}}); rutasState.it=rutasState.it||{};
+  if(patch===null) delete rutasState.it[id]; else rutasState.it[id]={...(rutasState.it[id]||{}), ...patch};
+  rtSyncGantt(); markDirty(); renderRutas(); }
 function renderRutas(){
   const body=document.getElementById('rtBody'); if(!body) return;
   const es=lang==='es', L=o=>es?o.es:o.en, DAYS=RT_DAYS.slice(RT_FROM), N=DAYS.length;
@@ -2293,10 +2343,14 @@ function renderRutas(){
   const exp=new Date().toLocaleDateString(es?'es-AR':'en-US',{day:'numeric',month:'long',year:'numeric'});
   let h=`<p class="rtprinted">${es?'Exportado el':'Exported on'} ${exp}</p><p class="rtsub">${es?'Cuándo se hace la jugabilidad y los ajustes de cada vehículo para tener la estructura del juego completa y básica.':'When each vehicle’s gameplay and fixes get done, to have the game structure complete and basic.'}</p><div class="rtscroll"><div class="rtg">`;
   h+=`<div class="rtrow rthead"><div class="rtname">${es?'Diciembre':'December'}</div><div class="rttrack">${DAYS.map(x=>`<div class="rtday ${x[4]||''}${x[0]===today?' today':''}">${es?x[1]:x[2]}<b>${x[3]}</b>${x[4]==='fer'?(es?'feriado':'holiday'):''}</div>`).join('')}</div></div>`;
-  RT_ROWS.forEach(r=>{
-    h+=`<div class="rtrow"><div class="rtname">${esc(L(r))}</div><div class="rttrack">${cols()}`;
-    r.bars.filter(b=>!rtOff.has(b.c)).forEach(b=>{ const end=(b.b%1)?b.b:b.b+1, a=Math.max(b.a,RT_FROM); if(end<=RT_FROM) return; h+=`<div class="rtbar ${b.c}${end-a<=1?' nar':''}" style="left:calc(${at(a)} + 4px);width:calc(${pct(end-a)} - 8px)"${tipAttr(b.tip)}>${esc(L(b))}</div>`; });
-    (r.dia||[]).forEach(m=>{ const x=(m.x%1)?m.x:m.x+.5; if(x<RT_FROM) return; h+=`<div class="rtdia" style="left:${at(x)}"${tipAttr(m.tip)}><i></i><span>${esc(L(m))}</span>${m.d?`<em>${esc(L(m.d))}</em>`:''}</div>`; });
+  const items=rtItems(), dayRx=/^(Lun|Mar|Mié|Jue|Vie|Sáb|Dom|Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d+/;
+  // el título del detalle de un rombo arranca con su día: si se movió, se actualiza
+  const diaTip=m=>{ if(!m.tip) return null; const t={...m.tip}; ['es','en'].forEach(k=>{ const dl=rtDayLbl(m.xp,k==='es'); t[k]=dayRx.test(t[k]||'')?t[k].replace(dayRx,dl):dl+' · '+(t[k]||m[k]); }); return t; };
+  body.classList.toggle('rtedit',EDITABLE);
+  RT_ROWS.forEach((r,ri)=>{
+    h+=`<div class="rtrow" data-row="${ri}"><div class="rtname"${EDITABLE?` data-rowname="${ri}" title="${es?'Clic para cambiar el nombre':'Click to rename'}"`:''}>${esc(L(rtRow(ri)))}</div><div class="rttrack">${cols()}`;
+    items.filter(b=>b.kind==='bar'&&b.row===ri&&!rtOff.has(b.c)).forEach(b=>{ const end=b.e, a=Math.max(b.a,RT_FROM); if(end<=RT_FROM) return; h+=`<div class="rtbar ${b.c}${end-a<=1?' nar':''}" data-id="${b.id}" style="left:calc(${at(a)} + 4px);width:calc(${pct(end-a)} - 8px)"${tipAttr(b.tip&&(b.tip.p||b.tip.list)?b.tip:null)}>${esc(L(b))}${EDITABLE?'<s class="rth l"></s><s class="rth r"></s>':''}</div>`; });
+    items.filter(m=>m.kind==='dia'&&m.row===ri).forEach(m=>{ if(m.xp<RT_FROM) return; h+=`<div class="rtdia" data-id="${m.id}" style="left:${at(m.xp)}"${tipAttr(diaTip(m))}><i></i><span>${esc(L(m))}</span>${m.d?`<em>${esc(L(m.d))}</em>`:''}</div>`; });
     h+=`</div></div>`;
   });
   h+=`</div></div>`;
@@ -2306,13 +2360,94 @@ function renderRutas(){
     +`<button type="button" class="rtsw rtonly${onlyMeet?' on':''}" data-rt="__meet">${onlyMeet?(es?'Ver todo':'Show everything'):(es?'Ver solo reuniones y tests':'Show only meetings and tests')}</button>`
     +`<span><i class="dm"></i>${es?'Test o reunión':'Test or meeting'}</span>${DAYS.some(x=>x[4]==='fer')?`<span><i style="background:repeating-linear-gradient(45deg,transparent,transparent 3px,var(--gridStrong) 3px,var(--gridStrong) 6px)"></i>${es?'Feriado':'Holiday'}</span>`:''}<span><i style="background:var(--today);border:1px solid var(--todayLine)"></i>${es?'Hoy':'Today'}</span></div>`;
   h+=`<p class="rthint">${es?'Pasá el cursor por una barra con ⓘ o por un rombo para ver el detalle.':'Hover a bar with ⓘ or a diamond to see the details.'}</p>`;
-  h+=`<div class="rtkey">${L(RT_KEY).map(([a,b])=>`<div><b>◆ ${a}</b> ${b}</div>`).join('')}</div>`;
+  if(EDITABLE) h+=`<div class="rtedbar"><span>✏️ ${es?'Arrastrá los rombos (también a otra fila) y las barras; estirá una barra desde sus bordes. Clic para editar o borrar. Doble clic en un lugar vacío para agregar una reunión o un proceso.':'Drag the diamonds (also to another row) and the bars; stretch a bar from its edges. Click to edit or delete. Double-click an empty spot to add a meeting or a process.'}</span><button type="button" class="tmbtn ghost" data-rtundo${rtUndo.length?'':' disabled'}>↶ ${es?'Deshacer':'Undo'}</button>${rutasState&&(Object.keys(rutasState.it||{}).length||Object.keys(rutasState.rows||{}).length)?`<button type="button" class="tmbtn ghost" data-rtreset>${es?'Volver todo a como estaba':'Reset everything'}</button>`:''}</div>`;
+  // referencias: las de RT_KEY siguen a su rombo; los rombos nuevos suman la suya
+  const tm=lbl=>(String(lbl).match(/\d{1,2}:\d{2}/)||[''])[0];
+  const keys=RT_KEY_AT.map((id,i)=>{ const m=items.find(x=>x.id===id); if(!m) return null; const [pre,txt]=L(RT_KEY)[i], t=pre.split(' · ').slice(1).join(' · ');
+      return {xp:m.xp, a:rtDayLbl(m.xp,es)+(t?' · '+t:''), b:txt}; }).filter(Boolean)
+    .concat(items.filter(m=>m.kind==='dia'&&m.nu).map(m=>({xp:m.xp, a:rtDayLbl(m.xp,es)+(tm(L(m))?' · '+tm(L(m)):''), b:m.d?L(m.d):L(m)})))
+    .filter(k=>k.xp>=RT_FROM).sort((x,y)=>x.xp-y.xp);
+  h+=`<div class="rtkey">${keys.map(k=>`<div><b>◆ ${esc(k.a)}</b> ${esc(k.b)}</div>`).join('')}</div>`;
   body.innerHTML=h;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('#rtBody .rtsw'); if(!b) return; const c=b.dataset.rt;
   if(c==='__meet'){ const all=['d3','jug','fix','mar'].every(x=>rtOff.has(x)); rtOff=all?new Set():new Set(['d3','jug','fix','mar']); }
   else rtOff.has(c)?rtOff.delete(c):rtOff.add(c);
   renderRutas(); });
+// edición de Rutas (solo ?edit): arrastrar, estirar, clic para editar, doble clic para agregar
+(function(){
+  const body=document.getElementById('rtBody'); if(!body) return;
+  const SN=.25, snap=v=>Math.round(v/SN)*SN, MAX=RT_DAYS.length;
+  const ed=document.createElement('div'); ed.id='rtEd'; ed.hidden=true; document.body.appendChild(ed);
+  let dr=null;
+  const dayW=el=>el.closest('.rttrack').getBoundingClientRect().width/(RT_DAYS.length-RT_FROM);
+  const posAt=(tr,cx)=>{ const r=tr.getBoundingClientRect(); return RT_FROM+(cx-r.left)/(r.width/(RT_DAYS.length-RT_FROM)); };
+  const item=id=>rtItems().find(x=>x.id===id);
+  const place=(x,y)=>{ ed.hidden=false; const w=ed.offsetWidth, hh=ed.offsetHeight; ed.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px'; ed.style.top=Math.max(8,Math.min(innerHeight-hh-8,y))+'px'; };
+  const escA=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  function openEd(id,x,y){ const it=item(id); if(!it) return; const es=lang==='es', o=((rutasState&&rutasState.it)||{})[id]||{};
+    const moved=!it.nu&&['a','e','xp','row'].some(k=>o[k]!=null);
+    const f=(k,lab)=>`<label>${lab}<input data-k="${k}_es" value="${escA(k==='n'?it.es:k==='d'?(it.d&&it.d.es):(it.tip&&it.tip.p&&it.tip.p.es))}" placeholder="ES"><input data-k="${k}_en" value="${escA(k==='n'?(it.nu&&!o.en?'':it.en):k==='d'?(it.d&&it.d.en):(it.tip&&it.tip.p&&it.tip.p.en))}" placeholder="EN"></label>`;
+    ed.innerHTML=`<div class="edt">${it.kind==='dia'?(es?'Reunión o test':'Meeting or test'):(es?'Proceso':'Process')} · ${rtDayLbl(it.kind==='dia'?it.xp:it.a,es)}</div>`
+      +f('n',it.kind==='dia'?(es?'Nombre (ej. Reunión 11:00)':'Name (e.g. Meeting 11:00)'):(es?'Nombre':'Name'))
+      +(it.kind==='dia'?f('d',es?'Descripción corta':'Short description'):`<label>${es?'Tipo':'Type'}<select data-k="c">${[['d3',es?'3D y ajustes':'3D and fixes'],['jug',es?'Jugabilidad':'Gameplay'],['fix',es?'Ajustes después del test':'Fixes after the test'],['mar',es?'Margen':'Buffer']].map(([v,l])=>`<option value="${v}"${it.c===v?' selected':''}>${l}</option>`).join('')}</select></label>`)
+      +f('p',es?'Detalle (al pasar el cursor)':'Detail (on hover)')
+      +`<div class="edb"><button type="button" class="tmbtn" data-ok>${es?'Guardar':'Save'}</button><button type="button" class="tmbtn ghost" data-x>${es?'Cancelar':'Cancel'}</button>${moved?`<button type="button" class="tmbtn ghost" data-back>${es?'A su lugar original':'Original place'}</button>`:''}<button type="button" class="tmbtn ghost edel" data-del>🗑 ${es?'Borrar':'Delete'}</button></div>`;
+    ed.dataset.id=id; place(x,y); const first=ed.querySelector('input'); if(first){ first.focus(); first.select(); } }
+  function openRowEd(ri,x,y){ const es=lang==='es', r=rtRow(ri);
+    ed.innerHTML=`<div class="edt">${es?'Nombre de la fila':'Row name'}</div><label>${es?'Nombre':'Name'}<input data-k="n_es" value="${escA(r.es)}" placeholder="ES"><input data-k="n_en" value="${escA(r.en)}" placeholder="EN"></label>`
+      +`<div class="edb"><button type="button" class="tmbtn" data-ok>${es?'Guardar':'Save'}</button><button type="button" class="tmbtn ghost" data-x>${es?'Cancelar':'Cancel'}</button>${((rutasState&&rutasState.rows)||{})[ri]?`<button type="button" class="tmbtn ghost" data-back>${es?'Nombre original':'Original name'}</button>`:''}</div>`;
+    ed.dataset.id='row:'+ri; place(x,y); const first=ed.querySelector('input'); first.focus(); first.select(); }
+  const saveRow=(ri,v)=>{ rtUndo.push(J(rutasState)); rutasState=clone(rutasState||{it:{}}); rutasState.rows=rutasState.rows||{};
+    if(v) rutasState.rows[ri]=v; else delete rutasState.rows[ri]; rtSyncGantt(); markDirty(); renderRutas(); };
+  ed.addEventListener('click',e=>{ const id=ed.dataset.id, es=lang==='es', b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.x!=null){ ed.hidden=true; return; }
+    if(id.startsWith('row:')){ const ri=+id.slice(4); ed.hidden=true;
+      if(b.dataset.back!=null) saveRow(ri,null);
+      else if(b.dataset.ok!=null){ const v=k=>ed.querySelector(`[data-k="${k}"]`).value.trim(), o=RT_ROWS[ri], n={es:v('n_es')||o.es, en:v('n_en')||v('n_es')||o.en}; saveRow(ri,n.es===o.es&&n.en===o.en?null:n); }
+      return; }
+    if(b.dataset.del!=null){ if(!confirm(es?'¿Borrar esto de Rutas?':'Delete this from Routes?')) return; ed.hidden=true; const it=item(id); rtSave(id,it&&it.nu?null:{del:true}); return; }
+    if(b.dataset.back!=null){ ed.hidden=true; const o={...((rutasState.it||{})[id]||{})}; ['a','e','xp','row'].forEach(k=>delete o[k]); rtUndo.push(J(rutasState)); rutasState=clone(rutasState); if(Object.keys(o).length) rutasState.it[id]=o; else delete rutasState.it[id]; rtSyncGantt(); markDirty(); renderRutas(); return; }
+    if(b.dataset.ok!=null){ const v=k=>{ const el=ed.querySelector(`[data-k="${k}"]`); return el?el.value.trim():undefined; }, it=item(id), P={};
+      P.es=v('n_es')||it.es; P.en=v('n_en')||(it.nu?'':it.en);
+      if(it.kind==='dia'){ P.d_es=v('d_es'); P.d_en=v('d_en'); } else P.c=v('c');
+      const p0=it.tip&&it.tip.p; if(v('p_es')!==((p0&&p0.es)||'')||v('p_en')!==((p0&&p0.en)||'')){ P.p_es=v('p_es'); P.p_en=v('p_en'); }
+      if(it.kind==='dia'&&!it.nu&&P.d_es===((it.d&&it.d.es)||'')&&P.d_en===((it.d&&it.d.en)||'')){ delete P.d_es; delete P.d_en; }
+      if(!it.nu&&P.es===it.es&&P.en===it.en){ delete P.es; delete P.en; }
+      ed.hidden=true; rtSave(id,P); } });
+  ed.addEventListener('keydown',e=>{ if(e.key==='Escape') ed.hidden=true; if(e.key==='Enter'&&e.target.tagName==='INPUT') ed.querySelector('[data-ok]').click(); });
+  document.addEventListener('pointerdown',e=>{ if(!ed.hidden&&!ed.contains(e.target)&&!e.target.closest('#rtAdd')) ed.hidden=true; const m=document.getElementById('rtAdd'); if(m&&!m.contains(e.target)) m.remove(); },true);
+  body.addEventListener('click',e=>{ if(!EDITABLE) return;
+    const rn=e.target.closest('[data-rowname]'); if(rn){ const r=rn.getBoundingClientRect(); openRowEd(+rn.dataset.rowname,r.left+10,r.bottom+4); return; }
+    if(e.target.closest('[data-rtundo]')){ if(rtUndo.length){ rutasState=JSON.parse(rtUndo.pop()); rtSyncGantt(); markDirty(); renderRutas(); } return; }
+    if(e.target.closest('[data-rtreset]')){ if(confirm(lang==='es'?'¿Volver Rutas a como estaba? Se pierden los cambios hechos acá.':'Reset Routes? Changes made here will be lost.')){ rtUndo.push(J(rutasState)); rutasState=null; rtSyncGantt(); markDirty(); renderRutas(); } return; } });
+  body.addEventListener('pointerdown',e=>{ if(!EDITABLE||e.button) return; const el=e.target.closest('.rtbar[data-id],.rtdia[data-id]'); if(!el) return;
+    const it=item(el.dataset.id); if(!it) return; e.preventDefault(); const rt=document.getElementById('rtTip'); if(rt) rt.hidden=true;
+    const h=e.target.closest('.rth'); dr={el, it, mode:it.kind==='dia'?'dia':h?(h.classList.contains('l')?'l':'r'):'move', x0:e.clientX, y0:e.clientY, w:dayW(el), moved:false, a:it.a, e:it.e, xp:it.xp, row:it.row};
+    el.setPointerCapture&&el.setPointerCapture(e.pointerId); ptrDown=true; });
+  body.addEventListener('pointermove',e=>{ if(!dr) return; const dx=e.clientX-dr.x0, dy=e.clientY-dr.y0;
+    if(!dr.moved&&Math.hypot(dx,dy)<4) return; dr.moved=true; body.classList.add('rtdragging'); const d=snap(dx/dr.w), it=dr.it, tr=dr.el.closest('.rttrack');
+    if(dr.mode==='dia'){ dr.xp=Math.max(RT_FROM+.125,Math.min(MAX-.125,it.xp+d)); dr.el.style.left=((dr.xp-RT_FROM)/(MAX-RT_FROM)*100)+'%'; dr.el.style.transform=`translate(-50%,${dy}px)`;
+      const under=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('rtrow')&&x.dataset.row!=null); if(under) dr.row=+under.dataset.row; return; }
+    let a=it.a, en=it.e; if(dr.mode==='move'){ a=it.a+d; en=it.e+d; if(a<RT_FROM){ en+=RT_FROM-a; a=RT_FROM; } if(en>MAX){ a-=en-MAX; en=MAX; } }
+    else if(dr.mode==='l') a=Math.min(Math.max(RT_FROM,it.a+d),it.e-SN); else en=Math.max(Math.min(MAX,it.e+d),Math.max(it.a,RT_FROM)+SN);
+    dr.a=a; dr.e=en; const p=x=>((x)/(MAX-RT_FROM)*100)+'%', vis=Math.max(a,RT_FROM); dr.el.style.left=`calc(${p(vis-RT_FROM)} + 4px)`; dr.el.style.width=`calc(${p(en-vis)} - 8px)`; });
+  const end=e=>{ if(!dr) return; const d=dr; dr=null; ptrDown=false; body.classList.remove('rtdragging');
+    if(!d.moved){ if(e.type==='pointerup') openEd(d.it.id,e.clientX+8,e.clientY+8); return; }
+    if(d.mode==='dia'){ if(d.xp!==d.it.xp||d.row!==d.it.row) rtSave(d.it.id,{xp:d.xp,row:d.row}); else renderRutas(); }
+    else if(d.a!==d.it.a||d.e!==d.it.e) rtSave(d.it.id,{a:d.a,e:d.e}); else renderRutas(); };
+  body.addEventListener('pointerup',end); body.addEventListener('pointercancel',end);
+  body.addEventListener('dblclick',e=>{ if(!EDITABLE||e.target.closest('.rtbar,.rtdia')) return; const tr=e.target.closest('.rtrow[data-row] .rttrack'); if(!tr) return;
+    const es=lang==='es', pos=posAt(tr,e.clientX), row=+tr.closest('.rtrow').dataset.row, day=Math.floor(pos);
+    const old=document.getElementById('rtAdd'); if(old) old.remove();
+    const m=document.createElement('div'); m.id='rtAdd'; m.innerHTML=`<div class="edt">${es?'Agregar el':'Add on'} ${rtDayLbl(pos,es)}</div>`
+      +[['dia','◆ '+(es?'Reunión o test':'Meeting or test')],['d3',es?'Proceso: 3D y ajustes':'Process: 3D and fixes'],['jug',es?'Proceso: jugabilidad':'Process: gameplay'],['fix',es?'Proceso: ajustes después del test':'Process: fixes after the test'],['mar',es?'Margen':'Buffer']].map(([k,l])=>`<button type="button" data-k="${k}">${l}</button>`).join('');
+    document.body.appendChild(m); m.style.left=Math.min(innerWidth-240,e.clientX)+'px'; m.style.top=Math.min(innerHeight-220,e.clientY)+'px';
+    m.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; m.remove(); const k=b.dataset.k, id='n'+Date.now().toString(36);
+      if(k==='dia') rtSave(id,{nu:'dia', row, xp:day+.5, es:es?'Reunión':'Meeting', en:es?'':'Meeting'});
+      else { const lb={d3:['3D','3D'],jug:['Jugabilidad','Gameplay'],fix:['Ajustes','Fixes'],mar:['Margen','Buffer']}[k]; rtSave(id,{nu:'bar', row, c:k, a:day, e:day+1, es:es?lb[0]:lb[1], en:es?'':lb[1]}); }
+      const el=body.querySelector(`[data-id="${id}"]`); if(el){ const r=el.getBoundingClientRect(); openEd(id,r.left,r.bottom+8); } }); });
+})();
 document.getElementById('rtPdf').addEventListener('click',()=>{ document.body.classList.add('print-rutas'); renderRutas(); window.print(); });
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-rutas'));
 const RT_TIPS=[];
@@ -3677,10 +3812,12 @@ $('#themeBtn').onclick=()=>{
   const gf=$('#galFrame'); if(gf.src && gf.contentWindow) gf.contentWindow.postMessage({bananaTheme:d?'dark':'light'},'*');
 };
 // barras de los 8 vehículos: segmentos y rango desde «Rutas al 20 Dic» (días enteros)
-GROUPS.forEach(g=>g.tasks.forEach(t=>{ if(t.rt==null) return; const r=RT_ROWS[t.rt], day=x=>dOff(RT_DAYS[Math.floor(x)][0]);
-  t.es=r.es; t.en=r.en;
-  t.segs=r.bars.filter(b=>b.c!=='mar').map(b=>({ds:day(b.a), de:day(b.b), grad:{d3:COLOR.art,jug:COLOR.dev,fix:COLOR.mkt}[b.c], es:b.es, en:b.en}));
-  t.s=offToIso(Math.min(...t.segs.map(x=>x.ds))); t.e=offToIso(Math.max(...t.segs.map(x=>x.de))); }));
+function rtSyncGantt(){ const items=rtItems(), day=i=>dOff(RT_DAYS[Math.max(0,Math.min(RT_DAYS.length-1,i))][0]);
+  GROUPS.forEach(g=>g.tasks.forEach(t=>{ if(t.rt==null) return; const r=RT_ROWS[t.rt];
+    const nm=rtRow(t.rt); t.es=nm.es; t.en=nm.en;
+    t.segs=items.filter(b=>b.kind==='bar'&&b.row===t.rt&&b.c!=='mar').map(b=>({ds:day(Math.floor(b.a)), de:day(Math.ceil(b.e)-1), grad:{d3:COLOR.art,jug:COLOR.dev,fix:COLOR.mkt}[b.c], es:b.es, en:b.en}));
+    if(t.segs.length){ t.s=offToIso(Math.min(...t.segs.map(x=>x.ds))); t.e=offToIso(Math.max(...t.segs.map(x=>x.de))); } })); }
+rtSyncGantt();
 // (prueba) arrancar con todos los modos desplegados en sus 4 fases
 GROUPS_ARCH.forEach(g=>{ if(g.kind==='levels') g.tasks.forEach(t=>{ if(!t.blocked) expandedLv.add(t.key); }); });
 // por defecto, desplegar (mostrar días) las semanas con milestones o tareas — se pueden colapsar con un clic
