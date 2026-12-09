@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:11:36.763Z",
+  "updated": "2026-12-09T20:12:19.489Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2542,6 +2542,13 @@
       "1b0": {
         "a": 5,
         "e": 9.65
+      },
+      "nmxgke3qo": {
+        "nu": "dia",
+        "row": 2,
+        "xp": 10.5,
+        "es": "Reunión",
+        "en": ""
       }
     }
   }
