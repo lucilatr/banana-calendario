@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T19:53:10.115Z",
+  "updated": "2026-12-09T19:53:14.009Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2432,7 +2432,7 @@
       "0d1": {
         "es": "Sync 11:00 + playtest fixes",
         "en": "Sync 11:00",
-        "xp": 5.9,
+        "xp": 5.65,
         "row": 0
       },
       "nmxgjoyhe": {
