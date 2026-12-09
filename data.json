@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T19:53:01.383Z",
+  "updated": "2026-12-09T19:53:07.137Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2431,14 +2431,16 @@
     "it": {
       "0d1": {
         "es": "Sync 11:00 + playtest fixes",
-        "en": "Sync 11:00"
+        "en": "Sync 11:00",
+        "xp": 5.9,
+        "row": 0
       },
       "nmxgjoyhe": {
         "nu": "bar",
         "row": 7,
         "c": "fix",
         "a": 4,
-        "e": 5,
+        "e": 5.5,
         "es": "Ajustes en bodega",
         "en": ""
       }
