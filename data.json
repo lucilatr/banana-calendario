@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:05:26.858Z",
+  "updated": "2026-12-09T20:05:32.106Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2496,7 +2496,7 @@
         "c": "fix",
         "a": 10,
         "e": 11,
-        "es": "Ajustes",
+        "es": "Ajustes del test",
         "en": ""
       }
     }
