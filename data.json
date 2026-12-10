@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T14:12:12.898Z",
+  "updated": "2026-12-10T14:12:26.854Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1826,7 +1826,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-10T14:12:09.842Z",
+    "ts": "2026-12-10T14:12:23.575Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -2064,8 +2064,8 @@
       "v_lujo:abajo|ev#cmx7y291s": "buena",
       "v_lujo:abajo|jug@cmx7y291s#cmx7y440s": "buena",
       "v_lujo:pista|hace@tragos#cmx7y8mfl": "juego",
-      "v_lujo:pista|cons@aburren#pelean": "val",
-      "v_lujo:pista|cons@aburren#explotan": "val",
+      "v_lujo:pista|cons@aburren#pelean": "juego",
+      "v_lujo:pista|cons@aburren#explotan": "juego",
       "volcan|jat@mascara#cmx7yrg3f": "buena",
       "oceano|idea#cmx7yw6xu": "val",
       "oceano|idea#cmx7ywsrw": "val",
@@ -2077,7 +2077,7 @@
       "v_lujo:pista|jat@tragos#preparar": "juego",
       "v_lujo:pista|hace@tragos#pelean": "juego",
       "v_lujo:pista|idea#parlante": "no",
-      "v_lujo:pista|jug@aburren#dj": "buena",
+      "v_lujo:pista|jug@aburren#dj": "juego",
       "v_lujo:pista|cons@aburren#lx3lloran": "val",
       "v_lujo:pista|idea#lx3jering": "val",
       "v_lujo:abajo|jat@cmx7xriw5#lx3antifaz": "juego",
@@ -2103,7 +2103,9 @@
       "v_lujo:jacuzzi|jat@tragos#preparar": "juego",
       "v_lujo:jacuzzi|hace@tragos#cmx7y8mfl": "juego",
       "v_lujo:jacuzzi|pide#cmx6n2knf": "juego",
-      "v_lujo:jacuzzi|cons@cmx7xsq3n#cmx82fin4": "juego"
+      "v_lujo:jacuzzi|cons@cmx7xsq3n#cmx82fin4": "juego",
+      "v_lujo:pista|ev#aburren": "juego",
+      "v_lujo:pista|jug@aburren#animar": "juego"
     },
     "items": {
       "arma": {
