@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T14:38:46.276Z",
+  "updated": "2026-12-10T14:38:57.791Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -586,7 +586,8 @@
     },
     "t4fcrvf": {
       "ord": 6,
-      "who": "VALEN"
+      "who": "VALEN",
+      "done": true
     },
     "twk74ob": {
       "ord": 7
