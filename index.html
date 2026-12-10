@@ -1060,6 +1060,7 @@
       <button class="sbitem" data-view="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="lb" data-es="Juego" data-en="Game">Juego</span></button>
       <button class="sbitem" data-view="galeria"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb" data-es="Galería de ítems" data-en="Item gallery">Galería de ítems</span></button>
       <button class="sbitem" data-view="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-2 16a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 20z"/><path d="M6 9h12M12 4l2-3"/></svg><span class="lb" data-es="Pedidos por vehículo" data-en="Requests by vehicle">Pedidos por vehículo</span></button>
+      <button class="sbitem" data-view="herramientas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="lb" data-es="Herramientas por vehículo" data-en="Tools by vehicle">Herramientas por vehículo</span></button>
       <!-- Ideas (antes «Biomas»): plegado por defecto; se abre solo si estás en una de estas páginas -->
       <button type="button" class="sbsec sbgrp" id="sbIdeasTg" aria-expanded="false" aria-controls="sbIdeas"><span class="sbcar" aria-hidden="true">▸</span><span data-es="Biomas-Ideas" data-en="Biomes-Ideas">Biomas-Ideas</span></button>
       <div class="sbgrpbody" id="sbIdeas" hidden>
@@ -1145,6 +1146,10 @@
     <section class="view" id="view-pedidos">
       <div class="vhead"><h1 data-es="🥤 Pedidos por vehículo" data-en="🥤 Requests by vehicle">🥤 Pedidos por vehículo</h1></div>
       <div class="pd" id="pdBody"></div>
+    </section>
+    <section class="view" id="view-herramientas">
+      <div class="vhead"><h1 data-es="🧰 Herramientas por vehículo" data-en="🧰 Tools by vehicle">🧰 Herramientas por vehículo</h1></div>
+      <div class="pd" id="hrBody"></div>
     </section>
     <section class="view" id="view-galeria">
       <iframe id="galFrame" class="galframe" title="Galería de ítems"></iframe>
@@ -1984,7 +1989,7 @@ let barOverrides={}, lastPublished=null, undoStack=[], redoStack=[];
 function saveOverrides(){ try{ localStorage.setItem('banana_bars',JSON.stringify(barOverrides)); }catch(e){} markDirty(); }
 // ---- checklist de tomas/capturas para el trailer ----
 let shotState={}, taskState={}, scriptState=null, teamState=null, rutasState=null;
-let pedidosState=null, pdUndo=[], pdEdit=null; // Pedidos por vehículo
+let gridState={}, vgUndo={pedidos:[],herramientas:[]}, vgEdit={}; // Pedidos y Herramientas por vehículo
 function saveTasks(){ try{ localStorage.setItem('banana_tasks',JSON.stringify(taskState)); }catch(e){} markDirty(); }
 function saveShots(){ try{ localStorage.setItem('banana_shots',JSON.stringify(shotState)); }catch(e){} markDirty(); }
 const SHOTS=[
@@ -2053,17 +2058,17 @@ function merge3(b,m,t){ if(J(m)===J(b)) return clone(t); if(J(t)===J(b)||J(t)===
   const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(isO(b)&&isO(m)&&isO(t)){ const o={}; new Set([...Object.keys(b),...Object.keys(m),...Object.keys(t)]).forEach(k=>{ const v=merge3(b[k],m[k],t[k]); if(v!==undefined) o[k]=v; }); return o; }
   return clone(m); }
-const curState=()=>({version:1, updated:lastPublished, barOverrides, shots:shotState, tasks:taskState, script:scriptState, ...(teamState?{team:teamState}:{}), ...(rutasState?{rutas:rutasState}:{}), ...(pedidosState?{pedidos:pedidosState}:{})});
+const curState=()=>({version:1, updated:lastPublished, barOverrides, shots:shotState, tasks:taskState, script:scriptState, ...(teamState?{team:teamState}:{}), ...(rutasState?{rutas:rutasState}:{}), ...(gridState.pedidos?{pedidos:gridState.pedidos}:{}), ...(gridState.herramientas?{herramientas:gridState.herramientas}:{})});
 async function fetchRemote(cond){ const r=await fetch(API+`?ref=${GH.branch}`,{headers:ghHead(cond&&remote.etag?{'If-None-Match':remote.etag}:{}),cache:'no-store'});
   if(r.status===304) return null; if(!r.ok) throw new Error('api '+r.status);
   const j=await r.json(); return {data:JSON.parse(b64dec(j.content)), sha:j.sha, etag:r.headers.get('ETag')}; }
 function useRemote(x){ remote={base:clone(x.data), sha:x.sha, etag:x.etag||remote.etag}; }
 // pone en pantalla un estado (sin marcarlo como cambio propio)
-function applyState(d,keepLocalScript){ barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; teamState=tmMigrate((d&&d.team)||null); rutasState=rtMigrate((d&&d.rutas)||null); rtSyncGantt(); pedidosState=(d&&d.pedidos)||null; lastPublished=(d&&d.updated)||null;
+function applyState(d,keepLocalScript){ barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=(d&&d.tasks)||{}; teamState=tmMigrate((d&&d.team)||null); rutasState=rtMigrate((d&&d.rutas)||null); rtSyncGantt(); gridState={...(d&&d.pedidos?{pedidos:d.pedidos}:{}), ...(d&&d.herramientas?{herramientas:d.herramientas}:{})}; lastPublished=(d&&d.updated)||null;
   if(!keepLocalScript){ try{ localStorage.removeItem('banana_script'); }catch(e){} }
   scriptState=pickScript(d&&d.script,lastPublished);
   try{ localStorage.setItem('banana_bars',J(barOverrides)); localStorage.setItem('banana_tasks',J(taskState)); localStorage.setItem('banana_shots',J(shotState)); if(d&&d.script) localStorage.setItem('banana_script',J(scriptState)); }catch(e){} }
-function rerenderAll(){ try{ render(); renderTeam(); renderRutas(); renderPedidos(); renderTasks(); renderSummary(); renderScript(); renderShots(); }catch(e){} }
+function rerenderAll(){ try{ render(); renderTeam(); renderRutas(); renderGrids(); renderTasks(); renderSummary(); renderScript(); renderShots(); }catch(e){} }
 async function loadState(){
   try{ const x=await fetchRemote(false); useRemote(x); applyState(x.data,true); return; }catch(e){}
   try{ const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const d=await r.json(); remote={base:clone(d),sha:null,etag:null}; applyState(d,true); return; } }catch(e){}
@@ -2090,7 +2095,7 @@ async function publish(auto,msg){
       const res=await fetch(API,{method:'PUT',headers:ghHead(),body:J({message:msg||(auto?'Guardado automático':'Publicar calendario'),content,sha:latest.sha,branch:GH.branch})});
       if(res.status===409||res.status===422){ continue; }
       if(!res.ok){ const e=await res.json().catch(()=>({})); if(res.status===401){ localStorage.removeItem('banana_gh_token'); } throw new Error(res.status+' '+(e.message||'')); }
-      const j=await res.json(); const changedByOthers=J(merged.script)!==J(mine.script)||J(merged.barOverrides)!==J(mine.barOverrides)||J(merged.tasks)!==J(mine.tasks)||J(merged.shots)!==J(mine.shots)||J(merged.team)!==J(mine.team)||J(merged.rutas)!==J(mine.rutas)||J(merged.pedidos)!==J(mine.pedidos);
+      const j=await res.json(); const changedByOthers=J(merged.script)!==J(mine.script)||J(merged.barOverrides)!==J(mine.barOverrides)||J(merged.tasks)!==J(mine.tasks)||J(merged.shots)!==J(mine.shots)||J(merged.team)!==J(mine.team)||J(merged.rutas)!==J(mine.rutas)||J(merged.pedidos)!==J(mine.pedidos)||J(merged.herramientas)!==J(mine.herramientas);
       remote={base:clone(merged), sha:j.content&&j.content.sha, etag:null}; lastPublished=merged.updated;
       if(changedByOthers&&!ptrDown){ applyState(merged); rerenderAll(); }
       dirty=false; saving=false; if(btn) btn.textContent=old;
@@ -2281,7 +2286,7 @@ function render(){
 
   renderFilter();
   renderRutas();
-  renderPedidos();
+  renderGrids();
   renderTeam();
   applyExpanded();
   updateCountdown();
@@ -3821,83 +3826,103 @@ function renderPlaytest(){
   <h2>${t.hTest}</h2><p>${t.testIntro}</p><ul>${li(t.test)}</ul><p>${t.goal}</p>
   <h2>${t.hSurv}</h2><p>${t.survIntro}</p><ol>${li(t.surv)}</ol><p>${t.survGoal}</p>`;
 }
-// Pedidos por vehículo (10 dic, pedido de Lu): grilla para marcar en la reunión de producción qué piden los pasajeros en cada vehículo y ver si está balanceado.
-// pedidosState={cols:[...]|sin cols = PD_COLS, on:{'vehículo|pedido':1}}; se guarda en data.json como el resto
-// íconos de la Galería de ítems (galeria/f/<id>.webp)
-const PD_GAL={soda:'366ba57201',cafe:'6db9190ba5',banana:'ab7aadee21',espumante:'4886f7da39',tr_amarillo:'7630e4215e',tr_rojo:'10ac984e0a',tr_verde:'7253448742',tr_violeta:'6e848fde7e',tr_negro:'ac0da0a8ca',tr_azul:'b97371b44e',tr_naranja:'371744b305',manta:'42b4a85a34',antifaz:'5194f01760',patito:'6db53baff8'};
-const PD_COLS=[
-  {k:'soda',es:'Soda',en:'Soda'},
-  {k:'cafe',es:'Café',en:'Coffee'},
-  {k:'banana',es:'Banana',en:'Banana'},
-  {k:'espumante',es:'Espumante',en:'Sparkling wine'},
-  {k:'tr_amarillo',es:'Trago amarillo',en:'Yellow drink'},
-  {k:'tr_rojo',es:'Trago rojo',en:'Red drink'},
-  {k:'tr_verde',es:'Trago verde',en:'Green drink'},
-  {k:'tr_violeta',es:'Trago violeta',en:'Purple drink'},
-  {k:'tr_negro',es:'Trago negro',en:'Black drink'},
-  {k:'tr_azul',es:'Trago azul',en:'Blue drink'},
-  {k:'tr_naranja',es:'Trago naranja',en:'Orange drink'},
-  {k:'patito',es:'Patito de hule',en:'Rubber duck'},
-  {k:'manta',es:'Manta',en:'Blanket'},
-  {k:'antifaz',es:'Antifaz para dormir',en:'Sleep mask'}];
-const pdCols=()=>(pedidosState&&pedidosState.cols)||PD_COLS;
-const pdVeh=()=>((scriptState&&scriptState.vehicles)||GS_VEH).filter(v=>GS_PLANES[v]);
-function pdIcon(c){
+// Grillas por vehículo (10 dic, pedido de Lu): se marcan en la reunión de producción para ver si está balanceado.
+// Pedidos por vehículo (qué piden los pasajeros) y Herramientas por vehículo (qué herramientas hay).
+// gridState[g]={cols:[...]|sin cols = las de VG[g], on:{'vehículo|columna':1}}; se guarda en data.json como pedidos y herramientas
+// gal: íconos de la Galería de ítems (galeria/f/<id>.webp)
+const VG={
+  pedidos:{body:'pdBody', one:['pedido','request'], art:'un', tot:['Pedidos','Requests'], foot:['Vehículos que lo piden','Vehicles that ask for it'], neu:['Pedido nuevo','New request'],
+    gal:{soda:'366ba57201',cafe:'6db9190ba5',banana:'ab7aadee21',espumante:'4886f7da39',tr_amarillo:'7630e4215e',tr_rojo:'10ac984e0a',tr_verde:'7253448742',tr_violeta:'6e848fde7e',tr_negro:'ac0da0a8ca',tr_azul:'b97371b44e',tr_naranja:'371744b305',manta:'42b4a85a34',antifaz:'5194f01760',patito:'6db53baff8'},
+    cols:[
+      {k:'soda',es:'Soda',en:'Soda'},
+      {k:'cafe',es:'Café',en:'Coffee'},
+      {k:'banana',es:'Banana',en:'Banana'},
+      {k:'espumante',es:'Espumante',en:'Sparkling wine'},
+      {k:'tr_amarillo',es:'Trago amarillo',en:'Yellow drink'},
+      {k:'tr_rojo',es:'Trago rojo',en:'Red drink'},
+      {k:'tr_verde',es:'Trago verde',en:'Green drink'},
+      {k:'tr_violeta',es:'Trago violeta',en:'Purple drink'},
+      {k:'tr_negro',es:'Trago negro',en:'Black drink'},
+      {k:'tr_azul',es:'Trago azul',en:'Blue drink'},
+      {k:'tr_naranja',es:'Trago naranja',en:'Orange drink'},
+      {k:'patito',es:'Patito de hule',en:'Rubber duck'},
+      {k:'manta',es:'Manta',en:'Blanket'},
+      {k:'antifaz',es:'Antifaz para dormir',en:'Sleep mask'}]},
+  // las herramientas que ya están en el juego (lista del Breakdown + jetpack, lanzallamas, cinta y baldes, pedido de Lu)
+  herramientas:{body:'hrBody', one:['herramienta','tool'], art:'una', tot:['Herramientas','Tools'], foot:['Vehículos que la tienen','Vehicles that have it'], neu:['Herramienta nueva','New tool'],
+    gal:{martillo:'89cce0916b',matafuegos:'97d2fcf81e',lanzallamas:'70914f39b3',bengalas:'456f69a00f',mascara:'1b6f6e13ab',jeringas:'d010a5a04a',arma:'84c87c9b43',snorkel:'5d7b2fa5ad',jetpack:'c5d06174f3',cinta:'2596206e6b',baldes:'9e2b857a4c'},
+    cols:[
+      {k:'martillo',es:'Martillo',en:'Hammer'},
+      {k:'matafuegos',es:'Matafuegos',en:'Fire extinguisher'},
+      {k:'lanzallamas',es:'Lanzallamas',en:'Flamethrower'},
+      {k:'bengalas',es:'Pistola de bengalas',en:'Flare gun'},
+      {k:'mascara',es:'Máscara de gas',en:'Gas mask'},
+      {k:'jeringas',es:'Jeringas',en:'Syringes'},
+      {k:'arma',es:'Arma',en:'Gun'},
+      {k:'garra',es:'Garra',en:'Claw',ic:'🦾'},
+      {k:'snorkel',es:'Snorkel',en:'Snorkel'},
+      {k:'jetpack',es:'Jetpack',en:'Jetpack'},
+      {k:'cinta',es:'Cinta',en:'Tape'},
+      {k:'baldes',es:'Baldes de agua',en:'Water buckets'}]}};
+const vgCols=g=>(gridState[g]&&gridState[g].cols)||VG[g].cols;
+const vgVeh=()=>((scriptState&&scriptState.vehicles)||GS_VEH).filter(v=>GS_PLANES[v]);
+function vgIcon(g,c){
   if(c.ic) return `<span class="pdic">${c.ic}</span>`;
-  if(PD_GAL[c.k]) return `<img class="pdic" src="${location.protocol==='file:'?'banana-calendario/':''}galeria/f/${PD_GAL[c.k]}.webp" alt="">`;
+  if(VG[g].gal[c.k]) return `<img class="pdic" src="${location.protocol==='file:'?'banana-calendario/':''}galeria/f/${VG[g].gal[c.k]}.webp" alt="">`;
   return `<span class="pdic">❓</span>`;
 }
-function pdSave(fn){ pdUndo.push(J(pedidosState)); if(pdUndo.length>100) pdUndo.shift();
-  pedidosState=clone(pedidosState||{}); pedidosState.on=pedidosState.on||{}; fn(pedidosState); markDirty(); renderPedidos(); }
-function renderPedidos(){
-  const body=document.getElementById('pdBody'); if(!body) return;
-  const es=lang==='es', L=o=>es?o.es:(o.en||o.es), ed=EDITABLE;
+function vgSave(g,fn){ const U=vgUndo[g]; U.push(J(gridState[g]||null)); if(U.length>100) U.shift();
+  const st=clone(gridState[g]||{}); st.on=st.on||{}; fn(st); gridState={...gridState,[g]:st}; markDirty(); renderGrid(g); }
+function renderGrid(g){
+  const G=VG[g], body=document.getElementById(G.body); if(!body) return;
+  const es=lang==='es', L=o=>es?o.es:(o.en||o.es), T=a=>a[es?0:1], ed=EDITABLE, E=vgEdit[g];
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const V=pdVeh(), C=pdCols(), on=(pedidosState&&pedidosState.on)||{}, has=(v,k)=>!!on[v+'|'+k];
+  const V=vgVeh(), C=vgCols(g), on=(gridState[g]&&gridState[g].on)||{}, has=(v,k)=>!!on[v+'|'+k];
   const rowN=V.map(v=>C.filter(c=>has(v,c.k)).length), colN=C.map(c=>V.filter(v=>has(v,c.k)).length);
-  const avg=V.length?rowN.reduce((a,b)=>a+b,0)/V.length:0, maxR=Math.max(1,...rowN);
+  const avg=V.length?rowN.reduce((a,b)=>a+b,0)/V.length:0, maxR=Math.max(1,...rowN), one=T(G.one);
   let h='';
-  if(ed) h+=`<div class="pdbar"><span>✏️ ${es?'Clic en una celda para marcar o desmarcar. Clic en un pedido para cambiarle el nombre, el ícono o el orden.':'Click a cell to check or uncheck it. Click a request to change its name, icon or order.'}</span><button type="button" class="tmbtn" data-pdadd>＋ ${es?'Agregar pedido':'Add request'}</button><button type="button" class="tmbtn ghost" data-pdundo${pdUndo.length?'':' disabled'}>↶ ${es?'Deshacer':'Undo'}</button></div>`;
-  if(ed&&pdEdit!=null&&C[pdEdit]){ const c=C[pdEdit];
-    h+=`<div class="pded"><b>${es?'Editar pedido':'Edit request'}</b>
-      <label>${es?'Nombre':'Name'} <input id="pd_es" value="${esc(c.es)}"></label>
-      <label>${es?'En inglés':'In English'} <input id="pd_en" value="${esc(c.en||'')}"></label>
-      <label>${es?'Ícono (emoji, vacío = el de ahora)':'Icon (emoji, empty = current)'} <input id="pd_ic" value="${esc(c.ic||'')}" size="4"></label>
+  if(ed) h+=`<div class="pdbar"><span>✏️ ${es?`Clic en una celda para marcar o desmarcar. Clic en ${G.art} ${one} para cambiarle el nombre, el ícono o el orden.`:`Click a cell to check or uncheck it. Click a ${one} to change its name, icon or order.`}</span><button type="button" class="tmbtn" data-pdadd>＋ ${es?'Agregar '+one:'Add '+one}</button><button type="button" class="tmbtn ghost" data-pdundo${vgUndo[g].length?'':' disabled'}>↶ ${es?'Deshacer':'Undo'}</button></div>`;
+  if(ed&&E!=null&&C[E]){ const c=C[E];
+    h+=`<div class="pded"><b>${es?'Editar '+one:'Edit '+one}</b>
+      <label>${es?'Nombre':'Name'} <input id="${g}_es" value="${esc(c.es)}"></label>
+      <label>${es?'En inglés':'In English'} <input id="${g}_en" value="${esc(c.en||'')}"></label>
+      <label>${es?'Ícono (emoji, vacío = el de ahora)':'Icon (emoji, empty = current)'} <input id="${g}_ic" value="${esc(c.ic||'')}" size="4"></label>
       <span class="pdedb"><button type="button" class="tmbtn ghost" data-pdmv="-1" aria-label="${es?'Mover a la izquierda':'Move left'}">◀</button><button type="button" class="tmbtn ghost" data-pdmv="1" aria-label="${es?'Mover a la derecha':'Move right'}">▶</button>
-      <button type="button" class="tmbtn" data-pdok>${es?'Guardar':'Save'}</button><button type="button" class="tmbtn ghost" data-pdx>${es?'Cancelar':'Cancel'}</button><button type="button" class="tmbtn ghost pddel" data-pddel>${es?'Borrar pedido':'Delete request'}</button></span></div>`; }
+      <button type="button" class="tmbtn" data-pdok>${es?'Guardar':'Save'}</button><button type="button" class="tmbtn ghost" data-pdx>${es?'Cancelar':'Cancel'}</button><button type="button" class="tmbtn ghost pddel" data-pddel>${es?'Borrar '+one:'Delete '+one}</button></span></div>`; }
   h+=`<div class="pdscroll"><table class="pdg"><thead><tr><th class="pdv pdcorner">${es?'Vehículo':'Vehicle'}</th>`
-    +C.map((c,i)=>`<th scope="col"${ed?` class="pded1${pdEdit===i?' sel':''}" data-pdcol="${i}" tabindex="0"`:''}>${pdIcon(c)}<span>${esc(L(c))}</span></th>`).join('')
-    +`<th class="pdt">${es?'Pedidos':'Requests'}</th></tr></thead><tbody>`;
+    +C.map((c,i)=>`<th scope="col"${ed?` class="pded1${E===i?' sel':''}" data-pdcol="${i}" tabindex="0"`:''}>${vgIcon(g,c)}<span>${esc(L(c))}</span></th>`).join('')
+    +`<th class="pdt">${T(G.tot)}</th></tr></thead><tbody>`;
   V.forEach((v,ri)=>{ const n=rowN[ri], tone=n&&avg&&n>=avg+2?' hi':n<avg-2||(!n&&avg)?' lo':'';
     h+=`<tr><th scope="row" class="pdv">${esc(GS_PLANES[v][es?1:2])}</th>`
       +C.map(c=>{ const x=has(v,c.k), lb=`${GS_PLANES[v][es?1:2]}: ${L(c)}`;
         return `<td>${ed?`<button type="button" class="pdc${x?' on':''}" data-pdv="${v}" data-pdk="${c.k}" aria-pressed="${x}" aria-label="${esc(lb)}">${x?'✓':''}</button>`:`<span class="pdc${x?' on':''}">${x?'✓':''}</span>`}</td>`; }).join('')
       +`<td class="pdt${tone}"><b>${n}</b><span class="pdm"><i style="width:${n/maxR*100}%"></i></span></td></tr>`; });
-  h+=`</tbody><tfoot><tr><th scope="row" class="pdv">${es?'Vehículos que lo piden':'Vehicles that ask for it'}</th>`
+  h+=`</tbody><tfoot><tr><th scope="row" class="pdv">${T(G.foot)}</th>`
     +colN.map(n=>`<td class="pdf${n?'':' zero'}">${n}</td>`).join('')
     +`<td class="pdt"></td></tr></tfoot></table></div>`
-    +`<p class="pdleg">${es?`Promedio: ${avg.toFixed(1).replace('.',',')} pedidos por vehículo. En <b class="hi">rojo</b>, los que tienen 2 o más arriba del promedio; en <b class="lo">naranja</b>, 2 o más abajo.`:`Average: ${avg.toFixed(1)} requests per vehicle. In <b class="hi">red</b>, vehicles 2 or more above average; in <b class="lo">orange</b>, 2 or more below.`}</p>`;
+    +`<p class="pdleg">${es?`Promedio: ${avg.toFixed(1).replace('.',',')} ${T(G.tot).toLowerCase()} por vehículo. En <b class="hi">rojo</b>, los que tienen 2 o más arriba del promedio; en <b class="lo">naranja</b>, 2 o más abajo.`:`Average: ${avg.toFixed(1)} ${T(G.tot).toLowerCase()} per vehicle. In <b class="hi">red</b>, vehicles 2 or more above average; in <b class="lo">orange</b>, 2 or more below.`}</p>`;
   body.innerHTML=h;
 }
-(function(){ const body=document.getElementById('pdBody'); if(!body) return;
-  const v=id=>(document.getElementById(id)||{}).value||'';
+const renderGrids=()=>Object.keys(VG).forEach(renderGrid);
+Object.keys(VG).forEach(g=>{ const body=document.getElementById(VG[g].body); if(!body) return;
+  const v=id=>(document.getElementById(g+'_'+id)||{}).value||'', re=()=>renderGrid(g);
   body.addEventListener('click',e=>{ if(!EDITABLE) return; const t=e.target;
-    const cell=t.closest('[data-pdv]'); if(cell){ const key=cell.dataset.pdv+'|'+cell.dataset.pdk; pdSave(s=>{ if(s.on[key]) delete s.on[key]; else s.on[key]=1; }); return; }
-    const th=t.closest('[data-pdcol]'); if(th){ const i=+th.dataset.pdcol; pdEdit=pdEdit===i?null:i; renderPedidos(); if(pdEdit!=null) document.getElementById('pd_es')?.focus(); return; }
-    if(t.closest('[data-pdadd]')){ pdSave(s=>{ s.cols=clone(pdCols()); s.cols.push({k:'n'+Date.now().toString(36),es:lang==='es'?'Pedido nuevo':'New request',en:'',ic:'❓'}); pdEdit=s.cols.length-1; }); document.getElementById('pd_es')?.select(); return; }
-    if(t.closest('[data-pdundo]')){ if(pdUndo.length){ pedidosState=JSON.parse(pdUndo.pop()); pdEdit=null; markDirty(); renderPedidos(); } return; }
-    if(t.closest('[data-pdx]')){ pdEdit=null; renderPedidos(); return; }
-    const mv=t.closest('[data-pdmv]'); if(mv){ const i=pdEdit, j=i+(+mv.dataset.pdmv); if(j<0||j>=pdCols().length) return;
-      pdSave(s=>{ s.cols=clone(pdCols()); [s.cols[i],s.cols[j]]=[s.cols[j],s.cols[i]]; pdEdit=j; }); return; }
-    if(t.closest('[data-pdok]')){ const i=pdEdit, es=v('pd_es').trim(), en=v('pd_en').trim(), ic=v('pd_ic').trim();
-      pdSave(s=>{ s.cols=clone(pdCols()); const c=s.cols[i]; if(es) c.es=es; c.en=en; if(ic) c.ic=ic; else if(PD_GAL[c.k]) delete c.ic; }); pdEdit=null; renderPedidos(); return; }
-    if(t.closest('[data-pddel]')){ const c=pdCols()[pdEdit]; if(!c||!confirm(lang==='es'?`¿Borrar «${c.es}» y sus marcas?`:`Delete “${c.en||c.es}” and its checks?`)) return;
-      pdSave(s=>{ s.cols=clone(pdCols()).filter(x=>x.k!==c.k); Object.keys(s.on).forEach(k=>{ if(k.endsWith('|'+c.k)) delete s.on[k]; }); }); pdEdit=null; renderPedidos(); return; }
+    const cell=t.closest('[data-pdv]'); if(cell){ const key=cell.dataset.pdv+'|'+cell.dataset.pdk; vgSave(g,s=>{ if(s.on[key]) delete s.on[key]; else s.on[key]=1; }); return; }
+    const th=t.closest('[data-pdcol]'); if(th){ const i=+th.dataset.pdcol; vgEdit[g]=vgEdit[g]===i?null:i; re(); if(vgEdit[g]!=null) document.getElementById(g+'_es')?.focus(); return; }
+    if(t.closest('[data-pdadd]')){ vgSave(g,s=>{ s.cols=clone(vgCols(g)); s.cols.push({k:'n'+Date.now().toString(36),es:VG[g].neu[0],en:'',ic:'❓'}); vgEdit[g]=s.cols.length-1; }); document.getElementById(g+'_es')?.select(); return; }
+    if(t.closest('[data-pdundo]')){ if(vgUndo[g].length){ gridState={...gridState,[g]:JSON.parse(vgUndo[g].pop())}; if(!gridState[g]) delete gridState[g]; vgEdit[g]=null; markDirty(); re(); } return; }
+    if(t.closest('[data-pdx]')){ vgEdit[g]=null; re(); return; }
+    const mv=t.closest('[data-pdmv]'); if(mv){ const i=vgEdit[g], j=i+(+mv.dataset.pdmv); if(j<0||j>=vgCols(g).length) return;
+      vgSave(g,s=>{ s.cols=clone(vgCols(g)); [s.cols[i],s.cols[j]]=[s.cols[j],s.cols[i]]; vgEdit[g]=j; }); return; }
+    if(t.closest('[data-pdok]')){ const i=vgEdit[g], es=v('es').trim(), en=v('en').trim(), ic=v('ic').trim();
+      vgEdit[g]=null; vgSave(g,s=>{ s.cols=clone(vgCols(g)); const c=s.cols[i]; if(es) c.es=es; c.en=en; if(ic) c.ic=ic; else if(VG[g].gal[c.k]) delete c.ic; }); return; }
+    if(t.closest('[data-pddel]')){ const c=vgCols(g)[vgEdit[g]]; if(!c||!confirm(lang==='es'?`¿Borrar «${c.es}» y sus marcas?`:`Delete “${c.en||c.es}” and its checks?`)) return;
+      vgEdit[g]=null; vgSave(g,s=>{ s.cols=clone(vgCols(g)).filter(x=>x.k!==c.k); Object.keys(s.on).forEach(k=>{ if(k.endsWith('|'+c.k)) delete s.on[k]; }); }); return; }
   });
   body.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.closest('[data-pdcol]')){ e.preventDefault(); e.target.click(); }
     else if(e.key==='Enter'&&e.target.closest('.pded input')){ e.preventDefault(); body.querySelector('[data-pdok]')?.click(); }
-    else if(e.key==='Escape'&&pdEdit!=null){ pdEdit=null; renderPedidos(); } });
-})();
+    else if(e.key==='Escape'&&vgEdit[g]!=null){ vgEdit[g]=null; re(); } });
+});
 // grupo «Ideas» del menú: se abre y se cierra con su título
 function sbIdeas(open){ const b=document.getElementById('sbIdeasTg'), g=document.getElementById('sbIdeas'); if(!b||!g) return; g.hidden=!open; b.setAttribute('aria-expanded',String(open)); }
 document.getElementById('sbIdeasTg')?.addEventListener('click',()=>sbIdeas(document.getElementById('sbIdeas').hidden));
@@ -3914,7 +3939,7 @@ function showView(v){ if(/^bio-/.test(v)) sbIdeas(true);
   else if(v==='guion') renderScript();
   else if(v==='calendar') applyExpanded();
   else if(v==='rutas') renderRutas();
-  else if(v==='pedidos') renderPedidos();
+  else if(v==='pedidos'||v==='herramientas') renderGrid(v);
   else if(v==='equipo') renderTeam();
   else if(v==='galeria') loadGallery();
 }
