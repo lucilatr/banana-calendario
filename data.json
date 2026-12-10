@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T14:08:45.616Z",
+  "updated": "2026-12-10T14:11:29.908Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1826,7 +1826,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-10T14:08:42.626Z",
+    "ts": "2026-12-10T14:11:29.809Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -2056,7 +2056,7 @@
       "v_submarino:timon|ev#pescar": "val",
       "desierto|jug@arena#limpiar": "val",
       "v_lujo:abajo|jat@cmx7xpgxp#cmx7xqbtj": "juego",
-      "v_lujo:abajo|pide#cmx7xriw5": "val",
+      "v_lujo:abajo|pide#cmx7xriw5": "juego",
       "v_lujo:abajo|ev#cmx7xsq3n": "buena",
       "v_lujo:abajo|cons@cmx7xsq3n#cmx7xtf1b": "val",
       "v_lujo:abajo|ev#cmx7xwl7w": "val",
@@ -2080,7 +2080,7 @@
       "v_lujo:pista|jug@aburren#dj": "buena",
       "v_lujo:pista|cons@aburren#lx3lloran": "val",
       "v_lujo:pista|idea#lx3jering": "val",
-      "v_lujo:abajo|jat@cmx7xriw5#lx3antifaz": "val",
+      "v_lujo:abajo|jat@cmx7xriw5#lx3antifaz": "juego",
       "v_lujo:abajo|pide#sushi": "juego",
       "v_lujo:abajo|pide#cmx7xpgxp": "juego",
       "v_lujo:abajo|jat@sushi#servir": "juego",
