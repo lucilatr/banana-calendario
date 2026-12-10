@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T14:59:33.796Z",
+  "updated": "2026-12-10T15:00:49.225Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -549,7 +549,8 @@
       "done": true
     },
     "t8qxjtk": {
-      "who": "AGEZMA"
+      "who": "AGEZMA",
+      "done": true
     },
     "t98qtc8": {
       "who": "VALEN"
