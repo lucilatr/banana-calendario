@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T14:36:42.275Z",
+  "updated": "2026-12-10T14:36:47.453Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -572,7 +572,8 @@
     },
     "tzcy5ud": {
       "ord": 3,
-      "who": "VALEN"
+      "who": "VALEN",
+      "done": true
     },
     "tpwkjfk": {
       "ord": 4,
