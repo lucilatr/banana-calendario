@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T14:12:04.291Z",
+  "updated": "2026-12-10T14:12:12.898Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1826,7 +1826,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-10T14:12:01.209Z",
+    "ts": "2026-12-10T14:12:09.842Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -2073,7 +2073,7 @@
       "v_lujo:jacuzzi|ev#cmx7xsq3n": "buena",
       "v_lujo:jacuzzi|jat@cmx6n2knf#cmx7yb0fc": "juego",
       "v_lujo:jacuzzi|hace@cmx6n2knf#cocinan": "juego",
-      "v_lujo:jacuzzi|jug@cmx7xsq3n#cmx7y0dyk": "val",
+      "v_lujo:jacuzzi|jug@cmx7xsq3n#cmx7y0dyk": "juego",
       "v_lujo:pista|jat@tragos#preparar": "juego",
       "v_lujo:pista|hace@tragos#pelean": "juego",
       "v_lujo:pista|idea#parlante": "no",
@@ -2102,7 +2102,8 @@
       "v_lujo:jacuzzi|pide#tragos": "juego",
       "v_lujo:jacuzzi|jat@tragos#preparar": "juego",
       "v_lujo:jacuzzi|hace@tragos#cmx7y8mfl": "juego",
-      "v_lujo:jacuzzi|pide#cmx6n2knf": "juego"
+      "v_lujo:jacuzzi|pide#cmx6n2knf": "juego",
+      "v_lujo:jacuzzi|cons@cmx7xsq3n#cmx82fin4": "juego"
     },
     "items": {
       "arma": {
