@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T21:08:37.289Z",
+  "updated": "2026-12-10T14:08:27.304Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -1826,7 +1826,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-03T21:29:05.642Z",
+    "ts": "2026-12-10T14:08:24.227Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -2081,7 +2081,7 @@
       "v_lujo:pista|cons@aburren#lx3lloran": "val",
       "v_lujo:pista|idea#lx3jering": "val",
       "v_lujo:abajo|jat@cmx7xriw5#lx3antifaz": "val",
-      "v_lujo:abajo|pide#sushi": "val",
+      "v_lujo:abajo|pide#sushi": "juego",
       "v_lujo:abajo|pide#cmx7xpgxp": "val",
       "v_lujo:abajo|jat@sushi#servir": "juego",
       "v_lujo:abajo|jug@cmx7y291s#lx3desp": "val",
@@ -2484,7 +2484,8 @@
       },
       "5b0": {
         "a": 10.5,
-        "e": 11
+        "e": 11,
+        "del": true
       },
       "5d0": {
         "xp": 11.65,
@@ -2543,7 +2544,8 @@
       }
     },
     "mig": {
-      "german9dic": 1
+      "german9dic": 1,
+      "masluz": 1
     }
   }
 }
