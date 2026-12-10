@@ -160,8 +160,12 @@ const ES = {
 const ICON_ITEM = {
   AnguilaSuelta:'Anguila suelta',Banana:'Banana',BananaPeel:'Cascara de banana',Bandeja:'Bandeja vacia',Bong:'Bong',Cafetera:'Jarra de cafe',Chips:'Papas fritas',
   Coca:'Lata de gaseosa',CoffeeCup:'Vaso de cafe',Cowbell:'Cowbell',FireExtinguisher:'Matafuegos',Flamethrower:'Lanzallamas',FlareGun:'Pistola de bengalas',FoodTray:'Bandeja con comida',
-  GasMask:'Mascara de gas',Hammer:'Martillo',Jeringa:'Jeringa',Jetpack:'Jetpack',Pollo:'Pata de pollo',Snorkel:'Snorkel',TuboAnguila:'Tubo de anguila',WarRifle:'Fusil',trashcan:'Tacho de basura'
+  GasMask:'Mascara de gas',Hammer:'Martillo',Jeringa:'Jeringa',Jetpack:'Jetpack',Pollo:'Pata de pollo',Snorkel:'Snorkel',TuboAnguila:'Tubo de anguila',WarRifle:'Fusil',trashcan:'Tacho de basura',
+  BarBlack:'Trago negro',BarBlue:'Trago azul',BarGreen:'Trago verde',BarOrange:'Trago naranja',BarRed:'Trago rojo',BarViolet:'Trago violeta',BarYellow:'Trago amarillo',BarGlass:'Vaso de trago vacio',
+  Blanket:'Manta',Champagne:'Champagne',ChampagneAbierta:'Champagne abierto',Copa:'Copa de espumante',EyeMask:'Antifaz para dormir',Patito:'Patito de hule'
 };
+// lo que piden los pasajeros (10 dic): mismo orden que la tabla «Pedidos por vehículo»
+const PEDIDOS = ['Coca','CoffeeCup','Banana','Champagne','ChampagneAbierta','Copa','BarYellow','BarRed','BarGreen','BarViolet','BarBlack','BarBlue','BarOrange','BarGlass','Patito','Blanket','EyeMask'];
 const AIRPORT_GROUPS = [
   ['Edificios',['Terminal','CargoTerminal','Hangar','RadarTower','FuelFarm','JetBridge','JetBridgeInterior','ParkingLot']],
   ['Vehículos de plataforma',['BaggageTug','BeltLoader','CateringTruck','FuelTruck','PushbackTug','StairTruck','FollowMe','BaggageDolly','DollyLoad_A','DollyLoad_B','TowBar']],
@@ -218,6 +222,7 @@ cat('vehiculos','Vehículos',`${vehNames.length} naves jugables, cada una en vis
 const iconFor = {}; inDir('Iconos del juego','Items').forEach(a=>{const k=base(a).replace(/^Icon_/,''); const item=ICON_ITEM[k]||(k.startsWith('Luna')?k:null); if(item) iconFor[item]=a;});
 const itemEntry = a => { const ic=iconFor[base(a)]; return entry({img:a,imgs:ic?[a,ic]:[a],labels:['Objeto','Ícono'],name:base(a).replace(/^Luna/,'').replace(/([a-z])([A-Z])/g,'$1 $2'),alias:base(a),flags:ic?[]:['Sin ícono']}); };
 cat('items','Ítems','Objetos que se agarran, usan o tiran en la cabina, y los de la Luna.',[
+  {id:'items-pedidos',name:'Pedidos de pasajeros',note:'Lo que piden los pasajeros: bebidas, tragos, comida y cosas para dormir o jugar',items:PEDIDOS.map(k=>inDir('Iconos del juego','Items').find(a=>base(a)==='Icon_'+k)).filter(Boolean).map(a=>entry({img:a,name:ICON_ITEM[base(a).slice(5)],alias:base(a)}))},
   {id:'items-cabina',name:'Objetos de cabina',items:inDir('Items').map(itemEntry)},
   {id:'items-luna',name:'Luna',items:inDir('Items','Luna').map(itemEntry)}
 ]);
