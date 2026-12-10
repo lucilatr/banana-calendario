@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T15:57:04.300Z",
+  "updated": "2026-12-10T16:14:59.671Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -2584,5 +2584,8 @@
       "german9dic": 1,
       "masluz": 1
     }
+  },
+  "pedidos": {
+    "on": {}
   }
 }
