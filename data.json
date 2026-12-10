@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T14:38:57.791Z",
+  "updated": "2026-12-10T14:41:00.302Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -540,7 +540,8 @@
       "who": "AGEZMA"
     },
     "tgumwn5": {
-      "who": "AGEZMA"
+      "who": "AGEZMA",
+      "done": true
     },
     "tdxq9k5": {
       "who": "AGEZMA",
