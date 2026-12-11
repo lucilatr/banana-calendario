@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T17:47:32.757Z",
+  "updated": "2026-12-11T20:12:04.951Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -516,7 +516,8 @@
       "ord": 0
     },
     "t1f42vvy": {
-      "prio": false
+      "prio": false,
+      "done": true
     },
     "t1xnmfl1": {
       "prio": false
@@ -2466,12 +2467,6 @@
   },
   "rutas": {
     "it": {
-      "0d1": {
-        "es": "Sync 11:00 + playtest fixes",
-        "en": "Sync 11:00",
-        "xp": 5.65,
-        "row": 0
-      },
       "nmxgjoyhe": {
         "nu": "bar",
         "row": 7,
@@ -2577,12 +2572,13 @@
       },
       "0b1": {
         "a": 3.5,
-        "e": 5.55
+        "e": 9.6
       }
     },
     "mig": {
       "german9dic": 1,
-      "masluz": 1
+      "masluz": 1,
+      "carguero10dic": 1
     }
   },
   "pedidos": {
