@@ -471,6 +471,19 @@
   #gsTip .th{font-weight:800;margin-bottom:4px;}
   #gsTip .tr{margin-top:4px;} #gsTip .tr b{display:block;font-size:13.5px;color:var(--muted);}
   #gsTip .te,#gsTip .tf{color:var(--muted);font-size:14.5px;margin-top:4px;}
+  /* panel de ideas del carguero (lamparita en el recuadro del Breakdown) */
+  #cargoIdeasModal{position:fixed;inset:0;z-index:400;display:flex;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.5);padding:40px 16px;overflow:auto;}
+  #cargoIdeasModal.hidden{display:none;}
+  #cargoIdeasModal .cipanel{background:var(--bg);color:var(--text);border:1px solid var(--grid);border-radius:14px;max-width:620px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.42);overflow:hidden;}
+  #cargoIdeasModal .cihead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid var(--grid);background:var(--panel);}
+  #cargoIdeasModal .cihead h2{margin:0;font-size:16px;line-height:1.25;}
+  #cargoIdeasModal .ciclose{cursor:pointer;border:1px solid var(--gridStrong);background:var(--bg);color:var(--text);font-size:14px;width:30px;height:30px;border-radius:8px;flex:none;}
+  #cargoIdeasModal .cibody{padding:6px 20px 20px;max-height:74vh;overflow:auto;}
+  #cargoIdeasModal .cis{color:#2e7d32;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin:16px 0 4px;}
+  body.dark #cargoIdeasModal .cis{color:#7bc47f;}
+  #cargoIdeasModal ul{margin:0 0 4px;padding-left:18px;}
+  #cargoIdeasModal li{font-size:13px;line-height:1.45;margin:4px 0;}
+  .gs .vback .gcideas{border-color:#2e7d32;color:#2e7d32;font-weight:700;}
   .gs th.rh.flash{animation:gsflash 1.8s ease-out 1;}
   .gs td.cruza .tok{cursor:pointer;}
   .gs .tok.flash{animation:gsflash 1.8s ease-out 1;}
@@ -1032,7 +1045,7 @@
   #rtEd .tmbtn{padding:5px 10px;font-size:12px;} #rtEd .edel{margin-left:auto;color:var(--c-port-a);}
   #rtAdd{width:230px;padding:8px;} #rtAdd button{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;}
   #rtAdd button:hover{background:var(--panel);}
-  #rtTip{position:fixed;z-index:200;max-width:430px;background:#2b3240;color:#fff;font-size:12.5px;line-height:1.4;padding:10px 13px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;}
+  #rtTip{position:fixed;z-index:200;max-width:430px;background:#2b3240;color:#fff;font-size:12.5px;line-height:1.4;padding:10px 13px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:auto;max-height:82vh;overflow-y:auto;overscroll-behavior:contain;}
   #rtTip[hidden]{display:none;}
   #rtTip .tt{font-weight:800;font-size:13px;margin-bottom:5px;}
   #rtTip .ts{color:#ffd37a;font-size:10.5px;font-weight:700;margin:8px 0 2px;}
@@ -2378,6 +2391,11 @@ const RT_LUJO={
     ['Jumbito',['Split the facing seats and remove the ones behind the bar machine so they don’t get in the way.','No door to nowhere.']],
     ['For every plane',['Remove hitting: the angry passenger attacks, not the players first. Add friendly gestures: pat, hands on shoulders, pat on the back and thumbs up.','Make the flamethrower backpack-shaped so it isn’t confused with the fire extinguisher.','To check: vibration when carrying boxes.','Weapon reloading.']]],
 };
+// Ideas del carguero de la reunión del 10 Dic (punto 4 «cómo se juega» + punto 5 «cargas»), convertidas al formato de lista del tooltip
+const CARGO_IDEAS_LIST={
+  es:CARGO_IDEAS.es.map(s=>[s.t.replace('Ideas del carguero: ','').replace(/^./,c=>c.toUpperCase()), s.sub]),
+  en:CARGO_IDEAS.en.map(s=>[s.t.replace('Cargo plane ideas: ','').replace(/^./,c=>c.toUpperCase()), s.sub])
+};
 const RT_ROWS=[
   {es:'De lujo (Jumbito)',en:'Deluxe (Jumbito)',bars:[
     {c:'d3',a:0,b:1,es:'Ajustes del 3 Dic',en:'Dec 3 changes',tip:{es:'Lo que se pidió en la reunión del 3 Dic',en:'What was asked in the Dec 3 meeting',list:RT_LUJO}},
@@ -2619,17 +2637,20 @@ const RT_TIPS=[];
     if(t.p) s+=`<p>${L(t.p)}</p>`;
     if(t.list) s+=L(t.list).map(([sec,items])=>`<div class="ts">${sec}</div><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`).join('');
     return s; };
-  const show=el=>{ const t=RT_TIPS[+el.dataset.tip]; if(!t) return; tip.innerHTML=html(t); tip.hidden=false;
-    const r=el.getBoundingClientRect(), w=tip.offsetWidth, hh=tip.offsetHeight;
+  let hideT=null;
+  const place=el=>{ tip.style.top='0px'; const r=el.getBoundingClientRect(), w=tip.offsetWidth, hh=tip.offsetHeight;
     let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8), y=r.bottom+8;
-    if(y+hh>innerHeight-8) y=Math.max(8,r.top-hh-8);
+    if(y+hh>innerHeight-8) y=Math.max(8, Math.min(r.top-hh-8, innerHeight-hh-8));
     tip.style.left=x+'px'; tip.style.top=y+'px'; };
-  const hide=()=>{ tip.hidden=true; };
-  document.addEventListener('mouseover',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); else hide(); });
+  const show=el=>{ clearTimeout(hideT); const t=RT_TIPS[+el.dataset.tip]; if(!t) return; tip.innerHTML=html(t); tip.scrollTop=0; tip.hidden=false; place(el); };
+  const hide=()=>{ clearTimeout(hideT); hideT=setTimeout(()=>{ tip.hidden=true; },150); };
+  tip.addEventListener('mouseenter',()=>clearTimeout(hideT));
+  tip.addEventListener('mouseleave',()=>{ tip.hidden=true; });
+  document.addEventListener('mouseover',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); else if(!e.target.closest('#rtTip')) hide(); });
   document.addEventListener('focusin',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); });
   document.addEventListener('focusout',hide);
-  document.addEventListener('click',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); else hide(); });
-  window.addEventListener('scroll',hide,true);
+  document.addEventListener('click',e=>{ const el=e.target.closest('#rtBody [data-tip]'); if(el) show(el); else if(!e.target.closest('#rtTip')) hide(); });
+  window.addEventListener('scroll',()=>{ if(!tip.matches(':hover')) tip.hidden=true; },true);
 })();
 // ===== Equipo al 31 Mar: a quién se necesita, qué días y cuántas horas; abajo, el resumen por mes =====
 // lo que se toca en ?edit se guarda en data.json (clave team); si todavía no hay nada guardado se arranca de TEAM_DEFAULT
@@ -3403,6 +3424,21 @@ function gsPend(V){ const S=scriptState, C=S.cells, es=lang==='es', st=(x,k)=>gs
   else { add('mis',V+'|mis','mis'); gsCols(V).forEach(z=>col(z,`${V}:${z}`)); }
   return out; }
 const gsZone=z=>(scriptState.zdefs&&scriptState.zdefs[z])||GS_Z[z]||['✈️',z,z];
+// panel con las ideas del carguero (brainstorm del 10 Dic), abierto desde la lamparita del Breakdown
+function showCargoIdeas(){
+  const es=lang==='es';
+  let m=document.getElementById('cargoIdeasModal');
+  if(!m){ m=document.createElement('div'); m.id='cargoIdeasModal'; m.className='hidden';
+    m.innerHTML=`<div class="cipanel"><div class="cihead"><h2></h2><button class="ciclose" aria-label="Cerrar">✕</button></div><div class="cibody"></div></div>`;
+    document.body.appendChild(m);
+    m.addEventListener('click',e=>{ if(e.target.id==='cargoIdeasModal'||e.target.closest('.ciclose')) m.classList.add('hidden'); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') m.classList.add('hidden'); });
+  }
+  m.querySelector('h2').textContent = es?'💡 Ideas del carguero · reunión del jue 10 Dic':'💡 Cargo plane ideas · Thu Dec 10 meeting';
+  const L=es?CARGO_IDEAS_LIST.es:CARGO_IDEAS_LIST.en;
+  m.querySelector('.cibody').innerHTML = L.map(([sec,items])=>`<div class="cis">${sec}</div><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`).join('');
+  m.classList.remove('hidden');
+}
 function renderScript(){
   const b=$('#gsBody'); if(!b) return;
   if(!scriptState) scriptState=pickScript(null,null);
@@ -3550,7 +3586,7 @@ function renderScript(){
   const pendOn=V==='tabla'&&((SF&&!!gsFocus)||SR||SB);
   const pendTitle=[gsFocus&&SF?(es?gsPlane(gsFocus)[1]:gsPlane(gsFocus)[2]):'',SR?(es?'Zonas de riesgo':'Risk zones'):'',SB?(es?'Biomas':'Biomes'):''].filter(Boolean).join(es?' y ':' and ');
   const pend=!pendOn?'':`<div class="pwrap"><button class="pbtn${gsPendOpen?' on':''}" data-act="pendtoggle" aria-expanded="${gsPendOpen}" title="${es?(gsPendOpen?'Ocultar pendientes':'Ver pendientes'):(gsPendOpen?'Hide to-do':'See this vehicle’s to-do')}">📋 ${es?'Ver pendientes':'See to-do'}${PEND.length?` <span class="pn">${PEND.length}</span>`:''}</button>${!gsPendOpen?'':`<div class="pendp pdrop"><div class="pendh">📋 ${es?'Pendientes':'To do'}: ${pendTitle}</div>`+(PEND.length?[...new Set(PEND.map(x=>x.z))].map(z=>`<div class="pends${gsPendZ===z?' hi':''}" data-pz="${z}"><div class="pendz">${zname(z)}</div><ul>${PEND.filter(x=>x.z===z).sort((a,b)=>(b.h||0)-(a.h||0)).map(x=>`<li class="${x.h?'ph':'pv'}" data-goc="${escH(x.k)}" title="${es?'Ir a la celda':'Go to the cell'}">${x.h?'⬜':'💡'} ${escH(x.txt)}</li>`).join('')}</ul></div>`).join(''):`<p class="fsub">${es?'No hay ideas faltantes ni fichas a validar acá.':'Nothing missing or to validate here.'}</p>`)+'</div>'}</div>`;
-  const vback=`<div class="vback"><button class="zall back" data-act="vfocus" data-v="">← ${es?'Todos los vehículos':'All vehicles'}</button></div>`;
+  const vback=`<div class="vback"><button class="zall back" data-act="vfocus" data-v="">← ${es?'Todos los vehículos':'All vehicles'}</button>${gsFocus==='v_carguero'?`<button class="zall gcideas" data-act="cargoideas" title="${es?'Ideas que se hablaron en la reunión del 10 Dic':'Ideas discussed in the Dec 10 meeting'}">💡 ${es?'Ideas del carguero (10 Dic)':'Cargo ideas (Dec 10)'}</button>`:''}</div>`;
   // lo que pasa en todos los vehículos va una sola vez
   const base=`<div class="gsbase${gsBaseOpen?' open':''}"><button class="basetg" data-act="basetoggle">${gsBaseOpen?'▾':'▸'} 🔁 ${es?'Pasa en todos los vehículos':'Happens in every vehicle'}</button>
     ${gsBaseOpen?`<table class="basetb"><tr>${Object.keys(GS_BASE).map(r=>{ const R=GS_ROWS.find(x=>x[0]===r), k='base|'+r; return `<td class="cell" data-cell="${k}"><div class="bl">${(GS_BASE_LBL[r]||[R[2],R[3]])[es?0:1]}</div><div class="cellin">${toks(k)}</div></td>`; }).join('')}</tr></table>`:''}</div>`;
@@ -3689,6 +3725,7 @@ window.addEventListener('resize',()=>{ if(document.getElementById('view-guion').
     if(a&&a.dataset.act==='report'){ gsReport(); return; }
     if(a&&a.dataset.act==='view'){ gsView=gsView===a.dataset.v?'tabla':a.dataset.v; renderScript(); return; }
     if(a&&a.dataset.act==='vfocus'){ gsShow.f=true; gsSetFocus(a.dataset.v); renderScript(); return; }
+    if(a&&a.dataset.act==='cargoideas'){ showCargoIdeas(); return; }
     if(a&&a.dataset.act==='pendtoggle'){ gsPendOpen=!gsPendOpen; gsPendZ=null; renderScript(); return; }
     if(a&&a.dataset.act==='pendz'){ gsPendOpen=true; gsPendZ=a.dataset.z; renderScript(); const p=document.querySelector(`#gsBody .pends[data-pz="${gsPendZ}"]`); if(p) p.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
     if(a&&a.dataset.act==='listview'){ gsList[a.dataset.k]=a.dataset.v==='1'; try{ localStorage.setItem('banana_list_view',JSON.stringify(gsList)); }catch(e){} renderScript(); return; }
