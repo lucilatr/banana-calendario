@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T15:14:36.978Z",
+  "updated": "2026-12-15T17:22:52.000Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -978,7 +978,8 @@
       "v_basico:all|hace": [],
       "v_carguero:all|jug": [],
       "v_carguero:all|ev": [
-        "hueco"
+        "hueco",
+        "cgdropz"
       ],
       "v_carguero:all|idea": [
         "cajarota",
@@ -1451,6 +1452,12 @@
       ],
       "v_lujo:jacuzzi|cons@cmx7xsq3n": [
         "cmx82fin4"
+      ],
+      "v_carguero:all|jug@cgdropz": [
+        "cgdroptir"
+      ],
+      "v_carguero:all|cons@cgdropz": [
+        "cgdropno"
       ]
     },
     "zones": {
@@ -1843,6 +1850,27 @@
         "molesta",
         "molesta",
         "pas"
+      ],
+      [
+        "cgdropz",
+        "📦",
+        "Tirar cajas en ciertos momentos (cuenta regresiva)",
+        "Drop boxes at certain moments (countdown)",
+        "ev"
+      ],
+      [
+        "cgdroptir",
+        "📤",
+        "Tirarla a tiempo → sumás la plata de la entrega",
+        "Drop it in time → earn the delivery money",
+        "jug"
+      ],
+      [
+        "cgdropno",
+        "💸",
+        "Si no, perdés la plata de la entrega",
+        "If not, you lose the delivery money",
+        "pas"
       ]
     ],
     "labels": {
@@ -2000,7 +2028,10 @@
       "cmx7yw6xu": "val",
       "cmx7ywsrw": "val",
       "cmx7yxmtw": "val",
-      "cmx82fin4": "val"
+      "cmx82fin4": "val",
+      "cgdropz": "juego",
+      "cgdroptir": "juego",
+      "cgdropno": "juego"
     },
     "vehicles": [
       "basico",
@@ -2153,7 +2184,10 @@
       "v_lujo:jacuzzi|cons@cmx7xsq3n#cmx82fin4": "juego",
       "v_lujo:pista|ev#aburren": "juego",
       "v_lujo:pista|jug@aburren#animar": "juego",
-      "v_lujo:jacuzzi|hace@juguetes#cmx7y8mfl": "juego"
+      "v_lujo:jacuzzi|hace@juguetes#cmx7y8mfl": "juego",
+      "v_carguero:all|ev#cgdropz": "juego",
+      "v_carguero:all|jug@cgdropz#cgdroptir": "juego",
+      "v_carguero:all|cons@cgdropz#cgdropno": "juego"
     },
     "items": {
       "arma": {
