@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T17:22:52.000Z",
+  "updated": "2026-12-15T17:34:24.060Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -978,7 +978,6 @@
       "v_basico:all|hace": [],
       "v_carguero:all|jug": [],
       "v_carguero:all|ev": [
-        "hueco",
         "cgdropz"
       ],
       "v_carguero:all|idea": [
@@ -1902,7 +1901,7 @@
         "es": "Trencito en la pista de baile"
       }
     },
-    "ts": "2026-12-10T14:29:11.858Z",
+    "ts": "2026-12-15T17:34:21.051Z",
     "helInit": 2,
     "hidden": [
       "cmx69ar8r",
@@ -2565,7 +2564,8 @@
         "xp": 8.35,
         "row": 8,
         "es": "Reunión 11:00",
-        "en": "Meeting 11:00"
+        "en": "Meeting 11:00",
+        "del": true
       },
       "5b0": {
         "a": 10.5,
@@ -2631,7 +2631,8 @@
     "mig": {
       "german9dic": 1,
       "masluz": 1,
-      "carguero10dic": 1
+      "carguero10dic": 1,
+      "loop14dic": 1
     }
   },
   "pedidos": {
