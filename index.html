@@ -343,6 +343,8 @@
   .view .wrap{max-width:100%;}
   .vhead{padding:20px 24px 2px;}
   .vhead h1{margin:0;font-size:20px;}
+  .pdsub{margin:22px 24px 8px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:7px;}
+  .pdsub:first-of-type{margin-top:10px;}
   .galframe{display:block;width:100%;height:100vh;height:100dvh;border:0;}
   .tr-countdown{margin:12px 24px;padding:16px 18px;border:1px solid var(--grid);border-radius:12px;background:var(--panel);font-size:17px;font-weight:800;color:var(--c-dev-a);}
   .tr-slice{margin:0 24px 16px;}
@@ -1072,8 +1074,7 @@
       <div class="sbsec" data-es="Breakdown" data-en="Breakdown">Breakdown</div>
       <button class="sbitem" data-view="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="lb" data-es="Juego" data-en="Game">Juego</span></button>
       <button class="sbitem" data-view="galeria"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb" data-es="Galería de ítems" data-en="Item gallery">Galería de ítems</span></button>
-      <button class="sbitem" data-view="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-2 16a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 20z"/><path d="M6 9h12M12 4l2-3"/></svg><span class="lb" data-es="Pedidos por vehículo" data-en="Requests by vehicle">Pedidos por vehículo</span></button>
-      <button class="sbitem" data-view="herramientas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="lb" data-es="Herramientas por vehículo" data-en="Tools by vehicle">Herramientas por vehículo</span></button>
+      <button class="sbitem" data-view="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-2 16a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 20z"/><path d="M6 9h12M12 4l2-3"/></svg><span class="lb" data-es="Pedidos y herramientas" data-en="Requests &amp; tools">Pedidos y herramientas</span></button>
       <!-- Ideas (antes «Biomas»): plegado por defecto; se abre solo si estás en una de estas páginas -->
       <button type="button" class="sbsec sbgrp" id="sbIdeasTg" aria-expanded="false" aria-controls="sbIdeas"><span class="sbcar" aria-hidden="true">▸</span><span data-es="Biomas-Ideas" data-en="Biomes-Ideas">Biomas-Ideas</span></button>
       <div class="sbgrpbody" id="sbIdeas" hidden>
@@ -1157,11 +1158,10 @@
       <div class="gs" id="gsBody"></div>
     </section>
     <section class="view" id="view-pedidos">
-      <div class="vhead"><h1 data-es="🥤 Pedidos por vehículo" data-en="🥤 Requests by vehicle">🥤 Pedidos por vehículo</h1></div>
+      <div class="vhead"><h1 data-es="🥤🧰 Pedidos y herramientas por vehículo" data-en="🥤🧰 Requests &amp; tools by vehicle">🥤🧰 Pedidos y herramientas por vehículo</h1></div>
+      <h2 class="pdsub" data-es="🥤 Pedidos" data-en="🥤 Requests">🥤 Pedidos</h2>
       <div class="pd" id="pdBody"></div>
-    </section>
-    <section class="view" id="view-herramientas">
-      <div class="vhead"><h1 data-es="🧰 Herramientas por vehículo" data-en="🧰 Tools by vehicle">🧰 Herramientas por vehículo</h1></div>
+      <h2 class="pdsub" data-es="🧰 Herramientas" data-en="🧰 Tools">🧰 Herramientas</h2>
       <div class="pd" id="hrBody"></div>
     </section>
     <section class="view" id="view-galeria">
@@ -4032,7 +4032,7 @@ Object.keys(VG).forEach(g=>{ const body=document.getElementById(VG[g].body); if(
 // grupo «Ideas» del menú: se abre y se cierra con su título
 function sbIdeas(open){ const b=document.getElementById('sbIdeasTg'), g=document.getElementById('sbIdeas'); if(!b||!g) return; g.hidden=!open; b.setAttribute('aria-expanded',String(open)); }
 document.getElementById('sbIdeasTg')?.addEventListener('click',()=>sbIdeas(document.getElementById('sbIdeas').hidden));
-function showView(v){ if(/^bio-/.test(v)) sbIdeas(true);
+function showView(v){ if(v==='herramientas') v='pedidos'; if(/^bio-/.test(v)) sbIdeas(true);
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active', s.id==='view-'+v));
   document.querySelectorAll('.sbitem').forEach(b=>b.classList.toggle('active', b.dataset.view===v));
   if(v==='summary') renderSummary();
@@ -4045,7 +4045,7 @@ function showView(v){ if(/^bio-/.test(v)) sbIdeas(true);
   else if(v==='guion') renderScript();
   else if(v==='calendar') applyExpanded();
   else if(v==='rutas') renderRutas();
-  else if(v==='pedidos'||v==='herramientas') renderGrid(v);
+  else if(v==='pedidos') renderGrids();
   else if(v==='equipo') renderTeam();
   else if(v==='galeria') loadGallery();
 }
