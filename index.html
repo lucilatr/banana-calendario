@@ -392,6 +392,11 @@
   .tkfilter .tksrcbtn+.tksrcbtn{margin-left:0;}
   .tksec{display:flex;align-items:baseline;gap:10px;font-size:16px;font-weight:800;margin:26px 0 4px;padding-bottom:8px;border-bottom:3px solid var(--c-dev-a);}
   .tksec.art{border-color:var(--c-art-a);}
+  .tkfold>summary{cursor:pointer;list-style:none;}
+  .tkfold>summary::-webkit-details-marker{display:none;}
+  .tkfold>summary::before{content:'▸';font-size:13px;color:var(--muted);align-self:center;}
+  .tkfold[open]>summary::before{content:'▾';}
+  .tkfold>summary:hover{color:var(--c-sys-a);}
   .tktest{margin:18px -12px 8px;padding:2px 12px 10px;border:2px solid #0f9d8a;border-radius:12px;background:rgba(15,157,138,.08);}
   .tktest .tksec{margin-top:12px;border-color:#0f9d8a;}
   .tktl{display:flex;flex-direction:column;gap:2px;margin-top:8px;}
@@ -2926,8 +2931,8 @@ function renderSummary(){
 const TASK_WHO={prio:['AGEZMA','VALEN','CARLINI'], dev:['AGEZMA','VALEN','CARLINI'], art:['LAUTI','VALEN','CARLINI']};
 let taskFilter=''; // '' = todas; '-' = sin asignar; si no, solo las tareas de esa persona
 let tkDoneOpen=false, tkArchOpen=false, tkArchSimOpen=false, tkShowSrc=false, tkQuery='';
-// tkOnlyPrio: ocultar DEV y ARTE-3D y ver solo Prioridad (se recuerda en este navegador)
-let tkOnlyPrio=false; try{ tkOnlyPrio=localStorage.getItem('banana_tk_onlyprio')==='1'; }catch(e){} // tkShowSrc: mostrar de qué reunión salió cada tarea // si la lista de puntos resueltos está desplegada
+// 16 Dic (pedido de Lu): DEV y ARTE-3D arrancan plegadas; se despliegan con un clic (se abren solas al buscar o filtrar por persona)
+const tkFoldOpen={dev:false, art:false}; // tkShowSrc: mostrar de qué reunión salió cada tarea // si la lista de puntos resueltos está desplegada
 const taskId=(s)=>{ let x=5381; for(const c of s) x=((x<<5)+x+c.charCodeAt(0))|0; return 't'+(x>>>0).toString(36); };
 // orden de un grupo: el que se eligió arrastrando (taskState[id].ord); las que nunca se movieron, en su lugar original
 function taskOrder(items){ return items.map((it,i)=>({it,o:(taskState[taskId(it[0])]||{}).ord??i})).sort((a,b)=>a.o-b.o).map(x=>x.it); }
@@ -2966,10 +2971,11 @@ function renderTasks(){
   const sec=(D)=>{ const all=groupsIn(D,(h,it)=>where(h,it)===D).flatMap(g=>g.items);
     if(!all.length) return D==='prio'&&EDITABLE&&!taskFilter?`<div class="tkprio"><div class="tksec prio">${titles.prio}</div><div class="tkempty">${es?'Marcá una tarea con 🔥 para pasarla acá.':'Mark a task with 🔥 to move it here.'}</div></div>`:'';
     const n=all.filter(it=>isDone(it)).length, gs=groupsIn(D,(h,it)=>where(h,it)===D&&!isDone(it));
-    const head=`<div class="tksec ${D}">${titles[D]}<span class="tkn">${n}/${all.length} ${es?'hechas':'done'}</span></div>`;
+    const hin=`${titles[D]}<span class="tkn">${n}/${all.length} ${es?'hechas':'done'}</span>`, head=`<div class="tksec ${D}">${hin}</div>`;
     if(D==='prio') return `<div class="tkprio">${head}`
       +(gs.length?list(gs):`<div class="tkempty">${es?'Prioridades resueltas.':'Priorities done.'}</div>`)+`</div>`;
-    return head+(gs.length?list(gs):`<div class="tkempty">${es?'No quedan tareas pendientes.':'No pending tasks left.'}</div>`); };
+    return `<details class="tkfold" data-fold="${D}" ${tkFoldOpen[D]||q||taskFilter?'open':''}><summary class="tksec ${D}">${hin}</summary>`
+      +(gs.length?list(gs):`<div class="tkempty">${es?'No quedan tareas pendientes.':'No pending tasks left.'}</div>`)+`</details>`; };
   // las hechas salen de la lista y van a "Puntos resueltos", al final
   const doneIn=(D)=>groupsIn(D,(h,it)=>where(h,it)===D&&!!isDone(it));
   const doneN=['prio','dev','art'].reduce((n,D)=>n+doneIn(D).reduce((m,g)=>m+g.items.length,0),0);
@@ -2977,7 +2983,6 @@ function renderTasks(){
     +['prio','dev','art'].map(D=>{ const gs=doneIn(D); return gs.length?`<div class="tkdsec">${titles[D]}</div>`+list(gs,false):''; }).join('')+`</details>`:'';
   const people=[...new Set([...TASK_WHO.dev,...TASK_WHO.art])];
   const filt=`<div class="tkfilter"><span>${es?'Ver':'Show'}</span>`+[['',es?'Todas':'All'],...people.map(w=>[w,w]),['-',es?'Sin asignar':'Unassigned']].map(([v,l])=>`<button type="button" data-filter="${v}" class="${taskFilter===v?'on':''}">${l}</button>`).join('')
-    +`<button type="button" class="tksrcbtn${tkOnlyPrio?' on':''}" data-onlyprio>${tkOnlyPrio?(es?'Ver todas las tareas':'Show all tasks'):(es?'🔥 Solo prioridad':'🔥 Priority only')}</button>`
     +`<button type="button" class="tksrcbtn" data-src>${tkShowSrc?(es?'Ocultar fechas':'Hide dates'):(es?'Ver fechas':'Show dates')}</button></div>`;
   b.classList.toggle('showsrc',tkShowSrc);
   // para testear: lo que ya está hecho en los grupos marcados con test. test:'sim' va al simulador del loop; el resto, al build nuevo
@@ -3001,9 +3006,10 @@ function renderTasks(){
   const totest=tb.pend+ts.pend, tarch=tb.arch+ts.arch;
   const dels=EDITABLE?['prio','dev','art'].flatMap(h=>TASKS[h].flatMap(g=>g.items.filter(isDel))):[];
   const tdel=dels.length?`<details class="tkdone tkdelx"><summary>🗑 ${es?'Eliminadas':'Deleted'} (${dels.length})</summary><div class="tktl">${dels.map(it=>`<div class="tkti ok"><span>${txtOf(it)}</span><button type="button" class="tkrest" data-undel="${taskId(it[0])}">${es?'Restaurar':'Restore'}</button></div>`).join('')}</div></details>`:'';
-  const body=totest+sec('prio')+(tkOnlyPrio?'':sec('dev')+sec('art'))+resolved+tarch+tdel;
+  const body=totest+sec('prio')+sec('dev')+sec('art')+resolved+tarch+tdel;
   b.innerHTML=filt+(body||`<div class="tkempty">${q?(es?'Ninguna tarea tiene esas palabras.':'No task matches those words.'):(es?'No hay tareas para este filtro.':'No tasks for this filter.')}</div>`);
   const d=b.querySelector('.tkdone:not(.tkarch)'); if(d) d.addEventListener("toggle",()=>{ if(!q) tkDoneOpen=d.open; });
+  b.querySelectorAll('details[data-fold]').forEach(f=>f.addEventListener('toggle',()=>{ if(!q&&!taskFilter) tkFoldOpen[f.dataset.fold]=f.open; }));
   b.querySelectorAll('.tkarch').forEach(da=>da.addEventListener("toggle",()=>{ if(q) return; if(da.classList.contains('sim')) tkArchSimOpen=da.open; else tkArchOpen=da.open; }));
 }
 $('#tkSearch').addEventListener('input',(e)=>{ tkQuery=e.target.value; renderTasks(); });
@@ -3041,7 +3047,6 @@ $('#tkBody').addEventListener('change',(e)=>{ const tc=e.target.closest('input[d
   tkSnap(); taskState[cb.dataset.task]={...taskState[cb.dataset.task],done:cb.checked}; saveTasks(); renderTasks(); });
 $('#tkBody').addEventListener('click',(e)=>{ if(EDITABLE&&e.target.closest('.tkitem .txt')){ e.preventDefault(); return; }
   if(e.target.closest('button[data-src]')){ tkShowSrc=!tkShowSrc; renderTasks(); return; }
-  if(e.target.closest('button[data-onlyprio]')){ tkOnlyPrio=!tkOnlyPrio; try{ localStorage.setItem('banana_tk_onlyprio',tkOnlyPrio?'1':'0'); }catch(e){} renderTasks(); return; }
   const db=e.target.closest('button[data-del],button[data-undel]'); if(db){ e.preventDefault(); if(!EDITABLE) return;
     const id=db.dataset.del||db.dataset.undel, del=!!db.dataset.del;
     if(del&&!confirm(lang==='es'?'¿Eliminar esta tarea? Queda en «Eliminadas», al final, por si hay que restaurarla.':'Delete this task? It stays in «Deleted», at the bottom, in case it needs restoring.')) return;
