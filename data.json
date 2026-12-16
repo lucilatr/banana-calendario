@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T18:26:36.085Z",
+  "updated": "2026-12-16T20:44:04.062Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -704,34 +704,54 @@
       "testedAt": "2026-12-16"
     },
     "t1gr6f8k": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t15zzqdm": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t10fu7j9": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "ts6xd21": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tz0pj5v": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tojionl": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1ojfx1b": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t14xzlee": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1jjcfts": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "ta6k4sj": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t6cl4z4": {
       "done": true
