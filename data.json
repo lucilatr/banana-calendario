@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T15:03:11.485Z",
+  "updated": "2026-12-16T15:03:17.778Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -633,7 +633,9 @@
       "testedAt": "2026-12-16"
     },
     "th98ncv": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1g7if77": {
       "done": true
