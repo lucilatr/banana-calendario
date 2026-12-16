@@ -400,6 +400,13 @@
   .tkok{margin-left:auto;flex:none;font-size:11px;font-weight:800;color:#0f9d8a;}
   .tkarch summary{color:#0f9d8a!important;}
   .tkdone+.tkarch{margin-top:14px;border-top:0;}
+  .tkarch+.tkarch{margin-top:8px;}
+  /* lo que se prueba en el simulador del loop, no en el build */
+  .tktest.sim{border-color:#7c5cd6;background:rgba(124,92,214,.08);}
+  .tktest.sim .tksec{border-color:#7c5cd6;}
+  .tktest.sim .tkti input,.tkarch.sim .tkti input{accent-color:#7c5cd6;}
+  .tktest.sim .tkti:hover{background:rgba(124,92,214,.08);}
+  .tkarch.sim summary{color:#7c5cd6!important;}
   .tktw{font-size:11px;font-weight:800;color:var(--muted);margin-left:4px;}
   .tkitem .txt[contenteditable="true"]{outline:2px solid var(--c-sys-a);outline-offset:2px;border-radius:4px;background:var(--bg);cursor:text;}
   .tkprio{margin:22px -12px 8px;padding:2px 12px 10px;border:2px solid #f59e0b;border-radius:12px;background:rgba(245,158,11,.08);}
@@ -1390,7 +1397,8 @@ const TASKS={
       ["Carguero: una caja con pistolas, máscaras y lanzallamas.", "Cargo plane: a crate with guns, masks and flamethrowers.", "15 Dic", "AGEZMA"],
       ["Carguero: menos texto en pantalla. Sacar tantos avisos de drop zone y de zona de tornado, y sintetizarlos.", "Cargo plane: less on-screen text. Cut down the many drop zone and tornado zone warnings and condense them.", "15 Dic", "AGEZMA"]]},
     // misma reunión (15 Dic): pedidos sobre el simulador de Flow, lista de Lu
-    {es:"Simulador de Flow (15 Dic)", en:"Flow simulator (Dec 15)", test:true, items:[
+    // test:'sim' = se prueba en el simulador del loop, no en el build
+    {es:"Simulador de Flow (15 Dic)", en:"Flow simulator (Dec 15)", test:'sim', items:[
       ["Flow: en Vuelo nuevo, que el foco esté en el viaje y no en el mundo.", "Flow: in New flight, put the focus on the trip, not on the world.", "15 Dic", "VALEN"],
       ["Flow: volver a poner el leaderboard con tarjetas al terminar cada vuelo, antes del mapa.", "Flow: bring back the leaderboard with cards at the end of each flight, before the map.", "15 Dic", "VALEN"],
       ["Flow: «Cosmetics» pasa a «Customize», con un ícono más grande y la plata al lado. Sacar «Today».", "Flow: “Cosmetics” becomes “Customize”, with a bigger icon and the money next to it. Remove “Today”.", "15 Dic", "VALEN"],
@@ -2886,7 +2894,7 @@ function renderSummary(){
 // cada tarea se identifica por su texto en español, así tildarla sobrevive aunque se reordene la lista
 const TASK_WHO={prio:['AGEZMA','VALEN','CARLINI','GASTÓN'], dev:['AGEZMA','VALEN','CARLINI','GASTÓN'], art:['LAUTI','ERI','GASTÓN','VALEN','CARLINI']};
 let taskFilter=''; // '' = todas; '-' = sin asignar; si no, solo las tareas de esa persona
-let tkDoneOpen=false, tkArchOpen=false, tkShowSrc=false, tkQuery=''; // tkShowSrc: mostrar de qué reunión salió cada tarea // si la lista de puntos resueltos está desplegada
+let tkDoneOpen=false, tkArchOpen=false, tkArchSimOpen=false, tkShowSrc=false, tkQuery=''; // tkShowSrc: mostrar de qué reunión salió cada tarea // si la lista de puntos resueltos está desplegada
 const taskId=(s)=>{ let x=5381; for(const c of s) x=((x<<5)+x+c.charCodeAt(0))|0; return 't'+(x>>>0).toString(36); };
 // orden de un grupo: el que se eligió arrastrando (taskState[id].ord); las que nunca se movieron, en su lugar original
 function taskOrder(items){ return items.map((it,i)=>({it,o:(taskState[taskId(it[0])]||{}).ord??i})).sort((a,b)=>a.o-b.o).map(x=>x.it); }
@@ -2938,24 +2946,31 @@ function renderTasks(){
   const filt=`<div class="tkfilter"><span>${es?'Ver':'Show'}</span>`+[['',es?'Todas':'All'],...people.map(w=>[w,w]),['-',es?'Sin asignar':'Unassigned']].map(([v,l])=>`<button type="button" data-filter="${v}" class="${taskFilter===v?'on':''}">${l}</button>`).join('')
     +`<button type="button" class="tksrcbtn" data-src>${tkShowSrc?(es?'Ocultar fechas':'Hide dates'):(es?'Ver fechas':'Show dates')}</button></div>`;
   b.classList.toggle('showsrc',tkShowSrc);
-  // para testear en el próximo build: lo que ya está hecho en los grupos marcados con test
-  const tst=['prio','dev','art'].flatMap(h=>TASKS[h].filter(g=>g.test).flatMap(g=>g.items.filter(it=>isDone(it)&&mine(it)&&it[5]!=='notest')));
-  // cada una se tilda cuando ya se probó en el build (taskState[id].tested, testedAt): sale de la ventanita y queda archivada en «Testeados en build», al final
-  const tOk=it=>!!st(it).tested, tpend=tst.filter(it=>!tOk(it)), tdone=tst.filter(tOk);
+  // para testear: lo que ya está hecho en los grupos marcados con test. test:'sim' va al simulador del loop; el resto, al build nuevo
+  // cada una se tilda cuando ya se probó (taskState[id].tested, testedAt): sale de la ventanita y queda archivada al final
+  const tOk=it=>!!st(it).tested;
   const tItem=(it,ok)=>{ const id=taskId(it[0]);
-    return `<label class="tkti${ok?' ok':''}"><input type="checkbox" data-tested="${id}" ${ok?'checked':''} ${EDITABLE?'':'disabled'} title="${ok?(es?'Destildar para devolverla a «Para testear»':'Uncheck to send it back to «To test»'):(es?'Tildar cuando ya se probó en el build':'Check once it was tested in the build')}"><span>${txtOf(it)}</span>${whoOf(it)?`<span class="tktw">${whoOf(it)}</span>`:''}</label>`; };
-  const totest=tpend.length?`<div class="tktest"><div class="tksec test">🧪 ${es?'Para testear en el build nuevo':'To test in the new build'}<span class="tkn">${tpend.length} ${es?'pendientes':'pending'}</span></div><div class="tktl">${tpend.map(it=>tItem(it,false)).join('')}</div></div>`:'';
+    return `<label class="tkti${ok?' ok':''}"><input type="checkbox" data-tested="${id}" ${ok?'checked':''} ${EDITABLE?'':'disabled'} title="${ok?(es?'Destildar para devolverla a «Para testear»':'Uncheck to send it back to «To test»'):(es?'Tildar cuando ya se probó':'Check once it was tested')}"><span>${txtOf(it)}</span>${whoOf(it)?`<span class="tktw">${whoOf(it)}</span>`:''}</label>`; };
   // archivo: agrupado por el día en que se tildó (lo más nuevo arriba)
-  const tday=it=>st(it).testedAt||'', tdays=[...new Set(tdone.map(tday))].sort().reverse();
+  const tday=it=>st(it).testedAt||'';
   const tdate=d=>d?new Date(d+'T12:00').toLocaleDateString(es?'es-AR':'en-US',{weekday:'short',day:'numeric',month:'short'}):(es?'Antes':'Earlier');
-  const tarch=tdone.length?`<details class="tkdone tkarch" ${tkArchOpen||q?'open':''}><summary>🧪 ${es?'Testeados en build':'Tested in the build'} (${tdone.length})</summary>`
-    +tdays.map(d=>`<div class="tkdsec">${tdate(d)}</div><div class="tktl">${tdone.filter(it=>tday(it)===d).map(it=>tItem(it,true)).join('')}</div>`).join('')+`</details>`:'';
+  const testBox=(sim)=>{ const cls=sim?' sim':'';
+    const tst=['prio','dev','art'].flatMap(h=>TASKS[h].filter(g=>sim?g.test==='sim':g.test===true).flatMap(g=>g.items.filter(it=>isDone(it)&&mine(it)&&it[5]!=='notest')));
+    const tpend=tst.filter(it=>!tOk(it)), tdone=tst.filter(tOk), tdays=[...new Set(tdone.map(tday))].sort().reverse();
+    const head=sim?(es?'🧪 Para testear en el simulador del loop':'🧪 To test in the loop simulator'):(es?'🧪 Para testear en el build nuevo':'🧪 To test in the new build');
+    const ah=sim?(es?'Testeados en el simulador':'Tested in the simulator'):(es?'Testeados en build':'Tested in the build');
+    const open=sim?tkArchSimOpen:tkArchOpen;
+    return {pend:tpend.length?`<div class="tktest${cls}"><div class="tksec test">${head}<span class="tkn">${tpend.length} ${es?'pendientes':'pending'}</span></div><div class="tktl">${tpend.map(it=>tItem(it,false)).join('')}</div></div>`:'',
+      arch:tdone.length?`<details class="tkdone tkarch${cls}" ${open||q?'open':''}><summary>🧪 ${ah} (${tdone.length})</summary>`
+        +tdays.map(d=>`<div class="tkdsec">${tdate(d)}</div><div class="tktl">${tdone.filter(it=>tday(it)===d).map(it=>tItem(it,true)).join('')}</div>`).join('')+`</details>`:''}; };
+  const tb=testBox(false), ts=testBox(true);
+  const totest=tb.pend+ts.pend, tarch=tb.arch+ts.arch;
   const dels=EDITABLE?['prio','dev','art'].flatMap(h=>TASKS[h].flatMap(g=>g.items.filter(isDel))):[];
   const tdel=dels.length?`<details class="tkdone tkdelx"><summary>🗑 ${es?'Eliminadas':'Deleted'} (${dels.length})</summary><div class="tktl">${dels.map(it=>`<div class="tkti ok"><span>${txtOf(it)}</span><button type="button" class="tkrest" data-undel="${taskId(it[0])}">${es?'Restaurar':'Restore'}</button></div>`).join('')}</div></details>`:'';
   const body=totest+sec('prio')+sec('dev')+sec('art')+resolved+tarch+tdel;
   b.innerHTML=filt+(body||`<div class="tkempty">${q?(es?'Ninguna tarea tiene esas palabras.':'No task matches those words.'):(es?'No hay tareas para este filtro.':'No tasks for this filter.')}</div>`);
   const d=b.querySelector('.tkdone:not(.tkarch)'); if(d) d.addEventListener("toggle",()=>{ if(!q) tkDoneOpen=d.open; });
-  const da=b.querySelector('.tkarch'); if(da) da.addEventListener("toggle",()=>{ if(!q) tkArchOpen=da.open; });
+  b.querySelectorAll('.tkarch').forEach(da=>da.addEventListener("toggle",()=>{ if(q) return; if(da.classList.contains('sim')) tkArchSimOpen=da.open; else tkArchOpen=da.open; }));
 }
 $('#tkSearch').addEventListener('input',(e)=>{ tkQuery=e.target.value; renderTasks(); });
 // deshacer en Tareas (Cmd/Ctrl+Z): foto del estado antes de cada cambio
