@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T15:06:02.000Z",
+  "updated": "2026-12-16T15:11:04.603Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -698,7 +698,9 @@
       "testedAt": "2026-12-16"
     },
     "t1eaji99": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     }
   },
   "script": {
