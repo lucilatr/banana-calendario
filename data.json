@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T15:05:11.277Z",
+  "updated": "2026-12-16T15:06:02.000Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -517,7 +517,9 @@
     },
     "t1f42vvy": {
       "prio": false,
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1xnmfl1": {
       "prio": false
@@ -539,19 +541,27 @@
     },
     "t1qwx31a": {
       "who": "AGEZMA",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tgumwn5": {
       "who": "AGEZMA",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tdxq9k5": {
       "who": "AGEZMA",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t8qxjtk": {
       "who": "AGEZMA",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t98qtc8": {
       "who": "VALEN"
@@ -566,22 +576,30 @@
     "t1q22o2h": {
       "ord": 0,
       "who": "VALEN",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1384jxd": {
       "ord": 1,
       "who": "VALEN",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1lx8jqv": {
       "ord": 2,
       "who": "VALEN",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tzcy5ud": {
       "ord": 3,
       "who": "VALEN",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tpwkjfk": {
       "ord": 4,
@@ -594,7 +612,9 @@
     "t4fcrvf": {
       "ord": 6,
       "who": "VALEN",
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "twk74ob": {
       "ord": 7
@@ -603,25 +623,39 @@
       "ord": 8
     },
     "tvt7pb9": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tsvoj6f": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tjc4idm": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1tdi3d7": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "twn5qvg": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t1ehy36t": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t5tzsrk": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "thd4t2p": {
       "done": true,
@@ -639,18 +673,31 @@
       "testedAt": "2026-12-16"
     },
     "t1g7if77": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "t5eazqb": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tw0k08w": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tfwo0lb": {
-      "done": true
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
     },
     "tvru7v3": {
+      "done": true,
+      "tested": true,
+      "testedAt": "2026-12-16"
+    },
+    "t1eaji99": {
       "done": true
     }
   },
