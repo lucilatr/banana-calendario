@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Banana Airways — Plan de Producción a Lanzamiento (31 Mar 2027)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6c445'/%3E%3Cpath transform='translate(4 4)' fill='%231b150d' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&display=swap" rel="stylesheet">
@@ -417,6 +418,8 @@
   .tkprio .tkgrp{margin-top:10px;}
   .tksec .tkn{font-size:12px;font-weight:700;color:var(--muted);}
   .tkgrp{font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--muted);margin:16px 0 4px;}
+  .tkglink{margin-left:8px;font-weight:700;letter-spacing:0;color:var(--c-sys-a);text-decoration:underline;}
+  body.dark .tkglink{color:var(--c-sys-b);}
   .tkitem{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;margin:0 -10px;border-bottom:1px solid var(--grid);border-radius:8px;}
   .tkitem input[type=checkbox]{margin-top:2px;width:16px;height:16px;flex:none;cursor:pointer;accent-color:#16a34a;}
   .tkitem input[disabled]{cursor:default;}
@@ -1600,7 +1603,8 @@ const TASKS={
   ],
   art:[
     // pedido de Lu, 16 Dic: pasada de 3D por el clásico y el de lujo, sin asignar todavía; va en Prioridad
-    {es:"Aviones: pasada de 3D", en:"Planes: 3D pass", prio:true, items:[
+    {es:"Aviones: pasada de 3D", en:"Planes: 3D pass", prio:true,
+     link:{url:'https://drive.google.com/drive/folders/1zHAayrdjt_Ip831AAyySXYbPPx4XCMS5?usp=drive_link', es:'📷 Capturas de cada avión', en:'📷 Screenshots of each plane'}, items:[
       ["Avión clásico: revisar los cajones de armas de la bodega.", "Classic plane: review the weapon drawers in the hold.", "16 Dic"],
       ["Avión de lujo: hacer una pasada por el look de la cocina y la sala de herramientas delantera.", "Deluxe plane: do a look pass on the front kitchen and tool room.", "16 Dic"],
       ["Avión de lujo: hacer una pasada por el look de la cocina y la sala de herramientas trasera.", "Deluxe plane: do a look pass on the rear kitchen and tool room.", "16 Dic"],
@@ -2953,9 +2957,9 @@ function renderTasks(){
   // a qué sección va cada tarea: Prioridad si está marcada; si no, su área (las de TASKS.prio desmarcadas van a DEV)
   const where=(home,it)=>isPrio(home,it)?'prio':(home==='prio'?'dev':home);
   const groupsIn=(D,pred)=>['prio','dev','art'].flatMap(home=>TASKS[home].map((g,gi)=>({
-    label:(es?g.es:g.en)+(D==='prio'&&home!=='prio'?` · ${titles[home]}`:''), gk:home+gi, home, img:g.img,
+    label:(es?g.es:g.en)+(D==='prio'&&home!=='prio'?` · ${titles[home]}`:''), gk:home+gi, home, img:g.img, link:g.link,
     items:taskOrder(g.items).filter(it=>mine(it)&&pred(home,it))}))).filter(g=>g.items.length);
-  const list=(gs,ref=true)=>gs.map(g=>`<div class="tkgrp">${g.label}</div>`+(ref?refImg(g.img):'')+g.items.map(it=>row(g.home,it,g.gk)).join('')).join('');
+  const list=(gs,ref=true)=>gs.map(g=>`<div class="tkgrp">${g.label}${g.link?` <a class="tkglink" href="${g.link.url}" target="_blank" rel="noopener">${es?g.link.es:g.link.en}</a>`:''}</div>`+(ref?refImg(g.img):'')+g.items.map(it=>row(g.home,it,g.gk)).join('')).join('');
   const sec=(D)=>{ const all=groupsIn(D,(h,it)=>where(h,it)===D).flatMap(g=>g.items);
     if(!all.length) return D==='prio'&&EDITABLE&&!taskFilter?`<div class="tkprio"><div class="tksec prio">${titles.prio}</div><div class="tkempty">${es?'Marcá una tarea con 🔥 para pasarla acá.':'Mark a task with 🔥 to move it here.'}</div></div>`:'';
     const n=all.filter(it=>isDone(it)).length, gs=groupsIn(D,(h,it)=>where(h,it)===D&&!isDone(it));
