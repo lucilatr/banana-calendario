@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T20:46:55.736Z",
+  "updated": "2026-12-18T19:11:46.948Z",
   "barOverrides": {},
   "shots": {},
   "tasks": {
@@ -778,25 +778,32 @@
       "done": true
     },
     "t16y6yoe": {
-      "who": "CARLINI"
+      "who": "GASTON",
+      "m1218": 1
     },
     "tox8hxb": {
-      "who": "CARLINI"
+      "who": "GASTON",
+      "m1218": 1
     },
     "t1dctlk1": {
-      "who": "CARLINI"
+      "who": "GASTON",
+      "m1218": 1
     },
     "th2qub5": {
-      "who": "CARLINI"
+      "who": "GASTON",
+      "m1218": 1
     },
     "t6qfmsx": {
-      "who": "CARLINI"
+      "who": "GASTON",
+      "m1218": 1
     },
     "tk532lp": {
-      "who": "CARLINI"
+      "who": "GASTON",
+      "m1218": 1
     },
     "t1yr05nh": {
-      "who": "CARLINI"
+      "who": "GASTON",
+      "m1218": 1
     },
     "tvv4t8m": {
       "done": true
@@ -850,6 +857,9 @@
       "done": true
     },
     "t1as4e0t": {
+      "done": true
+    },
+    "t18jpcmf": {
       "done": true
     }
   },
@@ -2541,6 +2551,72 @@
         "note": "Medio tiempo"
       },
       {
+        "id": "lauti",
+        "name": "Lautaro Chipiza",
+        "role": "Arte y 3D: globo del mapa de vuelos",
+        "status": "ok",
+        "h": 4,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 0
+        },
+        "weeks": {
+          "2026-12-21": 1,
+          "2026-12-28": 1,
+          "2027-01-04": 1,
+          "2027-01-11": 1,
+          "2027-01-18": 1,
+          "2027-01-25": 1,
+          "2027-02-01": 1,
+          "2027-02-08": 1
+        },
+        "note": "Media jornada"
+      },
+      {
+        "id": "gaston",
+        "name": "Gastón",
+        "role": "Arte y 3D: pasada de 3D de los aviones",
+        "status": "ok",
+        "h": 4,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "months": {
+          "2026-12": 1,
+          "2027-01": 1,
+          "2027-02": 1,
+          "2027-03": 0
+        },
+        "weeks": {
+          "2026-12-21": 1,
+          "2026-12-28": 1,
+          "2027-01-04": 1,
+          "2027-01-11": 1,
+          "2027-01-18": 1,
+          "2027-01-25": 1,
+          "2027-02-01": 1,
+          "2027-02-08": 1
+        },
+        "note": "Media jornada"
+      },
+      {
         "id": "fer",
         "name": "Fernando Maldonado",
         "role": "Dirección y apoyo de animación",
@@ -2690,39 +2766,6 @@
           "2027-03": 1
         },
         "note": ""
-      },
-      {
-        "id": "3d",
-        "name": "A definir",
-        "role": "3D: pulir el look de los vehículos",
-        "status": "maybe",
-        "h": 4,
-        "days": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0
-        ],
-        "months": {
-          "2026-12": 0,
-          "2027-01": 1,
-          "2027-02": 1,
-          "2027-03": 1
-        },
-        "note": "",
-        "weeks": {
-          "2027-01-04": 1,
-          "2027-01-11": 1,
-          "2027-01-18": 1,
-          "2027-01-25": 1,
-          "2027-02-01": 1,
-          "2027-02-08": 1,
-          "2027-02-15": 1,
-          "2027-02-22": 1
-        }
       }
     ]
   },
