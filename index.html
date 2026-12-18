@@ -1081,7 +1081,6 @@
       <button class="sbitem active" data-view="summary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 13 2 2 4-4"/></svg><span class="lb" data-es="Resumen" data-en="Summary">Resumen</span></button>
       <button class="sbitem" data-view="trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg><span class="lb">Trailer</span></button>
       <a class="sbitem" href="https://claude.ai/artifact/ThpRx3jBLqxQffg5fUG6BJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg><span class="lb">Calendar</span><svg class="sbext" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>
-      <button class="sbitem" data-view="rutas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg><span class="lb" data-es="Rutas al 20 Dic" data-en="Routes by Dec 20">Rutas al 20 Dic</span></button>
       <div class="sbsec" data-es="Equipo" data-en="Team">Equipo</div>
       <button class="sbitem" data-view="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lb" data-es="Tareas" data-en="Tasks">Tareas</span></button>
       <button class="sbitem" data-view="meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lb" data-es="Reuniones" data-en="Meetings">Reuniones</span></button>
@@ -4168,8 +4167,8 @@ function loadGallery(){
 document.querySelectorAll('.sbitem[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 // link directo a una sección: …/#playtest, #tasks, #meetings…
 // sin link a una sección, la página abre en Resumen
-// el calendario viejo ya no se muestra: Calendar abre el artifact de la proyección (Lu, 18 Dic)
-function viewFromHash(){ const v=location.hash.slice(1); showView(v && v!=='calendar' && document.getElementById('view-'+v) ? v : 'summary'); }
+// el calendario viejo ya no se muestra: Calendar abre el artifact de la proyección; Rutas al 20 Dic se sacó (Lu, 18 Dic)
+function viewFromHash(){ const v=location.hash.slice(1); showView(v && v!=='calendar' && v!=='rutas' && document.getElementById('view-'+v) ? v : 'summary'); }
 window.addEventListener('hashchange',viewFromHash); viewFromHash();
 $('#sbToggle').onclick=()=>{ $('#sidebar').classList.toggle('collapsed'); };
 // al abrir directo en la Estructura, el menú lateral arranca plegado para dejarle lugar a la tabla
