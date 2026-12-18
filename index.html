@@ -1237,7 +1237,7 @@ const GROUPS=[
    {d:'2026-12-15', time:'15:30', icon:'👥', side:'r', es:'Sesión de gameplay', en:'Gameplay session', sub_es:'mar 15 Dic · 15:30', sub_en:'Tue Dec 15 · 3:30 pm'},
    {d:'2026-12-18', time:'11:00', icon:'👥', side:'l', es:'Test de las 8 rutas', en:'Test of the 8 routes', sub_es:'vie 18 Dic · 11:00', sub_en:'Fri Dec 18 · 11 am'},
    {d:'2026-12-20', es:'Estructura básica hecha', en:'Basic structure done', sub_es:'dom 20 Dic', sub_en:'Sun Dec 20'},
-   {d:'2026-12-22', side:'r', es:'Decisión plan Ene–Mar', en:'Jan–Mar plan decision', sub_es:'mar 22 Dic · hasta el lanzamiento', sub_en:'Tue Dec 22 · through launch'},
+   {d:'2026-12-23', side:'r', es:'Decisión plan Ene–Mar', en:'Jan–Mar plan decision', sub_es:'mié 23 Dic · hasta el lanzamiento', sub_en:'Wed Dec 23 · through launch'},
    {d:'2027-03-31', oneline:true, es:'LANZAMIENTO · 31 Mar', en:'LAUNCH · Mar 31', sub_es:'Steam', sub_en:'Steam', launch:true},
  ]},
  {kind:'bars', es:'8 VEHÍCULOS · estructura básica al 20 Dic', en:'8 VEHICLES · basic structure by Dec 20', cls:'dev', sum_es:'Estructura básica: 3D y jugabilidad', sum_en:'Basic structure: 3D and gameplay', tasks:[
@@ -1268,7 +1268,7 @@ const GROUPS_ARCH=[
    {d:'2026-11-20', side:'r', es:'Submit trailer', en:'Submit trailer', sub_es:'20 Nov', sub_en:'Nov 20'},
    {d:'2026-12-01', time:'16:30', icon:'💡', side:'r', es:'Regroup + brainstorm', en:'Regroup + brainstorm', sub_es:'mar 1 Dic · después de la partida larga', sub_en:'Tue Dec 1 · after the long match', tip_es:'Carlini, Jorge, Fer y Ger', tip_en:'Carlini, Jorge, Fer and Ger'},
    {d:'2026-12-18', side:'l', es:'4 modos a 2 h 50 (variaciones)', en:'4 modes at 2 h 50 (variations)'},
-   {d:'2026-12-22', side:'r', es:'Decisión plan Ene–Mar', en:'Decide Jan–Mar plan'},
+   {d:'2026-12-23', side:'r', es:'Decisión plan Ene–Mar', en:'Decide Jan–Mar plan'},
    {d:'2027-03-31', oneline:true, es:'LANZAMIENTO · 31 Mar', en:'LAUNCH · Mar 31', sub_es:'Steam', sub_en:'Steam', launch:true},
  ]},
  // Barra principal = exploración de dinámicas y espacio de juego (fechas día-exactas) · Fase B (look) en ene-feb · desplegable → 3 dificultades
@@ -1510,6 +1510,27 @@ const TASKS={
       ['Sin definir: menos ventanas (una sola sección) y pasajeros en dos filas con espacio para moverse.','Undecided: fewer windows (a single section) and passengers in two rows with room to move.','13 Nov']]},
   ],
   dev:[
+    // 18 Dic: ajustes del carguero que se decidieron al revisar la build (pedido de Lu)
+    {es:"Carguero: ajustes del 18 Dic", en:"Cargo plane: Dec 18 tweaks", prio:true, items:[
+      ["Que las armas no spawneen en la mano: se tienen que agarrar del cajón.", "Weapons shouldn't spawn in your hand: you have to grab them from the drawer.", "18 Dic", "AGEZMA"],
+      ["Sumar una base al martillo y a la pistola de bengalas.", "Add a stand for the hammer and the flare gun.", "18 Dic", "AGEZMA"],
+      ["La base del matafuegos no se ve del otro lado: que se vea.", "The fire extinguisher stand can't be seen from the other side: make it visible.", "18 Dic", "AGEZMA"],
+      ["Que no haya botón de tirar máscaras.", "No button to drop the masks.", "18 Dic", "AGEZMA"],
+      ["Está muy difícil arreglar la pared: ajustar.", "Fixing the wall is too hard: adjust it.", "18 Dic", "AGEZMA"],
+      ["Mover los cajones de armas atrás del asiento del piloto.", "Move the weapon drawers behind the pilot's seat.", "18 Dic", "AGEZMA"],
+      ["Ajustar los textos de las tareas, por ejemplo: «tirar tax paper al tornado».", "Adjust the task texts, for example: \"throw tax paper at the tornado\".", "18 Dic", "AGEZMA"]]},
+    // sync del 18 Dic: ajustes del Family Size para Valen (pedido de Lu)
+    {es:"Avión Family Size: ajustes del 18 Dic", en:"Family Size plane: Dec 18 tweaks", prio:true, items:[
+      ["Chequear los colliders entre los asientos de First Class y quitar el apoyapiés.", "Check the colliders between the First Class seats and remove the footrest.", "18 Dic", "VALEN"],
+      ["Comida: está muy atrás. Que haya un espacio adelante con comida.", "Food: it's too far back. Add a spot at the front with food.", "18 Dic", "VALEN"],
+      ["El ícono de la manta no se entiende.", "The blanket icon doesn't read.", "18 Dic", "VALEN"],
+      ["Techo más alto y arqueado.", "Higher, more arched ceiling.", "18 Dic", "VALEN"],
+      ["A veces no encontrás al que está pidiendo: si tenés el ítem en la mano, que aparezca una flechita que indique para dónde tenés que ir.", "Sometimes you can't find who's asking: if you're holding the item, show a little arrow pointing where to go.", "18 Dic", "VALEN"],
+      ["Matafuegos: es difícil de agarrar porque compite con sentarse. Que siempre priorice el objeto.", "Fire extinguisher: hard to grab because it competes with sitting down. Always prioritize the object.", "18 Dic", "VALEN"],
+      ["Que las máscaras caigan solo donde hay pasajeros.", "Masks drop only where there are passengers.", "18 Dic", "VALEN"],
+      ["Sumar pasajeros: 60.", "More passengers: 60.", "18 Dic", "VALEN"],
+      ["La noche está muy oscura.", "Night is too dark.", "18 Dic", "VALEN"],
+      ["Ajustar la cantidad de asientos.", "Adjust the number of seats.", "18 Dic", "VALEN"]]},
     // feedback de la reunión del 9 Dic
     {es:"Avión de lujo: feedback del 9 Dic", en:"Deluxe plane: Dec 9 feedback", test:true, prio:true, items:[
       ["Ronquidos: quedan como están. Limpiar las onomatopeyas de los que se enojan y las Z de los que roncan.", "Snoring: stays as it is. Clean up the angry passengers' sound-effect symbols and the snorers' Zs.", "9 Dic"],
@@ -2052,7 +2073,7 @@ const MEETINGS=[
  ]},
  // 18 Dic: próximo sync, acordado en el sync del 18 Dic
  {date:'2026-12-23', dlabel_es:'Miércoles 23 de diciembre', dlabel_en:'Wednesday, December 23', items:[
-   {time:'11:00', es:'Sync', en:'Sync', req:[], opt:[],
+   {time:'11:00', es:'Sync', en:'Sync', req:['Germán Heller','Jorge Tereso','Fernando Maldonado','Federico Carlini','Valentín Frare','Lucila Trobbiani'], opt:[],
     goal_es:['Ver la build con la interfaz nueva y los siete vehículos, y cerrar el plan de enero.'],
     goal_en:['See the build with the new interface and the seven vehicles, and close the January plan.'],
     note_es:'Acordado en el sync del 18 Dic. Es el último antes de las vacaciones de Germán (vuelve el 16 Ene).',
