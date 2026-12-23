@@ -399,6 +399,12 @@
   .tkfold>summary:hover{color:var(--c-sys-a);}
   .tktest{margin:18px -12px 8px;padding:2px 12px 10px;border:2px solid #0f9d8a;border-radius:12px;background:rgba(15,157,138,.08);}
   .tktest .tksec{margin-top:12px;border-color:#0f9d8a;}
+  /* la ventanita «Para testear» se pliega desde su título (23 Dic) */
+  .tktest>summary{cursor:pointer;list-style:none;}
+  .tktest>summary::-webkit-details-marker{display:none;}
+  .tktest>summary::before{content:'▾';font-size:13px;color:var(--muted);align-self:center;}
+  .tktest:not([open])>summary::before{content:'▸';}
+  .tktest:not([open])>summary{border-bottom-color:transparent;padding-bottom:0;}
   .tktl{display:flex;flex-direction:column;gap:2px;margin-top:8px;}
   .tkti{display:flex;align-items:flex-start;gap:10px;padding:6px 4px;border-radius:7px;font-size:14px;line-height:1.4;cursor:pointer;}
   .tkti:hover{background:rgba(15,157,138,.08);}
@@ -1510,6 +1516,37 @@ const TASKS={
       ['Sin definir: menos ventanas (una sola sección) y pasajeros en dos filas con espacio para moverse.','Undecided: fewer windows (a single section) and passengers in two rows with room to move.','13 Nov']]},
   ],
   dev:[
+    // playtest general del loop del 23 Dic (lista de Lu)
+    {es:"Post playtest 23 Dic: generales", en:"Post-playtest Dec 23: general", prio:true, items:[
+      ["Evitar que las armas aparezcan automáticamente en las manos del jugador. Debe ir a buscarlas al mueble de la bodega.", "Stop weapons from appearing automatically in the player's hands. They have to go get them from the hold cabinet.", "23 Dic", "AGEZMA"],
+      ["Eliminar las tareas que aparecen en la parte inferior de la pantalla según el ítem que tiene el jugador en la mano.", "Remove the tasks that appear at the bottom of the screen based on the item the player is holding.", "23 Dic", "AGEZMA"],
+      ["Corregir la flecha que indica dónde entregar el champagne.", "Fix the arrow that shows where to deliver the champagne.", "23 Dic", "AGEZMA"],
+      ["Corregir los espasmos de los pasajeros provocados por la animación de agarrar comida en el aire. Esta animación debe utilizarse exclusivamente en la nave espacial.", "Fix the passenger spasms caused by the catch-food-in-the-air animation. This animation must be used only on the spaceship.", "23 Dic", "SANTI"],
+      ["Corregir el bug por el cual, al comenzar un nivel, ocasionalmente se ve a uno de los jugadores caminando en el aire.", "Fix the bug where, at the start of a level, one of the players is sometimes seen walking in the air.", "23 Dic", "SANTI"],
+      ["Evitar que los pasajeros turistas con cámara tengan bebés a upa.", "Stop tourist passengers with a camera from holding babies.", "23 Dic", "SANTI"],
+      ["Aumentar la frecuencia con la que los vuelos atraviesan la zona nuclear.", "Make flights cross the nuclear zone more often.", "23 Dic", "VALEN"],
+      ["Corregir la deformación de la boca de los pasajeros durante la party.", "Fix the passengers' mouth deformation during the party.", "23 Dic", "VALEN"],
+      ["Modificar el orden de los trayectos para que la Luna no sea siempre el último destino.", "Change the route order so the Moon isn't always the last destination.", "23 Dic", "VALEN"]]},
+    {es:"Post playtest 23 Dic: Jumbito", en:"Post-playtest Dec 23: Jumbito", prio:true, items:[
+      ["Incorporar flechas que indiquen dónde entregar el ítem que tiene el jugador en la mano, según la ubicación del pasajero que lo solicita.", "Add arrows showing where to deliver the item the player is holding, based on where the passenger who asked for it is.", "23 Dic", "AGEZMA"],
+      ["Reducir la intensidad de la iluminación interior de las heladeras, que actualmente se ve sobreexpuesta.", "Lower the intensity of the fridges' interior lighting, which currently looks overexposed.", "23 Dic", "VALEN"]]},
+    {es:"Post playtest 23 Dic: Family Size", en:"Post-playtest Dec 23: Family Size", prio:true, items:[
+      ["Incorporar armas, máscaras de gas y lanzallamas en el mueble del fondo. Las puertas deben poder abrirse para acceder a estos elementos.", "Add weapons, gas masks and flamethrowers to the back cabinet. Its doors must open to reach them.", "23 Dic", "AGEZMA"],
+      ["Corregir la ubicación de los matafuegos, que actualmente están flotando y penetrando la pared trasera.", "Fix the fire extinguishers' position: they are currently floating and going through the back wall.", "23 Dic", "AGEZMA"]]},
+    {es:"Post playtest 23 Dic: Submarino", en:"Post-playtest Dec 23: Submarine", prio:true, items:[
+      ["Corregir el attachment de los bebés para que estén a upa y no vinculados a la mano del pasajero.", "Fix the babies' attachment so they are held in arms, not attached to the passenger's hand.", "23 Dic", "AGEZMA"],
+      ["Aumentar la velocidad de subida por la escalera y corregir el bloqueo en el último escalón.", "Make climbing the ladder faster and fix getting stuck on the last step.", "23 Dic", "AGEZMA"],
+      ["Implementar la reparación de los agujeros en los vidrios utilizando cinta adhesiva.", "Implement repairing the holes in the windows with tape.", "23 Dic", "AGEZMA"],
+      ["Corregir el comportamiento de los pasajeros al solicitar un ítem. La mano que levantan para realizar el pedido debe estar vacía.", "Fix how passengers ask for an item. The hand they raise to ask must be empty.", "23 Dic", "AGEZMA"],
+      ["Corregir la posición de los tres pasajeros del sector delantero que están sentados en el aire.", "Fix the position of the three passengers in the front section who are sitting in the air.", "23 Dic", "AGEZMA"],
+      ["Incorporar colliders al brazo mecánico para evitar que los jugadores puedan atravesarlo.", "Add colliders to the mechanical arm so players can't walk through it.", "23 Dic", "AGEZMA"]]},
+    {es:"Post playtest 23 Dic: Carguero", en:"Post-playtest Dec 23: Cargo plane", prio:true, items:[
+      ["Incorporar feedback inmediato tanto para las entregas exitosas como para las fallidas en la Drop Zone. El mensaje de fallo debe ser «Drop zone missed».", "Add instant feedback for both successful and failed deliveries in the Drop Zone. The failure message must be «Drop zone missed».", "23 Dic", "SANTI"],
+      ["Excluir al carguero de las rutas que atraviesan zonas de radiación. Los demás aviones pueden continuar utilizando estas rutas.", "Keep the cargo plane off routes that cross radiation zones. The other planes can keep using these routes.", "23 Dic", "VALEN"]]},
+    {es:"Post playtest 23 Dic: Nave espacial", en:"Post-playtest Dec 23: Spaceship", prio:true, items:[
+      ["Corregir la ubicación de los íconos de las latas. Deben aparecer asociados a la tarea «Serve the passengers» y no junto al contador de pasajeros.", "Fix where the can icons appear. They must go with the «Serve the passengers» task, not next to the passenger counter.", "23 Dic", "SANTI"]]},
+    {es:"Post playtest 23 Dic: textos de tareas y eventos", en:"Post-playtest Dec 23: task and event texts", prio:true, link:{url:'https://docs.google.com/spreadsheets/d/1hDw2CNuA0MqnyFYPMZAfe2tTvqULfLlm/edit?gid=666228990#gid=666228990', es:'📄 Planilla de referencia', en:'📄 Reference spreadsheet'}, items:[
+      ["Revisar y actualizar los textos de las tareas y eventos según las definiciones de la planilla de referencia.", "Review and update the task and event texts following the definitions in the reference spreadsheet.", "23 Dic", "AGEZMA"]]},
     // 18 Dic: ajustes del carguero que se decidieron al revisar la build (pedido de Lu)
     {es:"Carguero: ajustes del 18 Dic", en:"Cargo plane: Dec 18 tweaks", prio:true, items:[
       ["Que las armas no spawneen en la mano: se tienen que agarrar del cajón.", "Weapons shouldn't spawn in your hand: you have to grab them from the drawer.", "18 Dic", "AGEZMA"],
@@ -2076,10 +2113,18 @@ const MEETINGS=[
    {time:'11:00', es:'Sync', en:'Sync', req:['Germán Heller','Jorge Tereso','Fernando Maldonado','Federico Carlini','Valentín Frare','Lucila Trobbiani'], opt:[],
     goal_es:['Ver la build con la interfaz nueva y los siete vehículos, y cerrar el plan de enero.'],
     goal_en:['See the build with the new interface and the seven vehicles, and close the January plan.'],
+    decided_es:[{t:'Playtest',sub:['Hoy a las 15:30 se hace un playtest.']}],
+    decided_en:[{t:'Playtest',sub:['A playtest today at 3:30 pm.']}],
     note_es:'Acordado en el sync del 18 Dic. Es el último antes de las vacaciones de Germán (vuelve el 16 Ene).',
     note_en:'Agreed in the Dec 18 sync. The last one before Germán\'s vacation (back Jan 16).',
     agenda_es:[{t:'Repasar lo que se hizo.'},{t:'La interfaz nueva en la build, con el leaderboard y el mundo donde esté.'},{t:'Los siete vehículos con el flow completo funcionando, aunque sea en parte.'},{t:'Cerrar el plan de principios de enero.'}],
     agenda_en:[{t:'Go over what was done.'},{t:'The new interface in the build, with the leaderboard and the world wherever it is.'},{t:'The seven vehicles with the full flow working, even partly.'},{t:'Close the early-January plan.'}]},
+   {time:'15:30', es:'Playtest', en:'Playtest', req:[], opt:[],
+    goal_es:['Jugar la build.'],
+    goal_en:['Play the build.'],
+    note_es:'Se resolvió en el sync de las 11:00.',
+    note_en:'Decided in the 11:00 sync.',
+    agenda_es:[], agenda_en:[]},
  ]},
 ];
 
@@ -2268,7 +2313,12 @@ function useRemote(x){ remote={base:clone(x.data), sha:x.sha, etag:x.etag||remot
 // pone en pantalla un estado (sin marcarlo como cambio propio)
 // 18 Dic (pedido de Lu): la pasada de 3D de los aviones pasa de Carlini a Gastón; se aplica una sola vez por tarea (m1218)
 const TK_TO_GASTON=['Avión clásico: revisar los cajones de armas de la bodega.','Avión de lujo: hacer una pasada por el look de la cocina y la sala de herramientas delantera.','Avión de lujo: hacer una pasada por el look de la cocina y la sala de herramientas trasera.','Avión de lujo: hacer una pasada por el look de la barra de arriba.','Avión de lujo: hacer una pasada por el look del lugar donde se apoyan las mantas y las máscaras de dormir.','Avión de lujo: hacer una pasada general por el look del avión.','Avión carguero: revisar el interior y el exterior. Por fuera tiene ventanas que desde adentro no se ven.'];
-function tkMigrate(t){ t={...t}; TK_TO_GASTON.forEach(x=>{ const id=taskId(x), o=t[id]||{}; if(!o.m1218) t[id]={...o, who:'GASTON', m1218:1}; }); return t; }
+function tkMigrate(t){ t={...t}; TK_TO_GASTON.forEach(x=>{ const id=taskId(x), o=t[id]||{}; if(!o.m1218) t[id]={...o, who:'GASTON', m1218:1}; });
+  // 23 Dic: las pantallas del loop de Carlini quedan resueltas; sigue abierto solo el mapa del mundo (Carlini) y el globo (Lauti)
+  TASKS.art.forEach(g=>g.items.forEach(it=>{ const id=taskId(it[0]), o=t[id]||{}; if(!o.m1223 && ('who' in o?o.who:it[3])==='CARLINI' && !/^Mapa del mundo:/.test(it[0])) t[id]={...o, done:true, m1223:1}; }));
+  // 23 Dic: también resueltas dos del mapa del mundo (la guerra y las espirales de nubes)
+  ['Mapa del mundo: sacar los aviones que pelean y los tiros, para que no parezca zona de guerra.','Mapa del mundo: las espirales de nubes tienen que girar hacia el centro.'].forEach(x=>{ const id=taskId(x), o=t[id]||{}; if(!o.m1223b) t[id]={...o, done:true, m1223b:1}; });
+  return t; }
 function applyState(d,keepLocalScript){ barOverrides=(d&&d.barOverrides)||{}; shotState=(d&&d.shots)||{}; taskState=tkMigrate((d&&d.tasks)||{}); teamState=tmMigrate((d&&d.team)||null); rutasState=rtMigrate((d&&d.rutas)||null); rtSyncGantt(); gridState={...(d&&d.pedidos?{pedidos:d.pedidos}:{}), ...(d&&d.herramientas?{herramientas:d.herramientas}:{})}; lastPublished=(d&&d.updated)||null;
   if(!keepLocalScript){ try{ localStorage.removeItem('banana_script'); }catch(e){} }
   scriptState=pickScript(d&&d.script,lastPublished);
@@ -2990,8 +3040,10 @@ function renderSummary(){
 // cada tarea se identifica por su texto en español, así tildarla sobrevive aunque se reordene la lista
 // 16 Dic: Lu sacó a Eri y Gastón de las opciones para asignar
 // 18 Dic: vuelve Gastón (3D de los aviones)
-const TASK_WHO={prio:['AGEZMA','VALEN','CARLINI'], dev:['AGEZMA','VALEN','CARLINI'], art:['LAUTI','GASTON','VALEN','CARLINI']};
+const TASK_WHO={prio:['AGEZMA','VALEN','SANTI','CARLINI'], dev:['AGEZMA','VALEN','SANTI','CARLINI'], art:['LAUTI','GASTON','VALEN','CARLINI']};
 let taskFilter=''; // '' = todas; '-' = sin asignar; si no, solo las tareas de esa persona
+// plegado de las ventanitas «Para testear», por quien mira (cerradas de entrada, pedido de Lu 23 Dic)
+let tkTestOpen={}; try{ tkTestOpen=JSON.parse(localStorage.getItem('tkTestOpen')||'{}'); }catch(e){}
 let tkDoneOpen=false, tkArchOpen=false, tkArchSimOpen=false, tkShowSrc=false, tkQuery='';
 // 16 Dic (pedido de Lu): DEV y ARTE-3D arrancan plegadas; se despliegan con un clic (se abren solas al buscar o filtrar por persona)
 const tkFoldOpen={dev:false, art:false}; // tkShowSrc: mostrar de qué reunión salió cada tarea // si la lista de puntos resueltos está desplegada
@@ -3061,7 +3113,8 @@ function renderTasks(){
     const head=sim?(es?'🧪 Para testear en el simulador del loop':'🧪 To test in the loop simulator'):(es?'🧪 Para testear en el build nuevo':'🧪 To test in the new build');
     const ah=sim?(es?'Testeados en el simulador':'Tested in the simulator'):(es?'Testeados en build':'Tested in the build');
     const open=sim?tkArchSimOpen:tkArchOpen;
-    return {pend:tpend.length?`<div class="tktest${cls}"><div class="tksec test">${head}<span class="tkn">${tpend.length} ${es?'pendientes':'pending'}</span></div><div class="tktl">${tpend.map(it=>tItem(it,false)).join('')}</div></div>`:'',
+    const fk=sim?'sim':'build';
+    return {pend:tpend.length?`<details class="tktest${cls}" data-testfold="${fk}" ${tkTestOpen[fk]||q?'open':''}><summary class="tksec test">${head}<span class="tkn">${tpend.length} ${es?'pendientes':'pending'}</span></summary><div class="tktl">${tpend.map(it=>tItem(it,false)).join('')}</div></details>`:'',
       arch:tdone.length?`<details class="tkdone tkarch${cls}" ${open||q?'open':''}><summary>🧪 ${ah} (${tdone.length})</summary>`
         +tdays.map(d=>`<div class="tkdsec">${tdate(d)}</div><div class="tktl">${tdone.filter(it=>tday(it)===d).map(it=>tItem(it,true)).join('')}</div>`).join('')+`</details>`:''}; };
   const tb=testBox(false), ts=testBox(true);
@@ -3072,6 +3125,7 @@ function renderTasks(){
   b.innerHTML=filt+(body||`<div class="tkempty">${q?(es?'Ninguna tarea tiene esas palabras.':'No task matches those words.'):(es?'No hay tareas para este filtro.':'No tasks for this filter.')}</div>`);
   const d=b.querySelector('.tkdone:not(.tkarch)'); if(d) d.addEventListener("toggle",()=>{ if(!q) tkDoneOpen=d.open; });
   b.querySelectorAll('details[data-fold]').forEach(f=>f.addEventListener('toggle',()=>{ if(!q&&!taskFilter) tkFoldOpen[f.dataset.fold]=f.open; }));
+  b.querySelectorAll('details[data-testfold]').forEach(f=>f.addEventListener('toggle',()=>{ if(q) return; tkTestOpen[f.dataset.testfold]=f.open; try{ localStorage.setItem('tkTestOpen',JSON.stringify(tkTestOpen)); }catch(e){} }));
   b.querySelectorAll('.tkarch').forEach(da=>da.addEventListener("toggle",()=>{ if(q) return; if(da.classList.contains('sim')) tkArchSimOpen=da.open; else tkArchOpen=da.open; }));
 }
 $('#tkSearch').addEventListener('input',(e)=>{ tkQuery=e.target.value; renderTasks(); });
