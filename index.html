@@ -2119,12 +2119,13 @@ const MEETINGS=[
     note_en:'Agreed in the Dec 18 sync. The last one before Germán\'s vacation (back Jan 16).',
     agenda_es:[{t:'Repasar lo que se hizo.'},{t:'La interfaz nueva en la build, con el leaderboard y el mundo donde esté.'},{t:'Los siete vehículos con el flow completo funcionando, aunque sea en parte.'},{t:'Cerrar el plan de principios de enero.'}],
     agenda_en:[{t:'Go over what was done.'},{t:'The new interface in the build, with the leaderboard and the world wherever it is.'},{t:'The seven vehicles with the full flow working, even partly.'},{t:'Close the early-January plan.'}]},
-   {time:'15:30', es:'Playtest', en:'Playtest', req:[], opt:[],
-    goal_es:['Jugar la build.'],
-    goal_en:['Play the build.'],
+   {time:'15:30', es:'Playtest', en:'Playtest', req:['Germán Heller','Jorge Tereso','Fernando Maldonado','Federico Carlini','Valentín Frare','Lucila Trobbiani'], opt:[],
+    goal_es:['Ver en la build la nueva interfaz con el mundo en WIP y los cambios del carguero, el Family Size, la flota, las animaciones y la iluminación.'],
+    goal_en:['See in the build the new interface with the world as WIP, plus the changes to the cargo plane, Family Size, fleet, animations and lighting.'],
     note_es:'Se resolvió en el sync de las 11:00.',
     note_en:'Decided in the 11:00 sync.',
-    agenda_es:[], agenda_en:[]},
+    agenda_es:[{"t": "La nueva interfaz con el mundo en WIP."},{"t": "Avión carguero", "fold": true, "sub": ["Ajuste de la física y manipulación de las cajas.", "Reorganización de las cajas para facilitar la circulación.", "Posibilidad de transportar varias cajas chicas a la vez.", "Incorporación de una segunda máquina de carga.", "Incorporación del mensaje de carga de cajas antes del despegue.", "Incorporación de un countdown para el cierre automático de la rampa.", "Magnetización de las cajas a las estanterías para facilitar su organización.", "Ajuste de la trayectoria de las cajas al arrojarlas para que sea más gradual.", "Incorporación del ícono y contador de carga.", "Reducción y simplificación de los mensajes en pantalla.", "Incorporación del highlight de la caja a entregar y countdown durante el delivery.", "Incorporación de un cajón con armas, máscaras de gas y lanzallamas (pendiente de rediseño y reubicación)."]},{"t": "Family Size", "fold": true, "sub": ["Ajuste de colliders entre los asientos de First Class / eliminación de los apoyapies.", "Incorporación de un sector de comida adicional.", "Mejora del ícono de la manta para facilitar su identificación.", "Incorporación de una flecha que indica la ubicación del pasajero que solicita un ítem cuando lo tenemos en la mano.", "Ajuste de la interacción con los matafuegos, priorizando el agarre del objeto por sobre la acción de sentarse.", "Ajuste de la caída de las máscaras de oxígeno para que caigan únicamente sobre los pasajeros.", "Más pasajeros."]},{"t": "Flota", "fold": true, "sub": ["Versión del avión clásico con dos clases, Business y Economy."]},{"t": "Animaciones", "fold": true, "sub": ["Implementación de la animación del pasajero al colocarse la manta.", "Implementación de la animación de asfixia de los pasajeros cuando no se despliegan a tiempo las máscaras de oxígeno."]},{"t": "General", "fold": true, "sub": ["Mejora de la iluminación nocturna en todos los vuelos."]}],
+    agenda_en:[{"t": "The new interface with the world as WIP."},{"t": "Cargo plane", "fold": true, "sub": ["Tweaked box physics and handling.", "Boxes rearranged so it's easier to move around.", "You can carry several small boxes at once.", "A second loading machine.", "A message to load the boxes before takeoff.", "A countdown before the ramp closes automatically.", "Boxes snap to the shelves so they're easier to organize.", "Thrown boxes follow a more gradual trajectory.", "Cargo icon and counter.", "Fewer and simpler on-screen messages.", "Highlight on the box to deliver, and a countdown during the delivery.", "A drawer with weapons, gas masks and flamethrowers (to be redesigned and moved)."]},{"t": "Family Size", "fold": true, "sub": ["Collider tweaks between the First Class seats / footrests removed.", "An extra food area.", "Clearer blanket icon.", "An arrow pointing to the passenger who asked for the item you're holding.", "Fire extinguisher interaction tweaked: grabbing the object wins over sitting down.", "Oxygen masks only drop over passengers.", "More passengers."]},{"t": "Fleet", "fold": true, "sub": ["Classic plane version with two classes, Business and Economy."]},{"t": "Animations", "fold": true, "sub": ["Passenger animation for putting on the blanket.", "Passenger choking animation when the oxygen masks aren't deployed in time."]},{"t": "General", "fold": true, "sub": ["Better night lighting on every flight."]}]},
  ]},
 ];
 
@@ -2868,10 +2869,15 @@ const TM_ART3D=[{id:'lauti', name:'Lautaro Chipiza', role:'Arte y 3D: globo del 
 function tmAddArt3d(t){ if(t.rows.some(r=>r.id==='lauti'||r.id==='gaston')) return t;
   const rows=t.rows.filter(r=>r.id!=='3d'), i=rows.findIndex(r=>r.id==='carlini');
   rows.splice(i<0?rows.length:i+1,0,...clone(TM_ART3D)); return {...t, rows}; }
-TEAM_DEFAULT.rows=tmAddArt3d(TEAM_DEFAULT).rows;
+// 23 Dic: Santi Paola se suma a Dev a jornada completa desde el mar 22 Dic (semanas del 21 Dic al 29 Mar)
+const tmSanti=Object.fromEntries(Array.from({length:15},(_,i)=>{ const d=new Date(2026,11,21+7*i); return [`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,1]; }));
+const TM_SANTI={id:'santi', name:'Santi Paola', role:'Dev', status:'ok', h:8, days:tmAll, months:tmFull, weeks:tmSanti, note:'Jornada completa desde el mar 22 Dic'};
+function tmAddSanti(t){ if(t.rows.some(r=>r.id==='santi')) return t;
+  const rows=[...t.rows], i=rows.findIndex(r=>r.id==='agus'); rows.splice(i<0?rows.length:i+1,0,clone(TM_SANTI)); return {...t, rows}; }
+TEAM_DEFAULT.rows=tmAddSanti(tmAddArt3d(TEAM_DEFAULT)).rows;
 const tmState=()=>teamState||TEAM_DEFAULT;
 // 9 Dic: la fila del equipo Álvarez Thomas pasa a ser dos personas (Abril y Aylen), con las mismas semanas, días y horas
-function tmMigrate(t){ if(!t||!t.rows) return t; t=tmAddArt3d(t);
+function tmMigrate(t){ if(!t||!t.rows) return t; t=tmAddSanti(tmAddArt3d(t));
   // se escribe Aylen
   if(t.rows.some(r=>r.id==='ailen'&&/^Ailén/.test(r.name))) t={...t, rows:t.rows.map(r=>r.id==='ailen'?{...r, name:r.name.replace(/^Ailén/,'Aylen')}:r)};
   const i=t.rows.findIndex(r=>r.id==='alvarez'); if(i<0) return t;
