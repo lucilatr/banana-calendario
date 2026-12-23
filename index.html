@@ -4254,6 +4254,8 @@ Object.keys(VG).forEach(g=>{ const body=document.getElementById(VG[g].body); if(
 function sbIdeas(open){ const b=document.getElementById('sbIdeasTg'), g=document.getElementById('sbIdeas'); if(!b||!g) return; g.hidden=!open; b.setAttribute('aria-expanded',String(open)); }
 document.getElementById('sbIdeasTg')?.addEventListener('click',()=>sbIdeas(document.getElementById('sbIdeas').hidden));
 function showView(v){ if(v==='herramientas') v='pedidos'; if(/^bio-/.test(v)) sbIdeas(true);
+  // en Tareas el menú de la izquierda arranca plegado; se abre con la flechita (pedido de Lu 23 Dic)
+  if(v==='tasks' && innerWidth>900) $('#sidebar').classList.add('collapsed');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active', s.id==='view-'+v));
   document.querySelectorAll('.sbitem').forEach(b=>b.classList.toggle('active', b.dataset.view===v));
   if(v==='summary') renderSummary();
