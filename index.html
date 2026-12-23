@@ -3345,11 +3345,11 @@ const GS_CATS={avion:['Aviones','Planes','#64748b'],mis:['Misiones','Missions','
 // [id, emoji, es, en, categoría]
 // aviones: [ícono, es, en, zonas por defecto]
 const GS_PLANES={
- basico:['plane','Básico','Basic',['asientos','cabina','bodega']],
- basbus:['plane','Básico con business adelante','Basic with business up front',['business','economy','cabina','bodega']],
+ basico:['plane','Clásico','Classic',['asientos','cabina','bodega']],
+ basbus:['plane','Clásico con business adelante','Classic with business up front',['business','economy','cabina','bodega']],
  jumbo:['seats','Jumbo (Family Size)','Jumbo (Family Size)',['economy','business','first','bodega']],
  lujo:['lux','De lujo (Jumbito)','Luxury (Jumbito)',['abajo','pista','jacuzzi']],
- filas32:['rows','Básico 3 y 2 filas','Basic 3-and-2 rows',['filas32','cabina','bodega']],
+ filas32:['rows','Clásico 3 y 2 filas','Classic 3-and-2 rows',['filas32','cabina','bodega']],
  carguero:['box','Carguero','Cargo plane',['bodega','rampa','cabina']],
  submarino:['sub','Submarino','Submarine',['asientos','timon','energia']],
  nave:['rocket','Nave espacial','Spaceship',['nave','antigrav']]};
@@ -3367,7 +3367,7 @@ const GS_IMG_BASE=location.protocol==='file:'?'vehiculos-img/':'img/', GS_IMG_WE
 const gsImgSrc=n=>!n||/^(data:|https?:)/.test(n)?n:GS_IMG_BASE+n;
 document.addEventListener('error',e=>{ const t=e.target; if(!t||t.tagName!=='IMG'||t.dataset.fb) return; const m=(t.getAttribute('src')||'').match(/^(?:vehiculos-img|img)\/(.+)$/); if(m){ t.dataset.fb='1'; t.src=GS_IMG_WEB+m[1]; } },true);
 // imagen de cada espacio, 'vehículo:espacio' (originales en vehiculos-img/<vehículo>-<espacio>.jpg)
-const GS_ZIMG={'basico:all':['basico-all.jpg'],'carguero:all':['carguero-all.jpg','carguero-all_2.jpg','carguero-all_3.jpg'],'jumbo:business':['jumbo-business.jpg'],'jumbo:economy':['jumbo-economy.jpg'],'jumbo:first':['jumbo-first.jpg'],'lujo:abajo':['lujo-abajo.jpg'],'lujo:jacuzzi':['lujo-jacuzzi.jpg'],'lujo:pista':['lujo-pista.jpg'],'nave:all':['nave-all.jpg','nave-all_2.jpg','nave-all_3.jpg','nave-all_4.jpg','nave-all_5.jpg'],'submarino:all':['submarino-all.jpg','submarino-all_2.jpg','submarino-all_3.jpg'],'submarino:energia':['submarino-energia.jpg','submarino-energia_2.jpg','submarino-energia_3.jpg'],'submarino:timon':['submarino-timon.jpg','submarino-timon_2.jpg']};
+const GS_ZIMG={'basico:all':['basico-all.jpg'],'basbus:business':['basbus-business_2.jpg','basbus-business_3.jpg','basbus-business.jpg'],'basbus:economy':['basbus-economy.jpg','basbus-economy_2.jpg'],'filas32:all':['filas32-filas32.jpg'],'filas32:filas32':['filas32-filas32.jpg'],'carguero:all':['carguero-interior.jpg','carguero-cabina.jpg'],'carguero:cabina':['carguero-cabina.jpg'],'jumbo:business':['jumbo-business.jpg'],'jumbo:economy':['jumbo-economy.jpg'],'jumbo:first':['jumbo-first.jpg'],'lujo:abajo':['lujo-abajo.jpg'],'lujo:jacuzzi':['lujo-jacuzzi.jpg'],'lujo:pista':['lujo-pista.jpg'],'nave:all':['nave-all.jpg','nave-all_2.jpg','nave-all_3.jpg','nave-all_4.jpg','nave-all_5.jpg'],'submarino:all':['submarino-all.jpg','submarino-all_2.jpg','submarino-all_3.jpg'],'submarino:energia':['submarino-energia.jpg','submarino-energia_2.jpg','submarino-energia_3.jpg'],'submarino:timon':['submarino-timon.jpg','submarino-timon_2.jpg']};
 const GS_PLANE_EMOJI={basico:'✈️',basbus:'💼',jumbo:'👨‍👩‍👧',lujo:'💎',filas32:'💺',carguero:'📦',submarino:'⚓',nave:'🚀'};
 const GS_TOKENS=[
  ['zguerra','⚔️','Zona de guerra','War zone','zona'],['zradio','☢️','Zona radioactiva','Radioactive zone','zona'],['zrestr','🚫','Zona restringida','Restricted zone','zona'],['ztormenta','⛈️','Zona de tormenta','Storm zone','zona'],['zminada','💣','Zona minada (Submarino)','Minefield (Submarine)','zona'],
