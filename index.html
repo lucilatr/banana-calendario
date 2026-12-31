@@ -759,6 +759,8 @@
   .gs .vbig svg{display:block;width:clamp(40px,5vw,110px);height:clamp(40px,5vw,110px);fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;}
   .gs .vimg{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#a3c0d2;color:#1f2d3d;margin-bottom:4px;}
   .gs .vimg img{width:100%;height:100%;object-fit:contain;display:block;}
+  .vtag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.35;color:#9a1c1c;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);white-space:normal;}
+  body.dark .vtag{color:#fca5a5;}
   .vnote{display:block;font-size:11px;font-weight:500;line-height:1.3;color:var(--muted);margin-top:2px;}
   .rtname:has(.vnote){flex-direction:column;align-items:flex-start;justify-content:center;}
   .gs .vname{font-size:clamp(18px,1.7vw,25px);font-weight:800;line-height:1.25;}
@@ -3395,7 +3397,7 @@ const GS_CATS={avion:['Aviones','Planes','#64748b'],mis:['Misiones','Missions','
 const GS_PLANES={
  basico:['plane','Clásico','Classic',['asientos','cabina','bodega']],
  basbus:['plane','Econo Plus','Econo Plus',['business','economy','cabina','bodega']],
- jumbo:['seats','Jumbo (Family Size)','Jumbo (Family Size)',['economy','business','first','bodega']],
+ jumbo:['seats','Jumbo','Jumbo',['economy','business','first','bodega']],
  lujo:['lux','Luxury','Luxury',['abajo','pista','jacuzzi']],
  filas32:['rows','Clásico 3 y 2 filas','Classic 3-and-2 rows',['filas32','cabina','bodega']],
  carguero:['box','Carguero','Cargo plane',['bodega','rampa','cabina']],
@@ -3404,8 +3406,10 @@ const GS_PLANES={
 // vehículos de la vista principal, en este orden (2 dic 2026); cada uno guarda sus fichas como 'v_id:espacio|fila'
 const GS_VEH=Object.keys(GS_PLANES);
 // nota chiquita bajo el nombre, mientras nos acostumbramos a los nombres nuevos (Lu, 30 dic)
-const GS_PLANE_NOTE={basbus:['clásico con business adelante','classic with business up front']};
-const gsNote=(id,es,cls)=>{ const n=GS_PLANE_NOTE[String(id).replace(/^v_/,'')]; return n?`<span class="${cls||'vnote'}">(${es?n[0]:n[1]})</span>`:''; };
+const GS_PLANE_NOTE={basbus:['clásico con business adelante','classic with business up front'],jumbo:['Family Size','Family Size']};
+// etiqueta de aviso bajo el nombre (Lu, 31 dic)
+const GS_PLANE_TAG={filas32:['Este avión no va: hay que proponer otro','This plane is out: a new one must be proposed']};
+const gsNote=(id,es,cls)=>{ const n=GS_PLANE_NOTE[String(id).replace(/^v_/,'')]; const g=GS_PLANE_TAG[String(id).replace(/^v_/,'')]; return (n?`<span class="${cls||'vnote'}">(${es?n[0]:n[1]})</span>`:'')+(g?`<span class="vtag">⚠️ ${es?g[0]:g[1]}</span>`:''); };
 // aviones de antes → vehículo de ahora
 const GS_PLANE_OLD={connie_bus:'basico',connie_eco:'basico',connie_first:'basico',family:'jumbo',jumbito:'lujo',connie32:'filas32'};
 const GS_PLANES_DEFAULT={f1:'basico',f2:'carguero',f3:'basico',f4:'submarino',f5:'jumbo',f6:'lujo',f7:'lujo',f8:'nave'};
